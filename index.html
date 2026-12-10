@@ -1235,12 +1235,15 @@ document.addEventListener("keydown",e=>{
     .rv{opacity:1!important;translate:none!important}
     img{scale:1!important}
     .gal button{opacity:1!important;translate:none!important}
-    .panel{position:absolute}
+    @media (min-width:861px){.panel{position:absolute}}
+    .drawer,.lightbox{display:none!important}
+    .slide~.slide,.arrow,.dots{display:none!important}
     .export .stage{display:none}
     .export .layer.open{position:relative;inset:auto;overflow:visible;margin-left:var(--panel-w);min-height:100vh}
     .export .layer-close,.export .menu-bar,.export #carta .cover,.export .zside img{position:relative;top:auto}
     @media (max-width:860px){.export .layer.open{margin-left:0}.export .panel{display:none}.sticky{display:none}.mtop{position:absolute}}
   </style>`);
+  setLang(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
   if(screen!=="home"){
     document.documentElement.classList.add("export");
     if(screen==="carta"||screen==="vinos"){menuTab=screen==="vinos"?"vinos":"cocina"; renderMenu()}
