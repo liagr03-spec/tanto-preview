@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TANTO · Restaurante en la costanera de Villa Carlos Paz</title>
+<meta name="description" content="TANTO — restaurante a orillas del lago San Roque en Villa Carlos Paz. Cocina de autor, vinos y vista al lago. Reservá tu mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/00-tanto-fachada.jpg">
+<style>
+:root{
+  --panel:#1B1714;
+  --ink:#F3ECE2;
+  --muted:#A99F93;
+  --line:#6B5F50;
+  --accent:#D6A15C;   /* золото вечерних огней */
+  --white:#14110F;    /* тёмный фон окон */
+  --hair:#3A332C;
+  color-scheme:dark;
+  --panel-w:clamp(260px,22vw,340px);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--panel);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+
+/* ===== Левая панель (как у Gaijin) ===== */
+.panel{position:fixed;inset:0 auto 0 0;width:var(--panel-w);background:var(--panel);display:flex;flex-direction:column;padding:28px 24px 24px;z-index:5;overflow-y:auto;border-right:1px solid var(--hair)}
+.menu-btn{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.02em;align-self:flex-start}
+.burger{width:24px;height:9px;display:grid;align-content:space-between}
+.burger i{display:block;height:1px;background:var(--ink)}
+.addr{margin-top:34px;font-size:13.5px;color:var(--muted);display:flex;gap:8px}
+.addr svg{flex:none;margin-top:3px}
+.addr button{text-align:left;color:inherit;padding:0}
+.addr button:hover{color:var(--ink)}
+.brand{margin:auto 0 0;padding-top:40px;text-align:center}
+.brand small{display:block;font-size:13px;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+.logo{font-family:"Jost",var(--sans);font-weight:700;font-size:clamp(46px,4.3vw,64px);line-height:.95;letter-spacing:.02em;display:inline-block;transition:opacity .2s}
+.logo:hover{opacity:.7}
+.layer-close .layer-logo{display:none}
+.logo b{color:var(--accent)}
+.tagline{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
+.actions{display:grid;gap:10px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:5px;font-size:13.5px;text-align:center;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--white)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--white);font-weight:600}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.info{margin-top:auto;padding-top:36px;font-size:13.5px}
+.info h3{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.info p{color:var(--muted)}
+.info .hours{white-space:pre-line}
+.info p+h3{margin-top:14px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:26px;font-size:12.5px;color:var(--muted)}
+.socials{display:flex;gap:8px}
+.socials a{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;transition:background .25s}
+.socials a:hover{background:var(--accent)}
+.lang{display:flex;gap:2px;font-size:12.5px;letter-spacing:.06em}
+.lang button{padding:4px 6px;color:var(--muted)}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+
+/* ===== Слайдер на весь экран ===== */
+.stage{position:fixed;inset:0 0 0 var(--panel-w);background:#111;overflow:hidden}
+.track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.slide img{-webkit-user-drag:none;user-select:none}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 0s 1.2s}
+.slide.on img{transform:scale(1.11);transition:transform 9s ease-out}
+@starting-style{.slide.on img{transform:scale(1)}}
+.cap{position:absolute;left:32px;bottom:28px;color:#fff;font-family:var(--serif);font-size:17px;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;display:grid;place-items:center;color:#fff;opacity:.85;z-index:2;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.arrow:hover{opacity:1}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.dots{position:absolute;right:32px;bottom:34px;display:flex;gap:8px;z-index:2}
+.dots button{width:26px;height:2px;background:rgba(255,255,255,.45);transition:background .3s}
+.dots button[aria-current="true"]{background:#fff}
+
+/* ===== Выезжающее меню ===== */
+.drawer{position:fixed;inset:0;z-index:20;pointer-events:none}
+.drawer::before{content:"";position:absolute;inset:0;background:rgba(10,8,7,.7);opacity:0;transition:opacity .35s}
+.drawer .sheet{position:absolute;inset:0 auto 0 0;width:min(100%,var(--panel-w));background:var(--panel);padding:28px 24px;transform:translateX(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;overflow-y:auto;box-shadow:1px 0 0 rgba(0,0,0,.06)}
+.drawer.open{pointer-events:auto}
+.drawer.open::before{opacity:1}
+.drawer.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start}
+.sheet .logo{font-size:34px}
+.close{width:32px;height:32px;display:grid;place-items:center;margin:-4px -6px 0 0}
+.nav{margin-top:30px;display:grid;gap:6px}
+.nav button,.nav a{font-family:var(--serif);font-size:30px;line-height:1.15;text-align:left;transition:color .2s}
+.nav button:hover,.nav a:hover{color:var(--accent)}
+.sheet .info{margin-top:auto}
+
+/* ===== Окна: карта, галерея, о нас ===== */
+.layer{position:fixed;inset:0 0 0 var(--panel-w);z-index:10;background:var(--white);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.layer.open{opacity:1;visibility:visible}
+.layer-in{max-width:1080px;margin:0 auto;padding:64px 48px 80px}
+.layer-close{position:sticky;top:0;display:flex;justify-content:flex-end;padding:18px 22px;background:linear-gradient(var(--white) 60%,transparent);z-index:2}
+.layer-close button{display:inline-flex;gap:10px;align-items:center;font-size:13.5px}
+.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 18px}
+.lead{max-width:56ch;color:var(--muted)}
+#carta .layer-close{height:58px;align-items:center;background:var(--white)}
+.menu-bar{position:sticky;top:58px;z-index:2;background:var(--white);margin-top:20px;padding:12px 0 10px;border-bottom:1px solid var(--hair)}
+.menu-bar .tabs{margin-top:0}
+.cats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;justify-content:center}
+.cats:empty{display:none}
+.cats button{white-space:nowrap;font-size:13.5px;color:var(--muted)}
+.cats button:hover,.cats button[aria-current="true"]{color:var(--accent)}
+.cats button[aria-current="true"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.carta{display:grid;grid-template-columns:minmax(0,1fr);gap:88px;margin-top:48px}
+.cover{position:relative;overflow:hidden;color:#fff;min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35),rgba(20,17,15,.92))}
+.cover>div{position:relative;z-index:1;padding:36px 24px}
+.cover .kicker{letter-spacing:.4em}
+.cover .h2{font-style:italic;font-size:clamp(64px,10vw,132px);margin:6px 0 10px}
+.cover .lead{color:rgba(255,255,255,.88);margin:0 auto}
+.cost{white-space:nowrap;font-weight:500;font-size:15px;color:var(--accent)}
+.carta .d{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px}
+.carta .wine{font-size:12.5px;color:var(--accent);margin-top:4px}
+.carta img{background:#241f1b}
+.carta ul{list-style:none}
+/* Бронирование стола */
+.rsv{max-width:640px;margin:0 auto;border:1px solid var(--line);outline:1px solid var(--hair);outline-offset:5px;padding:32px 36px 36px;color-scheme:dark}
+.rsv h2{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;text-transform:uppercase}
+.rsv>p{color:var(--muted);margin:8px 0 24px}
+.rsv form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rsv [hidden]{display:none}
+.rsv label{display:grid;gap:6px;align-content:start;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;min-width:0}
+.rsv .full{grid-column:1/-1}
+.rsv input,.rsv select,.rsv textarea{width:100%;min-width:0;background:var(--panel);border:1px solid var(--hair);border-radius:2px;color:var(--ink);padding:12px;font:400 16px var(--sans);letter-spacing:0;text-transform:none}
+.rsv textarea{resize:vertical}
+.rsv :is(input,select,textarea):focus{outline:2px solid var(--accent)}
+.rsv .btn{width:100%}
+.rsv .hp{position:absolute;left:-9999px}
+.rsv .legal{font-size:12px;color:var(--muted);text-align:center}
+.rsv .err{color:#E29A8C;text-align:center}
+.rsv .err a{text-decoration:underline}
+.rsv-note{border:1px solid var(--accent);padding:18px 20px;text-align:center}
+.rsv-note b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2;color:var(--accent);margin-bottom:6px}
+.rsv-note span{display:block;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.rsv-done .rsv-note{margin-bottom:20px}
+.rsv-done{text-align:center}
+.rsv-done p{color:var(--muted);margin:10px 0 22px}
+.ztile .zhead .btn{margin-top:12px;width:100%}
+/* Кухня — «журнальное» меню клетками (по примеру Лии) */
+.carta.zh{gap:48px;container-type:inline-size}
+.zsec{border:1px solid var(--line);outline:1px solid var(--hair);outline-offset:5px;margin:0 6px}
+.carta .zsec>h3{padding:16px 18px}
+.zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #463E35}
+.zsec>.zrow:first-child{border-top:0}
+.ztile{display:flex;flex-direction:column;padding:16px 18px 20px;border-left:1px solid #463E35}
+.ztile:first-child{border-left:0}
+.zs2{grid-column:span 2}
+.zs3{grid-column:span 3}
+.zgrid{display:grid;gap:22px 18px;flex:1}
+.zs2 .zgrid{grid-template-columns:1fr 1fr}
+.zs3 .zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zdish{display:flex;flex-direction:column;min-width:0}
+.zdish img,.zphoto img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.zpic,.zphoto{position:relative;flex:1;min-height:240px}
+.zphoto{min-height:200px}
+.zpic img,.zphoto img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.zl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
+.zl h4{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.15;text-transform:uppercase;letter-spacing:.02em;min-width:0}
+.zh .cost{font-family:var(--serif);font-size:17px;color:var(--ink)}
+.carta.zh .d{font-size:11.5px;margin-top:3px}
+.carta.zh .wine{font-size:11.5px;margin-top:3px}
+.zhead{margin-bottom:16px}
+.zhead .zbig+p{font-size:12.5px;color:var(--muted);margin-top:8px}
+.zhead .zbig+p a{color:var(--accent)}
+.zbig{font-family:var(--serif);font-weight:400;font-size:42px;font-size:clamp(22px,4.1cqw,40px);line-height:.98;text-transform:uppercase}
+.zcover{justify-content:space-between;gap:24px;padding:30px clamp(14px,2.8cqw,26px)}
+.zcover .zbig{font-size:clamp(34px,7.4cqw,70px);letter-spacing:-.02em}
+.zcover hr{width:26px;border:0;border-top:1px solid var(--ink);margin:20px 0}
+.zcover small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9}
+.zstamp{width:96px;height:96px;border:1px solid var(--ink);border-radius:50%;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.05;text-transform:uppercase}
+@container (max-width:620px){
+  .zrow{grid-template-columns:minmax(0,1fr)}
+  .ztile,.zs2,.zs3{grid-column:auto;border-left:0;border-top:1px solid #463E35;padding:14px}
+  .ztile:first-child{border-top:0}
+  .zs2 .zgrid,.zs3 .zgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .zgrid .zdish:last-child:nth-child(odd){grid-column:1/-1}
+  .zpic,.zphoto{flex:none;aspect-ratio:4/3;min-height:0}
+  .zs2 .zl,.zs3 .zl{flex-direction:column;gap:2px}
+  .zs2 .zl h4,.zs3 .zl h4{font-size:15px}
+  .zbig{font-size:42px}
+  .carta .zsec>h3{padding:14px}
+  .zcover{padding:24px 18px}
+  .zcover .zbig{font-size:74px}
+}
+/* Вид 1 — печатная карта */
+.carta .print{border:1px solid var(--line);outline:1px solid var(--hair);outline-offset:5px;padding:34px 40px 40px;margin:0 6px}
+.carta .print h3{text-align:center;font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:27px;line-height:1.25;color:var(--accent);margin-bottom:24px}
+.carta .banner{width:100%;object-fit:cover}
+/* у каждого блюда своё фото */
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 36px}
+.pics li{width:calc(50% - 18px)}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:12px}
+/* нечётное число блюд: первые три в один ряд, остальные парами — никто не висит один */
+@media (min-width:1000px){
+  .pics.odd li:nth-child(-n+3){width:calc((100% - 48px)/3)}
+  .pics.odd{column-gap:24px}
+  .pics.odd li:nth-child(n+4){width:calc(50% - 12px)}
+  .pics.odd li:nth-child(-n+3) h4{font-size:19px}
+  .pics.odd li:nth-child(-n+3) .dots-lead{min-width:8px}
+}
+.carta .banner{height:230px;margin-bottom:28px}
+.dl{columns:2;column-gap:56px}
+.dl.one{columns:1;max-width:520px;margin:0 auto}
+.dl li{break-inside:avoid;padding-bottom:22px}
+.l{display:flex;align-items:baseline;gap:8px}
+.dl h4,.pics h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15}
+.dots-lead{flex:1;min-width:20px;border-bottom:2px dotted var(--line)}
+.carta h5{break-after:avoid;font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;color:var(--accent);margin:4px 0 14px}
+/* «Окно в TANTO»: заставка при входе */
+.intro{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;touch-action:none;background:#14110F}
+.intro>img,.intro svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro text{font-family:"Jost",sans-serif;font-weight:700}
+.intro p{position:absolute;left:16px;right:16px;bottom:8%;text-align:center;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);text-shadow:0 1px 14px #000}
+.tabs{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.tabs button{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13.5px;transition:background .25s,color .25s}
+.tabs button[aria-selected="true"],.tabs button:hover{background:var(--ink);color:var(--white)}
+.tabs .special{border-color:var(--accent);color:var(--accent)}
+.tabs .special[aria-selected="true"],.tabs .special:hover{background:var(--accent);color:var(--white)}
+.btn.special{border-color:var(--accent);color:var(--accent)}
+.btn.special:hover{background:var(--accent);color:var(--white)}
+.info a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.note{margin-top:40px;font-size:13px;color:var(--muted)}
+.gal-tabs{margin-top:28px;justify-content:flex-start}
+#galeria .layer-in{max-width:1360px;padding-left:32px;padding-right:32px}
+.gal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;margin-top:28px}
+.gal button{display:block;position:relative;width:calc(50% - 12px);padding:0;overflow:hidden;border-radius:5px;background:#241f1b;text-align:left;aspect-ratio:1/1;opacity:0;translate:0 40px;transition:opacity .9s,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.gal button.in{opacity:1;translate:0 0}
+.gal button.wide{width:100%;aspect-ratio:16/10}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.16;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.gal button.in img{scale:1}
+.gal button.in:hover img{scale:1.05}
+.gal .gcap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.gal .gcap small{order:2;font-size:9px;font-weight:600;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:5px}
+.gal .gcap b{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.2;color:#fff}
+@media (prefers-reduced-motion:reduce){.gal button{opacity:1;translate:0 0;transition:none}.gal img{scale:1;transition:none}}
+.gal-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:48px;padding:34px 20px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.gal-cta p{width:100%;text-align:center;font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.1}
+.gal-cta .btn{min-width:220px}
+.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:56px 70px;background:rgba(10,8,7,.96);color:var(--ink)}
+.lightbox[open]{display:flex;align-items:center;justify-content:center}
+.lightbox figure{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%;min-height:0}
+.lightbox figure img{max-width:100%;max-height:calc(100vh - 180px);min-height:0;object-fit:contain}
+.lightbox figcaption{font-family:var(--serif);font-style:italic;font-size:26px;text-align:center}
+.lb-x,.lb-prev,.lb-next{position:absolute;width:48px;height:48px;font-size:22px;color:var(--ink)}
+.lb-x{top:10px;right:12px}
+.lb-prev,.lb-next{top:50%;translate:0 -50%;font-size:40px}
+.lb-prev{left:10px}
+.lb-next{right:10px}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-top:24px}
+.about img{border-radius:3px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about p{margin-bottom:14px;color:var(--ink);opacity:.85}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.facts div{border-top:1px solid var(--ink);padding-top:10px;font-size:13px;color:var(--muted)}
+.facts strong{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink);line-height:1.1}
+.map-open{margin-top:14px;font-size:13.5px;color:var(--accent)}
+.map-open a{text-decoration:underline;text-underline-offset:3px}
+.map{margin-top:32px;aspect-ratio:16/8;width:100%;border:0;border-radius:3px;filter:grayscale(.7) invert(.9) hue-rotate(180deg)}
+
+/* ===== Мобильная версия ===== */
+.mtop,.sticky{display:none}
+@media (max-width:860px){
+  .rsv{padding:22px 16px 26px;margin:0 6px}
+  .rsv h2{font-size:34px}
+  .rsv form{grid-template-columns:minmax(0,1fr)}
+  body{display:flex;flex-direction:column}
+  .stage{order:-1}
+  .panel{position:static;width:auto;padding:24px 16px 132px;overflow:visible}
+  .panel>.menu-btn,.panel>.addr{display:none}
+  .brand{margin:0;padding-top:28px}
+  .stage{position:relative;inset:auto;height:68svh;min-height:420px}
+  .mtop{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;min-height:36px}
+  .mtop .logo{font-size:26px}
+  .mtop .menu-btn{align-self:center;padding:6px 0}
+  .layer-close{align-items:center;padding:14px 16px}
+  .layer-close{justify-content:flex-end}
+  .cap{left:16px;bottom:22px;font-size:15px}
+  .dots{right:16px;bottom:28px}
+  .arrow{width:40px;height:40px}
+  .arrow.prev{left:2px}.arrow.next{right:2px}
+  .layer{inset:0}
+  .layer-in{padding:40px 16px 150px}
+  .carta{gap:60px;margin-top:28px}
+  .menu-bar{margin:16px -16px 0;padding:10px 16px}
+  .menu-bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+  .menu-bar .tabs button{white-space:nowrap;padding:7px 14px;font-size:13px}
+  .menu-bar .tabs,.cats{justify-content:flex-start}
+  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+  .cover{min-height:380px}
+  .cover .h2{font-size:64px}
+  .carta .print{padding:24px 16px 14px}
+  .carta .print h3{font-size:22px;letter-spacing:.16em}
+  .carta .banner{height:170px}
+  .pics{gap:26px}
+  .pics li{width:100%}
+  .dl{columns:1}
+  #galeria .layer-in{padding-left:12px;padding-right:12px}
+  .gal{gap:10px}
+  .gal button{width:calc(50% - 5px)}
+  .gal button.wide{width:100%}
+  .gal button{border-radius:4px}
+  .gal .gcap{padding:26px 9px 8px}
+  .gal .gcap b{font-size:13px}
+  .gal .gcap small{font-size:7.5px;letter-spacing:.1em;margin-top:2px}
+  .gal-tabs button{padding:7px 13px;font-size:13px}
+  .gal-cta .btn{width:100%}
+  .lightbox{padding:56px 12px}
+  .lb-prev,.lb-next{top:auto;bottom:8px;translate:none}
+  .about{grid-template-columns:1fr;gap:28px}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .facts strong{font-size:24px}
+  .map{aspect-ratio:4/3}
+  .sticky{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;position:fixed;left:0;right:0;bottom:0;z-index:11;padding:6px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(27,23,20,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hair)}
+  .sticky .btn{min-height:44px}
+}
+.foot>span{white-space:nowrap}
+@media (min-width:861px) and (max-height:820px){
+  .panel{padding-top:20px;padding-bottom:18px}
+  .addr{margin-top:18px}
+  .tagline{margin-top:4px}
+  .brand{padding-top:18px}
+  .logo{font-size:min(56px,4.3vw)}
+  .actions{gap:8px;margin-top:18px}
+  .btn{min-height:40px;padding:8px 12px}
+  .info{padding-top:20px}
+  .info p+h3{margin-top:8px}
+  .foot{margin-top:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .gal button.rv,.carta :is(h3,.banner,.dl,.pics li,.ztile).rv{opacity:0;translate:0 30px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+  .gal button.rv.in,.carta :is(h3,.banner,.dl,.pics li,.ztile).rv.in{opacity:1;translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+/* Телефон: «TANTO.» и «Меню ≡» всегда сверху. На компьютере «Меню» — в левом верхнем углу боковой панели */
+@media (max-width:860px){
+  body{padding-top:54px}
+  .mtop{display:flex;position:fixed;top:0;left:0;right:0;z-index:11;height:54px;justify-content:space-between;align-items:center;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--hair)}
+  .mtop .logo{font-size:26px}
+  .mtop .menu-btn{align-self:center;padding:8px 0}
+  .layer{top:54px}
+  .layer-in{padding-bottom:96px}
+  .panel{padding-bottom:96px}
+}
+/* La carta: первое фото стоит на месте, меню наезжает на него сплошным листом */
+#carta .cover{position:sticky;top:58px;z-index:0;min-height:min(68vh,620px);filter:brightness(calc(1 - var(--dim,0) * .75))}
+#carta .cover~*:not(.menu-bar){position:relative;z-index:1;background:var(--white)}
+#carta .menu-bar{margin-top:0;padding-top:16px;box-shadow:0 -26px 44px rgba(0,0,0,.55)}
+#carta #carta-list{margin-top:0;padding-top:48px}
+/* фото в меню появляются так же, как в галерее */
+.zpic,.zphoto{overflow:hidden}
+.carta .ztile.rv{translate:0 40px;transition:opacity .9s,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.carta .ztile.rv.in{translate:0 0}
+.carta .ztile img{transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.carta .ztile.rv:not(.in) img{scale:1.14}
+@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}}
+@media (prefers-reduced-motion:reduce){.carta .ztile img{transition:none;scale:1!important}}
+/* напитки, вина, новогоднее: фото слева, текст справа */
+.zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #463E35}
+.zside{padding:18px}
+.zside img{display:block;position:sticky;top:180px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ztext{padding:22px 24px 6px;border-left:1px solid #463E35}
+.zsplit .dl{columns:1}
+.zsplit.nophoto{grid-template-columns:minmax(0,1fr)}
+.zsplit.nophoto .ztext{border-left:0}
+.carta.zh .zsplit .d,.carta.zh .zsplit .wine{font-size:13px;margin-top:4px}
+.carta .zside.rv{opacity:0;translate:0 40px;transition:opacity .9s,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.carta .zside.rv.in{opacity:1;translate:0 0}
+@container (max-width:620px){
+  .zsplit{grid-template-columns:minmax(0,1fr)}
+  .zside{padding:14px}
+  .zside img{position:static;aspect-ratio:4/3}
+  .ztext{border-left:0;border-top:1px solid #463E35;padding:18px 14px 2px}
+  .zsplit.nophoto .ztext{border-top:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ЛЕВАЯ ПАНЕЛЬ -->
+<aside class="panel" aria-label="TANTO">
+  <button class="menu-btn" data-open-drawer aria-expanded="false" aria-controls="drawer">
+    <span data-i18n="menu">Menú</span>
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <p class="addr">
+    <svg width="11" height="14" viewBox="0 0 11 14" aria-hidden="true"><path fill="currentColor" d="M5.5 0A5.5 5.5 0 0 0 0 5.5C0 9.6 5.5 14 5.5 14S11 9.6 11 5.5A5.5 5.5 0 0 0 5.5 0Zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Z"/></svg>
+    <button type="button" data-layer="ubicacion">Av. Arturo Illia esq. Sion<br><span data-i18n="costanera">Costanera, Villa Carlos Paz</span></button>
+  </p>
+
+  <div class="brand">
+    <small data-i18n="restaurante">Restaurante</small>
+    <h1><a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a></h1>
+    <p class="tagline" data-i18n="tagline">La cocina, nuestro mundo…</p>
+  </div>
+
+  <nav class="actions" aria-label="Acciones">
+    <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+    <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
+    <button class="btn" data-layer="galeria" data-i18n="galeria">Galería</button>
+    <button class="btn" type="button" data-layer="ubicacion" data-i18n="llegar">Cómo llegar</button>
+  </nav>
+
+  <div class="info">
+    <h3 data-i18n="horario-t">Horario:</h3>
+    <p class="hours" data-i18n="horario">Todos los días&#10;12:00–15:30 · 20:30–00:00</p>
+    <h3 data-i18n="reservas-t">Reservas:</h3>
+    <p><a href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener">WhatsApp 3541 29-2119</a><br><a href="tel:+543541544012">Tel. 3541 544012</a></p>
+  </div>
+
+  <div class="foot">
+    <span>© 2026 TANTO</span>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es" aria-pressed="true">ES</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/tanto.vcp/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.facebook.com/search/top?q=TANTO%20Villa%20Carlos%20Paz" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2h-3c-3.3 0-4 2.5-4 4.1v2.4H8V12h2v10h4V12h2.8l.4-3.5H14Z"/></svg>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ФОТО НА ВЕСЬ ЭКРАН -->
+<main class="stage" aria-roledescription="carousel" aria-label="Fotos de TANTO">
+
+  <div class="track">
+  <div class="slide on"><img src="img/00-tanto-fachada.jpg" alt="Fachada de TANTO de noche" fetchpriority="high"><p class="cap" data-i18n="cap0">TANTO, en la costanera</p></div>
+  <div class="slide"><img src="img/01-terraza-lago.jpg" alt="Terraza con vista al lago"><p class="cap" data-i18n="cap1">La terraza frente al lago</p></div>
+  <div class="slide"><img src="img/02-salon.jpg" alt="Salón del restaurante"><p class="cap" data-i18n="cap2">Nuestro salón</p></div>
+  <div class="slide"><img src="img/04-steak.jpg" alt="Bife con espárragos"><p class="cap" data-i18n="cap3">Carnes a las brasas</p></div>
+  <div class="slide"><img src="img/05-pasta.jpg" alt="Pastas caseras"><p class="cap" data-i18n="cap4">Pastas caseras</p></div>
+  <div class="slide"><img src="img/06-vino.jpg" alt="Copas de vino tinto"><p class="cap" data-i18n="cap5">Vinos con guía de sommelier</p></div>
+  </div>
+
+  <button class="arrow prev" aria-label="Anterior"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 2 14l13 13"/></svg></button>
+  <button class="arrow next" aria-label="Siguiente"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 1 13 13L1 27"/></svg></button>
+  <div class="dots"></div>
+</main>
+
+<!-- ВЫЕЗЖАЮЩЕЕ МЕНЮ -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-label="Menú">
+    <div class="sheet-top">
+      <a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a>
+      <button class="close" data-close-drawer aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg>
+      </button>
+    </div>
+    <nav class="nav">
+      <button data-layer="carta" data-i18n="carta">La carta</button>
+      <button data-layer="galeria" data-i18n="galeria">Galería</button>
+      <button data-layer="nosotros" data-i18n="nosotros">Nosotros</button>
+      <button data-layer="ubicacion" data-i18n="ubicacion">Ubicación</button>
+      <a href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+    </nav>
+    <div class="info">
+      <h3 data-i18n="direccion-t">Dirección:</h3>
+      <p>Av. Arturo Illia esq. Sion<br><span data-i18n="costanera">Costanera, Villa Carlos Paz</span></p>
+      <h3 data-i18n="horario-t">Horario:</h3>
+      <p class="hours" data-i18n="horario">Todos los días&#10;12:00–15:30 · 20:30–00:00</p>
+    </div>
+  </div>
+</div>
+
+<!-- ОКНО: КАРТА БЛЮД -->
+<section class="layer" id="carta" aria-labelledby="carta-h" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-in">
+    <header class="cover">
+      <img src="img/menu/cover.jpg" alt="" width="1800" height="1100">
+      <div>
+    <p class="kicker" data-i18n="carta-k">Cocina de autor</p>
+    <h2 class="h2" id="carta-h" data-i18n="carta">La carta</h2>
+    <p class="lead" data-i18n="carta-lead">La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.</p>
+      </div>
+    </header>
+    <div class="menu-bar">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
+      <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
+      <button role="tab" data-tab="vinos" aria-selected="false" data-i18n="t-vinos">Vinos</button>
+      <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">✦ Año Nuevo</button>
+    </div>
+    <div class="cats" id="cats"></div>
+    </div>
+    <div class="carta" id="carta-list"></div>
+    <p class="note" data-i18n="carta-note">🍷 — maridaje sugerido. Opciones sin TACC: consultá a tu camarero. Fotos ilustrativas.</p>
+  </div>
+</section>
+
+<!-- ОКНО: БРОНЬ СТОЛА -->
+<section class="layer" id="reserva" aria-labelledby="rsv-h" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-in">
+    <div class="rsv">
+      <h2 id="rsv-h" data-i18n="rsv-h">Reservar mesa</h2>
+      <p data-i18n="rsv-lead">Dejanos tus datos y nos ponemos en contacto.</p>
+      <form id="rsv-form">
+        <label><span data-i18n="rsv-fecha">Fecha</span><input type="date" name="fecha" required></label>
+        <label><span data-i18n="rsv-hora">Hora</span><select name="hora" required></select></label>
+        <label><span data-i18n="rsv-pers">Personas</span><select name="personas"></select></label>
+        <label><span data-i18n="rsv-nombre">Nombre</span><input name="nombre" required maxlength="60" autocomplete="name"></label>
+        <label class="full"><span data-i18n="rsv-tel">WhatsApp / teléfono</span><input type="tel" name="tel" required maxlength="25" pattern="[0-9+ \(\)\-]{8,}" autocomplete="tel"></label>
+        <label class="full"><span data-i18n="rsv-nota">Comentario (opcional)</span><textarea name="nota" rows="3" maxlength="300"></textarea></label>
+        <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="full err" id="rsv-err" role="alert" hidden></p>
+        <div class="rsv-note full"><b data-i18n="rsv-conf-t">✦ Tu mesa queda reservada cuando te confirmamos</b><span data-i18n="rsv-conf">Te enviaremos un mensaje de confirmación o te llamará alguien de nuestro equipo. Si no recibís ninguno de los dos, la mesa todavía no está reservada.</span></div>
+        <button class="btn primary full" type="submit" data-i18n="rsv-enviar">Enviar solicitud</button>
+        <p class="full legal" data-i18n="rsv-legal">Usamos tus datos solo para gestionar la reserva. Más de 10 personas: escribinos por WhatsApp.</p>
+      </form>
+      <div class="rsv-done" id="rsv-done" hidden>
+        <p id="rsv-msg" role="status"></p>
+        <div class="rsv-note"><b data-i18n="rsv-conf-t">✦ Tu mesa queda reservada cuando te confirmamos</b><span data-i18n="rsv-conf">Te enviaremos un mensaje de confirmación o te llamará alguien de nuestro equipo. Si no recibís ninguno de los dos, la mesa todavía no está reservada.</span></div>
+        <a class="btn primary" id="rsv-wa" target="_blank" rel="noopener" hidden></a>
+        <p><button type="button" id="rsv-again" data-i18n="rsv-otra">Hacer otra reserva</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОКНО: ГАЛЕРЕЯ -->
+<section class="layer" id="galeria" aria-labelledby="gal-h" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-in">
+    <p class="kicker">TANTO</p>
+    <h2 class="h2" id="gal-h" data-i18n="galeria">Galería</h2>
+    <div class="tabs gal-tabs">
+      <button type="button" data-gal="todo" aria-selected="true" data-i18n="gal-all">Todo</button>
+      <button type="button" data-gal="platos" data-i18n="gal-food">Nuestros platos</button>
+      <button type="button" data-gal="lugar" data-i18n="gal-place">El lugar</button>
+    </div>
+    <div class="gal" id="gal-grid"></div>
+    <div class="gal-cta">
+      <p data-i18n="gal-cta">¿Venís a probarlo?</p>
+      <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+      <a class="btn" href="https://www.instagram.com/tanto.vcp/" target="_blank" rel="noopener" data-i18n="gal-ig">Más fotos en Instagram</a>
+    </div>
+    <p class="note" data-i18n="gal-note">Tocá una foto para verla en grande. Algunas fotos del salón y la terraza son ilustrativas.</p>
+  </div>
+</section>
+
+<!-- ОКНО: О НАС -->
+<section class="layer" id="nosotros" aria-labelledby="nos-h" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-in">
+    <div class="about">
+      <div>
+        <p class="kicker" data-i18n="nos-k">Nuestra historia</p>
+        <h2 class="h2" id="nos-h" data-i18n="nos-h">Hay mucho más por descubrir alrededor de una mesa</h2>
+        <p data-i18n="nos-1">TANTO nació en la costanera de Villa Carlos Paz, frente al lago San Roque. Una cocina con mirada al mundo: carnes, pastas caseras y mariscos preparados con técnica y producto de estación.</p>
+        <p data-i18n="nos-2">Acompañamos cada plato con una carta de vinos argentinos y la guía de nuestro sommelier. ¿Te animás a tantear nuevos sabores?</p>
+        <div class="facts">
+          <div><strong>4,9</strong><span data-i18n="f-google">en Google</span></div>
+          <div><strong>380+</strong><span data-i18n="f-resenas">reseñas</span></div>
+          <div><strong data-i18n="f-lago-n">Lago</strong><span data-i18n="f-lago">vista desde la mesa</span></div>
+        </div>
+      </div>
+      <img src="img/03-mesa.jpg" alt="Mesa servida en TANTO" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ОКНО: КАК НАЙТИ -->
+<dialog class="lightbox" id="lightbox" aria-label="Foto">
+  <button type="button" class="lb-x" aria-label="Cerrar">✕</button>
+  <button type="button" class="lb-prev" aria-label="Anterior">‹</button>
+  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="Siguiente">›</button>
+</dialog>
+
+<section class="layer" id="ubicacion" aria-labelledby="ubi-h" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-in">
+    <p class="kicker" data-i18n="ubi-k">Cómo llegar</p>
+    <h2 class="h2" id="ubi-h" data-i18n="ubicacion">Ubicación</h2>
+    <p class="lead">Av. Arturo Umberto Illia esq. Sion — <span data-i18n="ubi-lead">Costanera de Villa Carlos Paz, Córdoba.</span> <span data-i18n="horario">Todos los días: 12:00–15:30 y 20:30–00:00</span>.</p>
+    <iframe class="map" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Tanto%20Sion%20180%20Villa%20Carlos%20Paz&z=15&output=embed"></iframe>
+    <p class="map-open"><a href="https://maps.google.com/?q=Tanto+Villa+Carlos+Paz" target="_blank" rel="noopener" data-i18n="ubi-open">Abrir la ruta en Google Maps ↗</a></p>
+  </div>
+</section>
+
+<!-- Нижняя панель на телефоне -->
+<div class="mtop">
+  <a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a>
+  <button class="menu-btn" data-open-drawer aria-expanded="false" aria-controls="drawer">
+    <span data-i18n="menu">Menú</span>
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</div>
+<div class="sticky">
+  <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+  <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
+</div>
+
+<script>
+/* ---------- Переводы ES / EN ---------- */
+const EN = {
+  "rsv-h":"Book a table","rsv-lead":"Leave your details and we will get in touch.",
+  "rsv-conf-t":"✦ Your table is booked once we confirm","rsv-conf":"We will send you a confirmation message or someone from our team will call you. If you receive neither, the table is not booked yet.","rsv-fecha":"Date","rsv-hora":"Time","rsv-pers":"Guests","rsv-nombre":"Name",
+  "rsv-tel":"WhatsApp / phone","rsv-nota":"Comment (optional)","rsv-enviar":"Send request","rsv-otra":"Make another booking","rsv-legal":"We only use your details to manage the booking. More than 10 guests: message us on WhatsApp.",
+  "menu":"Menu","costanera":"Lakefront, Villa Carlos Paz","restaurante":"Restaurant","tagline":"Our kitchen, our world…",
+  "reservar":"Book a table","carta":"Our menu","galeria":"Gallery","llegar":"Directions","gal-all":"All","gal-food":"Our dishes","gal-place":"The place","gal-cta":"Come and try it","gal-ig":"More photos on Instagram","gal-note":"Tap a photo to enlarge it. Some dining room and terrace photos are illustrative.","ubi-open":"Open the route in Google Maps ↗","nosotros":"About us","ubicacion":"Location",
+  "horario-t":"Hours:","horario":"Open daily\n12:00–15:30 · 20:30–00:00","reservas-t":"Bookings:","direccion-t":"Address:","cerrar":"Close",
+  "cap0":"TANTO, on the lakefront","cap1":"The lakeside terrace","cap2":"Our dining room","cap3":"Grilled meats","cap4":"Homemade pasta","cap5":"Wines with our sommelier",
+  "carta-k":"Signature cuisine","carta-lead":"Our kitchen, our world: raw bar, meats, homemade pasta, fish and seafood, with a list of Argentine wines to match.",
+  "t-cocina":"Food","t-bebidas":"Drinks","t-vinos":"Wines","t-anonuevo":"✦ New Year's Eve","nye-btn":"✦ New Year's Eve menu",
+  "carta-note":"🍷 — suggested wine pairing. Gluten-free options: ask your waiter. Photos are for illustration.",
+  "nos-k":"Our story","nos-h":"There is so much more to discover around a table",
+  "nos-1":"TANTO was born on the lakefront of Villa Carlos Paz, facing Lake San Roque. A kitchen with a global outlook: meats, homemade pasta and seafood prepared with technique and seasonal produce.",
+  "nos-2":"Every dish is paired with a list of Argentine wines and guidance from our sommelier. Ready to taste something new?",
+  "f-google":"on Google","f-resenas":"reviews","f-lago-n":"Lake","f-lago":"view from your table",
+  "ubi-k":"Find us","ubi-lead":"Lakefront of Villa Carlos Paz, Córdoba."
+};
+/* ---------- Карта блюд (из «carta nueva tanto.pdf») ----------
+   Блюдо: [название, описание ES, описание EN, вино-пара, название EN]
+   Подзаголовок (бодега): ["#", "текст"] */
+const PAIR = {
+  malbec:"Lamadrid Reserva Malbec", cabfranc:"Lamadrid Reserva Cabernet Franc", cabsauv:"Lamadrid Reserva Cabernet Sauvignon",
+  bonarda:"Lamadrid Reserva Bonarda", chardonnay:"Lamadrid Reserva Chardonnay",
+  rosado:"Tiempo al tiempo rosado dulce de malbec", blanco:"Tiempo al tiempo blanco dulce torrontés"
+};
+const MENU = [
+ {tab:"cocina", es:"Crudos", en:"Raw bar", items:[
+  ["Tartar de carne en caracú","lomo de ternera, alcaparras, pepinillos, cebolla morada, especias","beef tenderloin, capers, gherkins, red onion, spices",null,"Beef tartare on marrow bone"],
+  ["Ceviche de langostinos","langostinos, naranja, lima, cebolla morada, cilantro, chile, especias","prawns, orange, lime, red onion, coriander, chili, spices","chardonnay","Prawn ceviche"],
+  ["Tartar de atún con mango y maracuyá","atún rojo, palta, aceite de oliva, aceite de sésamo y cebolla crispy","bluefin tuna, avocado, olive oil, sesame oil, crispy onion",null,"Tuna tartare with mango & passion fruit"]]},
+ {tab:"cocina", es:"Entradas frías", en:"Cold starters", items:[
+  ["Plato de fiambres","jamón, chorizo, basturma, roastbeef, pastrón de lengua, tomates confitados y olivas","ham, chorizo, basturma, roast beef, tongue pastrami, confit tomatoes and olives",null,"Cold cuts platter"],
+  ["Plato de quesos","brie, gruyère, queso de cabra, roquefort, parmesano","brie, gruyère, goat cheese, roquefort, parmesan",null,"Cheese platter"],
+  ["Vitello tonnato","roastbeef, salsa tonnato","roast beef, tonnato sauce"],
+  ["Gravlax de trucha","trucha curada con especias","spice-cured trout",null,"Trout gravlax"]]},
+ {tab:"cocina", es:"Entradas calientes", en:"Hot starters", items:[
+  ["Caracú asado","caracú, panagrattato, tostadas","roasted marrow bone, panagrattato, toast",null,"Roasted marrow bone"],
+  ["Langostinos BBQ y queso azul","langostinos, salsa de BBQ de jengibre, salsa de queso azul","prawns, ginger BBQ sauce, blue cheese sauce",null,"BBQ prawns & blue cheese"],
+  ["Provoleta","con hongos · con pimientos asados y panceta","with mushrooms · with roasted peppers and bacon"],
+  ["Berenjena ahumada","berenjena, queso de cabra, salsa gamadari, salsa fresca de tomates","aubergine, goat cheese, gamadari sauce, fresh tomato salsa",null,"Smoked aubergine"],
+  ["Mollejas en cremoso de choclo","","",null,"Sweetbreads on creamy corn"]]},
+ {tab:"cocina", es:"Empanadas", en:"Empanadas", items:[
+  ["Empanadas de morcilla","morcilla, pera, queso azul","blood sausage, pear, blue cheese",null,"Blood sausage empanadas"],
+  ["Empanadas tártaras","carne, papas, cebolla","beef, potatoes, onion",null,"Tatar empanadas"],
+  ["Cheburek de carne","carne, cebolla","beef, onion",null,"Beef cheburek"],
+  ["Cheburek de cebolla y queso","","",null,"Onion & cheese cheburek"]]},
+ {tab:"cocina", es:"Ensaladas", en:"Salads", items:[
+  ["Ensalada César","hojas de lechuga, salsa César, crutones, parmesano · clásica, con pollo, con langostinos o con trucha","lettuce, Caesar dressing, croutons, parmesan · classic, with chicken, prawns or trout",null,"Caesar salad"],
+  ["Ensalada de trucha con salsa curry","mezcla de hojas verdes, manzana verde, pepino, morrón, cebolla morada, trucha curada y salsa curry","mixed greens, green apple, cucumber, pepper, red onion, cured trout and curry sauce",null,"Trout salad with curry sauce"],
+  ["Ensalada de remolacha y queso de cabra","rúcula, cebolla morada, pistacho, reducción de balsámico","rocket, red onion, pistachio, balsamic reduction",null,"Beetroot & goat cheese salad"]]},
+ {tab:"cocina", es:"Sopas", en:"Soups", items:[
+  ["Tom Yum","mariscos, leche de coco, jengibre, cilantro, lima, hongos, choclo, crema","seafood, coconut milk, ginger, coriander, lime, mushrooms, corn, cream"],
+  ["Sopa de arvejas y ahumados","cebolla, arvejas, panceta, cerdo, ajo, zanahoria","onion, peas, bacon, pork, garlic, carrot",null,"Pea soup with smoked meats"],
+  ["Sopa del día","consultá a tu camarero","ask your waiter",null,"Soup of the day"]]},
+ {tab:"cocina", es:"Pescados y mariscos", en:"Fish & seafood", items:[
+  ["Mero, chorizo y hashbrown","con salsa de vino blanco y ciboulette","with white wine and chive sauce",null,"Grouper, chorizo & hash brown"],
+  ["Pacú","con salsa criolla con dátiles y papines","with criolla sauce, dates and baby potatoes"],
+  ["Langostinos y jamón","con puré y salsa tom yum","with mash and tom yum sauce",null,"Prawns & ham"],
+  ["Calamares, langostinos y chorizo","mariscos, chorizo, salsa de tomate, morrón y papines","seafood, chorizo, tomato sauce, pepper and baby potatoes","cabsauv","Squid, prawns & chorizo"]]},
+ {tab:"cocina", es:"Carne", en:"Meat", items:[
+  ["Steak Tomahawk","papas fritas y ensalada de tomates · consultá a tu camarero","fries and tomato salad · ask your waiter","malbec"],
+  ["Lomo de ternera en salsa de pimienta verde","lomo de ternera, pimienta verde, crema, puré de coliflor","beef tenderloin, green peppercorn, cream, cauliflower purée",null,"Beef tenderloin, green peppercorn sauce"],
+  ["Steak con salsa de hongos","bife ancho, champiñones, aceite de trufa, crema, especias, puré de zanahorias","rib eye, mushrooms, truffle oil, cream, spices, carrot purée",null,"Steak with mushroom sauce"],
+  ["Bife ancho","","",null,"Rib eye"],
+  ["Costillas de cerdo BBQ","costillas de cerdo, salsa de BBQ de jengibre, batata asada","pork ribs, ginger BBQ sauce, roasted sweet potato","cabfranc","BBQ pork ribs"],
+  ["Filet de pollo en crema de ajos negros","pechuga de pollo, crema, ajo negro, anchoa, papines","chicken breast, cream, black garlic, anchovy, baby potatoes",null,"Chicken fillet in black garlic cream"],
+  ["Filet de pollo","","",null,"Chicken fillet"],
+  ["Carrillera de ternera","con puré trufado","with truffled mash","bonarda","Braised beef cheek"]]},
+ {tab:"cocina", es:"Pastas", en:"Pasta", items:[
+  ["Papardelles con mariscos","","",null,"Seafood pappardelle"],
+  ["Ravioles de ossobuco","salsa de carne y misso, crema","meat and miso sauce, cream",null,"Osso buco ravioli"],
+  ["Ravioles de mortadela","con pesto de pistachos y brócoli","with pistachio pesto and broccoli",null,"Mortadella ravioli"],
+  ["Raviolone con ricotta","con salsa de hongos y aceite de trufa","with mushroom sauce and truffle oil"],
+  ["Papardelles TANTO","berenjena, pimiento, carne, salsa de tomate","aubergine, pepper, beef, tomato sauce",null,"Pappardelle TANTO"]]},
+ {tab:"cocina", es:"Postres", en:"Desserts", items:[
+  ["Tiramisú","",""],
+  ["Cheesecake San Sebastián","",""],
+  ["Medovik","torta rusa de miel y crema ácida","Russian honey cake with sour cream"],
+  ["Anna Pavlova","","","rosado"],
+  ["Volcán de chocolate","","",null,"Chocolate lava cake"],
+  ["Mousse de palta","con salsa de mango y maracuyá","with mango and passion fruit sauce","blanco","Avocado mousse"],
+  ["Helados","","",null,"Ice cream"]]},
+ {tab:"cocina", es:"Menú infantil", en:"Kids' menu", items:[
+  ["Milanesitas de peceto con papas fritas","con bebida y postre (hasta 10 años)","with drink and dessert (up to 10 years)",null,"Beef milanesa with fries"],
+  ["Ñoquis con crema","con bebida y postre (hasta 10 años)","with drink and dessert (up to 10 years)",null,"Gnocchi with cream"]]},
+ {tab:"bebidas", es:"Limonadas", en:"Lemonades", items:[
+  ["Clásica","","",null,"Classic"],["Cítrica","","",null,"Citrus"],["Mango - Maracuyá","","",null,"Mango & passion fruit"],
+  ["Pera, jengibre y romero","","",null,"Pear, ginger & rosemary"],["Frutos rojos","","",null,"Red berries"]]},
+ {tab:"bebidas", es:"Bebidas sin alcohol", en:"Soft drinks", items:[
+  ["Agua sin gas","","",null,"Still water"],["Agua con gas","","",null,"Sparkling water"],
+  ["Agua saborizada","","",null,"Flavoured water"],["Gaseosa","","",null,"Soda"]]},
+ {tab:"bebidas", es:"Bebidas con alcohol", en:"Beer & aperitifs", items:[
+  ["Stella Artois","473 cc","473 ml"],["Corona","710 cc · 330 cc","710 ml · 330 ml"],["Patagonia","730 cc","730 ml"],
+  ["Gancia","",""],["Martini","",""],["Aperol","",""],["Fernet","",""],["Vermut","",""]]},
+ {tab:"bebidas", es:"Espumantes", en:"Sparkling", items:[
+  ["#","Las Perdices"],["Extra Brut Champenoise","",""],["Brut Nature Champenoise","",""],["Sweety Dulce Natural","",""],
+  ["#","Lamadrid"],["Tiempo al Tiempo rosado dulce de malbec","",""],["Tiempo al Tiempo blanco dulce torrontés","",""]]},
+ {tab:"vinos", es:"Finca Atos · Piattelli", en:"Finca Atos · Piattelli", items:[
+  ["#","Bodega Finca Atos"],["Sauvignon Blanc Abocado 2022","",""],["Naranjo de Sauvignon Blanc","",""],["Pinot Noir","",""],["Merlot Reserva","",""],["Malbec Reserva","",""],
+  ["#","Bodega Piattelli (Salta)"],["Torrontés Reserva","",""],["Malbec Reserva","",""],["Cabernet Sauvignon","",""],["Natural Sweet de Torrontés","",""]]},
+ {tab:"vinos", es:"Las Perdices · Lamadrid", en:"Las Perdices · Lamadrid", items:[
+  ["#","Bodega Las Perdices"],["Sauvignon Blanc Reserva","",""],["Chardonnay Reserva","",""],["Malbec Reserva","",""],["Pinot Noir Reserva","",""],["Cabernet Reserva","",""],
+  ["#","Bodega Lamadrid"],["Reserva Malbec","",""],["Reserva Cabernet Franc","",""],["Reserva Cabernet Sauvignon","",""],["Reserva Bonarda","",""],["Reserva Chardonnay","",""]]},
+ {tab:"vinos", es:"Catena Zapata · Universo Vigil", en:"Catena Zapata · Universo Vigil", items:[
+  ["#","Bodega Catena Zapata"],["Saint Felicien Malbec","",""],["Saint Felicien Cabernet Franc","",""],["DV Malbec-Malbec","",""],["DV Cabernet-Malbec","",""],
+  ["#","Bodega Universo Vigil"],["Losance Chardonnay","",""],["Losance Rosé-Malbec","",""]]},
+ {tab:"vinos", es:"Vinos de alta gama", en:"Premium wines", items:[
+  ["Gran Reserva Malbec 2018","Finca Atos","Finca Atos"],["Gran Enemigo Corte","Cabernet Franc - Malbec","Cabernet Franc - Malbec"],
+  ["Bressano Chardonnay","Blend de terroirs","Terroir blend"],["Lamadrid Matilde Malbec","",""]]}
+];
+/* Новогоднее меню (сторис Instagram @tanto.vcp, декабрь 2026) */
+MENU.push(
+ {tab:"anonuevo", es:"Entradas", en:"Starters", items:[
+  ["Vitello tonnato","",""],["Olivier con salmón y caviar","","",null,"Olivier salad with salmon & caviar"]]},
+ {tab:"anonuevo", es:"Platos principales", en:"Main courses", items:[
+  ["Salmón en cocción lenta","manteca, salsa de limones encurtidos y verduras asadas","butter, pickled lemon sauce and roasted vegetables",null,"Slow-cooked salmon"],
+  ["Bife de chorizo","chimichurri de ortiga y hash brown","nettle chimichurri and hash brown",null,"Sirloin steak"],
+  ["Sorrentinos de cordero","con salsa de hongos","with mushroom sauce",null,"Lamb sorrentinos"]]},
+ {tab:"anonuevo", es:"Postre", en:"Dessert", items:[
+  ["Frutas asadas con toffee salado","","",null,"Roasted fruit with salted toffee"]]},
+ {tab:"anonuevo", es:"Bebidas", en:"Drinks", items:[
+  ["2 aguas con/sin gas o gaseosa","por persona","per person",null,"2 still/sparkling waters or soda"],
+  ["o vino Las Perdices Varietal / Malbec 3/8","blanco o tinto, por persona","white or red, per person",null,"or Las Perdices Varietal / Malbec wine 3/8"],
+  ["Copa de champagne Chac Chac Rosé","Las Perdices","Las Perdices",null,"Glass of Chac Chac Rosé sparkling"]]},
+ {tab:"anonuevo", es:"Menú infantil", en:"Kids' menu", items:[
+  ["Milafrita con papas noisette","","",null,"Milanesa with noisette potatoes"],
+  ["Ñoquis con estofado de pollo","","",null,"Gnocchi with chicken stew"],
+  ["Macedonia","ensalada de frutas con helado","fruit salad with ice cream"]]},
+ {tab:"anonuevo", es:"Para los chicos", en:"Also for kids", items:[
+  ["2 aguas con/sin gas o gaseosas","por niño","per child",null,"2 still/sparkling waters or sodas"],
+  ["Mesa navideña","pan dulce, budín, garrapiñada y más","pan dulce, sponge cake, candied nuts and more",null,"Christmas table"]]},
+ {tab:"anonuevo", es:"Precio", en:"Price", price:true, items:[
+  ["Adultos · $125.000","por persona","per person",null,"Adults · $125,000"],
+  ["Menores · $60.000","por niño","per child",null,"Children · $60,000"],
+  ["Reservas","WhatsApp 3541 29-2119 · Tel. 3541 544012","WhatsApp 3541 29-2119 · Phone 3541 544012",null,"Bookings"]]}
+);
+let menuTab="cocina";
+/* Фото блюд (временные, из интернета). Ключ — название раздела; порядок = порядок блюд. */
+const PHOTOS = {
+ "cocina|Crudos":["tartar","ceviche","atun"],
+ "cocina|Entradas frías":["fiambres","quesos","vitello","gravlax"],
+ "cocina|Entradas calientes":["caracu","langbbq","provoleta","berenjena","mollejas"],
+ "cocina|Empanadas":["emp-morcilla","emp-tartaras","cheb-carne","cheb-queso"],
+ "cocina|Ensaladas":["cesar","ens-trucha","ens-remolacha"],
+ "cocina|Sopas":["tomyum","arvejas","sopadia"],
+ "cocina|Pescados y mariscos":["mero","pacu","lang-jamon","calamares"],
+ "cocina|Carne":["tomahawk","lomo","hongos","bife","costillas","pollo-ajo","pollo","carrillera"],
+ "cocina|Pastas":["papp-mar","rav-ossobuco","rav-mortadela","raviolone","papp-tanto"],
+ "cocina|Postres":["tiramisu","cheesecake","medovik","pavlova","volcan","mousse","helados"],
+ "cocina|Menú infantil":["milanesa","noquis"],
+ "anonuevo|Entradas":["vitello","nye-olivier"],
+ "anonuevo|Platos principales":["nye-salmon","nye-bife","rav-ossobuco"],
+ "anonuevo|Postre":["nye-frutas"],
+ "anonuevo|Menú infantil":["milanesa","noquis","helados"]
+};
+/* Одна широкая картинка на раздел напитков и вин */
+const BANNERS = {
+ "Limonadas":"limonada","Bebidas sin alcohol":"agua","Bebidas con alcohol":"cerveza","Espumantes":"champagne",
+ "Finca Atos · Piattelli":"vino-a","Las Perdices · Lamadrid":"vino-b","Catena Zapata · Universo Vigil":"vino-c","Vinos de alta gama":"vino-d"
+};
+/* Описания для блюд, у которых в карте их не было (проверить с рестораном) */
+const EXTRA = {
+ "Mollejas en cremoso de choclo":["mollejas doradas sobre crema de choclo","golden sweetbreads on creamed corn"],
+ "Cheburek de cebolla y queso":["empanada frita crocante rellena de queso y cebolla","crispy fried turnover filled with cheese and onion"],
+ "Bife ancho":["un clásico corte argentino, jugoso y sabroso","a classic Argentine cut, juicy and full of flavour"],
+ "Filet de pollo":["pechuga de pollo, simple y tierna","simple, tender chicken breast"],
+ "Papardelles con mariscos":["pasta ancha con frutos de mar","wide ribbon pasta with seafood"],
+ "Tiramisú":["el clásico postre italiano de café y mascarpone","the classic Italian coffee and mascarpone dessert"],
+ "Cheesecake San Sebastián":["tarta de queso de estilo vasco, cremosa por dentro","Basque-style cheesecake, creamy inside"],
+ "Anna Pavlova":["merengue crocante con crema y frutas","crisp meringue with cream and fruit"],
+ "Volcán de chocolate":["bizcocho tibio con centro de chocolate fundido","warm cake with a molten chocolate centre"],
+ "Helados":["consultá los sabores del día","ask for today's flavours"],
+ "Vitello tonnato":["finas láminas de ternera con salsa de atún","thinly sliced veal with tuna sauce"],
+ "Olivier con salmón y caviar":["la clásica ensalada rusa de fiesta","the classic festive Russian salad"],
+ "Frutas asadas con toffee salado":["fruta de estación asada, con caramelo salado","roasted seasonal fruit with salted caramel"],
+ "Milafrita con papas noisette":["milanesa frita con papas noisette","fried milanesa with noisette potatoes"],
+ "Ñoquis con estofado de pollo":["ñoquis caseros con salsa de pollo","gnocchi with chicken stew"]
+};
+/* Цены. Пока везде 0. Чтобы поставить настоящую, добавьте строку "Раздел или бодега|Блюдо": 12500 */
+const PRICES = {
+};
+const priceTag=(s,group,name)=> s.tab==="anonuevo" ? "" : `<b class="cost">$ ${(PRICES[group+"|"+name]??0).toLocaleString("es-AR")}</b>`;
+/* Раскладка «журнального» меню кухни: ряды из клеток [вид, фото блюд, заголовок].
+   вид: "" — фото друг под другом, "tall" — одно крупное, "s2"/"s3" — клетка на две/три колонки; "name" — крупное название раздела над фото */
+const GRID = {
+ "Crudos":[["cover",["",["atun","tartar"]],["tall",["ceviche"]]]],
+ "Entradas frías":[[["tall",["gravlax"],"name"],["",["fiambres","vitello"]],["tall",["quesos"]]]],
+ "Entradas calientes":[[["tall",["langbbq"]],["s2",["caracu","provoleta","berenjena","mollejas"]]]],
+ "Empanadas":[[["tall",["cheb-queso"],"name"],["",["emp-morcilla","cheb-carne"]],["tall",["emp-tartaras"]]]],
+ "Ensaladas":[[["s3",["cesar","ens-trucha","ens-remolacha"]]]],
+ "Sopas":[[["tall",["sopadia"],"name"],["tall",["tomyum"]],["tall",["arvejas"]]]],
+ "Pescados y mariscos":[[["tall",["calamares"],"name"],["tall",["pacu"]],["",["mero","lang-jamon"]]]],
+ "Carne":[[["tall",["tomahawk"]],["",["lomo","hongos"]],["",["bife","costillas"]]],[["s3",["pollo-ajo","pollo","carrillera"]]]],
+ "Pastas":[[["tall",["papp-tanto"]],["s2",["papp-mar","rav-ossobuco","rav-mortadela","raviolone"]]]],
+ "Postres":[[["tall",["medovik"],"name"],["",["tiramisu","cheesecake"]],["tall",["pavlova"]]],[["s3",["volcan","mousse","helados"]]]],
+ "Menú infantil":[[["tall",["milanesa"]],["tall",["noquis"]],"book"]]
+};
+/* Мягкое появление блюд и заголовков при прокрутке */
+const motionOK = matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window;
+const io = motionOK ? new IntersectionObserver(entries=>{
+  let k=0;
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.style.transitionDelay=(k++%3)*130+"ms";
+    e.target.classList.add("in"); io.unobserve(e.target);
+  });
+},{rootMargin:"0px 0px -40px 0px"}) : null;
+function reveal(){
+  if(!io) return;
+  document.querySelectorAll(".layer.open :is(.carta h3,.carta .banner,.carta .dl,.carta .pics li,.carta .ztile,.carta .zside,.gal button)").forEach(el=>{
+    el.style.transitionDelay=""; el.classList.remove("in"); el.classList.add("rv");
+    io.unobserve(el); io.observe(el);
+  });
+}
+/* Подсветка раздела меню, который сейчас на экране */
+let spyAt=-1;
+function spy(){
+  const layer=document.getElementById("carta"), cats=document.getElementById("cats");
+  const btns=[...cats.children]; if(!btns.length){spyAt=-1;return}
+  const line=layer.querySelector(".menu-bar").getBoundingClientRect().bottom+80;
+  let now=-1;
+  document.querySelectorAll("#carta-list section").forEach((sec,i)=>{if(sec.getBoundingClientRect().top<=line) now=i});
+  if(layer.scrollTop+layer.clientHeight>=layer.scrollHeight-4) now=btns.length-1;
+  btns.forEach((b,i)=>b.setAttribute("aria-current",i===now));
+  if(now!==spyAt && now>=0 && cats.scrollWidth>cats.clientWidth)       /* на телефоне лента едет следом */
+    cats.scrollTo({left:cats.scrollLeft+btns[now].getBoundingClientRect().left-cats.getBoundingClientRect().left-24,behavior:motionOK?"smooth":"auto"});
+  spyAt=now;
+}
+document.getElementById("carta").addEventListener("scroll",spy,{passive:true});
+
+function renderMenu(){
+  const en=document.documentElement.lang==="en";
+  const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const secs=MENU.filter(s=>s.tab===menuTab);
+  document.getElementById("carta-list").classList.add("zh");
+  /* у вин наверху своё фото */
+  document.querySelector("#carta .cover img").src=menuTab==="vinos"?"img/06-vino.jpg":"img/menu/cover.jpg";
+  document.getElementById("carta-list").innerHTML = secs.map((s,i)=>{
+    const pics=PHOTOS[s.tab+"|"+s.es], banner=BANNERS[s.es], title=esc(en?s.en:s.es);
+    const text=it=>{
+      let [n,de,dn,p,ne]=it, d=en?dn:de;
+      if(pics && (!d || /hasta 10|up to 10/.test(d)) && EXTRA[n]) d=EXTRA[n][en?1:0];
+      return {name:en&&ne?ne:n, desc:d, pair:p?PAIR[p]:""};
+    };
+    const extra=t=>(t.desc?`<p class="d">${esc(t.desc)}</p>`:"")+(t.pair?`<p class="wine">🍷 ${esc(t.pair)}</p>`:"");
+    const line=(name,cost)=>`<div class="l">${name}${cost?`<span class="dots-lead"></span>${cost}`:""}</div>`;
+    if(s.tab==="cocina" && GRID[s.es]) return gridSection(s,i,pics,title,text,extra,esc,en);
+    const frame=body=>`<section id="sec-${i}" class="zsec"><h3 class="zbig">${title}</h3>${body}</section>`;
+    if(pics){   /* у каждого блюда своё фото — плитки, как в меню с едой */
+      const items=s.items.map((it,k)=>{
+        const t=text(it);
+        return `<div class="zdish"><img src="${photo(pics[k])}" alt="${esc(t.name)}" width="900" height="600" loading="lazy"><div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
+      }).join("");
+      return frame(`<div class="zrow"><div class="ztile zs3"><div class="zgrid">${items}</div></div></div>`);
+    }
+    let group=s.es;
+    const list=s.items.map(it=>{
+      if(it[0]==="#") return group=it[1], `<li><h5>${esc(en&&it[2]?it[2]:it[1])}</h5></li>`;
+      const t=text(it);
+      return `<li>${line(`<h4>${esc(t.name)}</h4>`,priceTag(s,group,it[0]))}${extra(t)}</li>`;
+    }).join("");
+    /* фото в прямоугольнике слева, текст справа */
+    return frame(`<div class="zsplit${banner?"":" nophoto"}">${banner?`<div class="zside"><img src="img/menu/${banner}.jpg" alt="" loading="lazy"></div>`:""}<div class="ztext"><ul class="dl">${list}</ul></div></div>`);
+  }).join("");
+  const cats=document.getElementById("cats");
+  cats.innerHTML = secs.length>4 ? secs.map((s,i)=>`<button data-sec="sec-${i}">${esc(en?s.en:s.es)}</button>`).join("") : "";
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===menuTab));
+  spyAt=-1; spy(); reveal();
+}
+const photo=pic=>`img/menu/${pic}.jpg${pic==="hongos"?"?2":""}`;
+function gridSection(s,i,pics,title,text,extra,esc,en){
+  const dishes=new Map(s.items.map((it,k)=>[pics[k],it]));
+  const cover=()=>`<div class="ztile zcover"><div><p class="zbig">${en?"Menu":"Carta"}</p><hr><small>${en?"Our kitchen,<br>our world":"La cocina,<br>nuestro mundo"}</small><hr><small>12:00 – 15:30<br>20:30 – 00:00<br>${en?"Every day":"Todos los días"}</small></div><div class="zstamp">Villa<br>Carlos<br>Paz</div></div>`;
+  const book=()=>`<div class="ztile"><div class="zhead"><p class="zbig">${en?"Book a<br>table":"Reservá<br>tu mesa"}</p><button type="button" class="btn primary" data-reservar>${en?"Book online":"Reservar online"}</button></div><div class="zphoto"><img src="img/01-terraza-lago.jpg" alt="${en?"Terrace overlooking the lake":"Terraza con vista al lago"}" loading="lazy"></div></div>`;
+  const tile=([kind,list,head])=>{
+    const items=list.filter(p=>dishes.has(p)).map(p=>{
+      const it=dishes.get(p), t=text(it); dishes.delete(p);
+      const img=`<img src="${photo(p)}" alt="${esc(t.name)}" width="900" height="600" loading="lazy">`;
+      return `<div class="zdish">${kind==="tall"?`<div class="zpic">${img}</div>`:img}<div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
+    }).join("");
+    const top=head?`<div class="zhead"><h3 class="zbig">${title}</h3></div>`:"";   /* крупно — название раздела */
+    return `<div class="ztile${kind?" z"+kind:""}">${top}<div class="zgrid">${items}</div></div>`;
+  };
+  let rows=GRID[s.es].map(row=>`<div class="zrow">${row.map(c=>c==="cover"?cover():c==="book"?book():tile(c)).join("")}</div>`).join("");
+  if(dishes.size) rows+=`<div class="zrow">${tile(["s3",[...dishes.keys()]])}</div>`;   /* новое блюдо без места в раскладке */
+  const white=GRID[s.es].some(row=>row.some(c=>c[2]==="name"));   /* тогда золотое название не повторяем */
+  return `<section id="sec-${i}" class="zsec">${white?"":`<h3 class="zbig">${title}</h3>`}${rows}</section>`;
+}
+function scrollMenuTo(el,behavior){
+  const layer=document.getElementById("carta"), bar=layer.querySelector(".menu-bar");
+  const top=el.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-58-bar.offsetHeight-16;
+  layer.scrollTo({top,behavior});
+}
+document.getElementById("cats").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sec]");
+  if(b) scrollMenuTo(document.getElementById(b.dataset.sec),"smooth");
+});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+  menuTab=b.dataset.tab;renderMenu();
+  const layer=document.getElementById("carta"), list=document.getElementById("carta-list");
+  if(layer.querySelector(".menu-bar").getBoundingClientRect().top-layer.getBoundingClientRect().top<=59) scrollMenuTo(list,"auto");
+}));
+
+/* ===== Бронирование стола =====
+   RESERVA_URL — адрес скрипта Google (см. исходники/google/ИНСТРУКЦИЯ.md).
+   Пока он пустой, заявка уходит готовым сообщением в WhatsApp, чтобы ни одна не потерялась. */
+const RESERVA_URL="";
+const RSV={horas:["12:00","12:30","13:00","13:30","14:00","14:30","15:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30"],
+  antes:60,      /* за сколько минут минимум можно бронировать на сегодня */
+  dias:60,       /* на сколько дней вперёд */
+  personas:10};
+const rsvForm=document.getElementById("rsv-form");
+/* дата и время в Аргентине, где бы ни находился гость */
+function ahora(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Argentina/Cordoba",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {dia:`${p.year}-${p.month}-${p.day}`, min:+p.hour*60+ +p.minute};
+}
+const sumar=(dia,n)=>new Date(Date.parse(dia+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const libres=dia=>{const a=ahora(); return RSV.horas.filter(h=>dia!==a.dia || +h.slice(0,2)*60+ +h.slice(3)>=a.min+RSV.antes)};
+function fillHoras(){
+  const en=document.documentElement.lang==="en", f=rsvForm.fecha, sel=rsvForm.hora, keep=sel.value;
+  const hs=libres(f.value);
+  const group=(name,list)=>list.length?`<optgroup label="${name}">${list.map(h=>`<option>${h}</option>`).join("")}</optgroup>`:"";
+  sel.innerHTML=`<option value="">${hs.length?(en?"Choose":"Elegí"):(en?"No times left today":"Hoy ya no quedan horarios")}</option>`+group(en?"Lunch":"Mediodía",hs.filter(h=>h<"18"))+group(en?"Dinner":"Noche",hs.filter(h=>h>"18"));
+  if(hs.includes(keep)) sel.value=keep;
+}
+function openReserva(){
+  const a=ahora(), f=rsvForm.fecha;
+  f.min=libres(a.dia).length?a.dia:sumar(a.dia,1); f.max=sumar(a.dia,RSV.dias);
+  if(!f.value||f.value<f.min) f.value=f.min;
+  fillHoras(); openLayer("reserva");
+}
+rsvForm.personas.innerHTML=Array.from({length:RSV.personas},(_,i)=>`<option${i===1?" selected":""}>${i+1}</option>`).join("");
+rsvForm.fecha.addEventListener("change",fillHoras);
+document.addEventListener("click",e=>{
+  const b=e.target.closest('[data-i18n="reservar"],[data-reservar]');
+  if(b){e.preventDefault(); openReserva()}
+});
+const waLink=text=>"https://wa.me/5493541292119?text="+encodeURIComponent(text);
+const waText=d=>`Hola TANTO, quiero reservar una mesa.\nFecha: ${d.fecha.split("-").reverse().join("/")}\nHora: ${d.hora}\nPersonas: ${d.personas}\nNombre: ${d.nombre}\nTeléfono: ${d.tel}`+(d.nota?`\nComentario: ${d.nota}`:"");
+function rsvDone(msg,wa){
+  rsvForm.hidden=true; document.getElementById("rsv-done").hidden=false;
+  document.getElementById("rsv-msg").textContent=msg;
+  const a=document.getElementById("rsv-wa"); a.hidden=!wa;
+  if(wa){a.href=wa; a.textContent=document.documentElement.lang==="en"?"Open WhatsApp":"Abrir WhatsApp"}
+}
+rsvForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const en=document.documentElement.lang==="en", err=document.getElementById("rsv-err"), btn=rsvForm.querySelector("[type=submit]");
+  const d=Object.fromEntries(new FormData(rsvForm));
+  err.hidden=true;
+  if(!libres(d.fecha).includes(d.hora)){fillHoras(); err.hidden=false; err.textContent=en?"Please choose another time.":"Elegí otro horario, por favor."; return}
+  if(!RESERVA_URL){
+    const link=waLink(waText(d)); window.open(link,"_blank","noopener");
+    rsvDone(en?"One last step: send the message in WhatsApp so we receive your booking.":"Último paso: enviá el mensaje en WhatsApp para que recibamos tu reserva.",link);
+    return;
+  }
+  btn.disabled=true;
+  try{
+    const r=await fetch(RESERVA_URL,{method:"POST",body:new URLSearchParams(d)});
+    if(!(await r.json()).ok) throw new Error("rechazada");
+    rsvDone(en?"Thank you! We have received your request.":"¡Gracias! Recibimos tu solicitud.");
+  }catch(x){
+    err.hidden=false;
+    err.innerHTML=`${en?"We could not send it.":"No pudimos enviarla."} <a href="${waLink(waText(d))}" target="_blank" rel="noopener">${en?"Send it on WhatsApp":"Mandala por WhatsApp"}</a>`;
+  }
+  btn.disabled=false;
+});
+document.getElementById("rsv-again").addEventListener("click",()=>{rsvForm.reset(); rsvForm.hidden=false; document.getElementById("rsv-done").hidden=true; openReserva()});
+
+const ES = {};
+document.querySelectorAll("[data-i18n]").forEach(el=>{ES[el.dataset.i18n]??=el.textContent});
+document.querySelectorAll("[data-i18n-html]").forEach(el=>{ES[el.dataset.i18nHtml]??=el.innerHTML});
+
+/* Галерея: настоящие фото блюд TANTO + фото места */
+const GAL_PLACE = [   /* фото, надпись ES, надпись EN, строка сверху ES, EN */
+  ["img/00-tanto-fachada.jpg","La cocina, nuestro mundo","La cocina, nuestro mundo","TANTO · Villa Carlos Paz","TANTO · Villa Carlos Paz"],
+  ["img/01-terraza-lago.jpg","La terraza","The terrace","Costanera de Villa Carlos Paz","Villa Carlos Paz lakefront"],
+  ["img/02-salon.jpg","El salón","The dining room","Todos los días · 12:00–15:30 y 20:30–00:00","Every day · 12:00–15:30 and 20:30–00:00"],
+  ["img/03-mesa.jpg","La mesa","The table","Reservas · WhatsApp 3541 29-2119","Bookings · WhatsApp 3541 29-2119"],
+  ["img/06-vino.jpg","Vinos","Wines","La carta","Our menu"]
+];
+const GAL_FOOD = ["langbbq","pavlova","papp-mar","emp-tartaras","cesar","rav-ossobuco","mero","mousse","costillas","lang-jamon","raviolone","pollo-ajo","cheesecake","emp-morcilla"];
+/* порядок: два одинаковых рядом, затем одно во всю ширину */
+const GAL_SHAPE = ["","","wide"];
+let galTab="todo", galList=[], galShown=[], lbPos=0;
+function dishName(slug,en){
+  for(const key in PHOTOS){
+    const k=PHOTOS[key].indexOf(slug); if(k<0) continue;
+    const [tab,es]=key.split("|"), sec=MENU.find(m=>m.tab===tab && m.es===es);
+    if(sec) return {name:(en && sec.items[k][4]) || sec.items[k][0], sec:en?sec.en:sec.es};
+  }
+  return {name:"TANTO",sec:""};
+}
+function renderGallery(){
+  const en=document.documentElement.lang==="en";
+  const food=GAL_FOOD.map(f=>{const d=dishName(f,en); return {src:`img/menu/${f}.jpg`,cap:d.name,kick:d.sec}});
+  const place=GAL_PLACE.map(([src,es,eng,kes,ken])=>({src,cap:en?eng:es,kick:en?ken:kes}));
+  if(galTab==="platos") galList=food;
+  else if(galTab==="lugar") galList=place;
+  else{                                   /* всё вперемешку: место через каждые три блюда */
+    galList=[]; let p=0;
+    food.forEach((x,i)=>{ if(i%3===0 && p<place.length) galList.push(place[p++]); galList.push(x); });
+  }
+  galShown=galList;
+  const grid=document.getElementById("gal-grid");
+  grid.innerHTML=galList.map((x,i)=>{
+    let shape=GAL_SHAPE[i%3];
+    if(i===galList.length-1 && (i%3===0)) shape="wide";   /* последнее фото без пары — во всю ширину */
+    return `<button type="button" data-i="${i}" class="${shape}" aria-label="${x.cap}"><img src="${x.src}" alt="${x.cap}" loading="lazy"><span class="gcap"><small>${x.kick}</small><b>${x.cap}</b></span></button>`;
+  }).join("");
+  galIO.disconnect();
+  grid.querySelectorAll("button").forEach(b=>galIO.observe(b));
+}
+/* фото мягко появляются при прокрутке */
+const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); galIO.unobserve(e.target)}}),{root:document.getElementById("galeria"),rootMargin:"0px 0px -6% 0px"});
+/* плавная прокрутка колёсиком в галерее (на телефоне — обычная) */
+["galeria","carta"].forEach(function(id){
+  const box=document.getElementById(id);
+  if(!matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+  let to=0, cur=0, run=false;
+  function step(){
+    cur+=(to-cur)*.09;
+    if(Math.abs(to-cur)<1 || !box.classList.contains("open")){cur=to; run=false}
+    box.scrollTo({top:cur,behavior:"instant"});
+    if(run) requestAnimationFrame(step);
+  }
+  box.addEventListener("wheel",e=>{
+    if(e.ctrlKey) return;
+    e.preventDefault();
+    if(!run) cur=to=box.scrollTop;
+    to=Math.max(0,Math.min(box.scrollHeight-box.clientHeight,to+e.deltaY*(e.deltaMode===1?40:1)));
+    if(!run){run=true; requestAnimationFrame(step)}
+  },{passive:false});
+});
+/* темнеет первое фото, пока меню наезжает на него */
+document.getElementById("carta").addEventListener("scroll",e=>{
+  const c=e.currentTarget.querySelector(".cover");
+  c.style.setProperty("--dim",Math.min(1,e.currentTarget.scrollTop/c.offsetHeight).toFixed(2));
+},{passive:true});
+function showPhoto(i){
+  lbPos=(i+galList.length)%galList.length;
+  const x=galList[lbPos], img=document.getElementById("lb-img");
+  img.src=x.src; img.alt=x.cap; document.getElementById("lb-cap").textContent=x.cap;
+}
+const lb=document.getElementById("lightbox");
+document.getElementById("gal-grid").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-i]"); if(!b) return;
+  galList=galShown; showPhoto(+b.dataset.i); lb.showModal();
+});
+document.querySelectorAll("[data-gal]").forEach(b=>b.addEventListener("click",()=>{
+  galTab=b.dataset.gal;
+  document.querySelectorAll("[data-gal]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  renderGallery();
+}));
+lb.querySelector(".lb-x").onclick=()=>lb.close();
+lb.querySelector(".lb-prev").onclick=()=>showPhoto(lbPos-1);
+lb.querySelector(".lb-next").onclick=()=>showPhoto(lbPos+1);
+lb.addEventListener("click",e=>{if(e.target===lb) lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowRight")showPhoto(lbPos+1); if(e.key==="ArrowLeft")showPhoto(lbPos-1)});
+let lbX=null;
+lb.addEventListener("touchstart",e=>{lbX=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{if(lbX===null)return; const d=e.changedTouches[0].clientX-lbX; lbX=null; if(Math.abs(d)>40) showPhoto(lbPos+(d<0?1:-1))});
+
+function setLang(l){
+  const d = l==="en"?EN:ES;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n]; if(v) el.textContent=v});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v) el.innerHTML=v});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
+  try{localStorage.setItem("tanto-lang",l)}catch(e){}
+  renderMenu();
+  renderGallery();
+  fillHoras();
+}
+renderMenu();
+renderGallery();
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let saved=null; try{saved=localStorage.getItem("tanto-lang")}catch(e){}
+if(saved==="en" || (!saved && !navigator.language.startsWith("es") && !navigator.language.startsWith("ru"))) setLang("en");
+
+/* ---------- Слайдер ---------- */
+const slides=[...document.querySelectorAll(".slide")], dots=document.querySelector(".dots");
+let cur=0, timer;
+slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Foto "+(i+1));b.onclick=()=>go(i);dots.append(b)});
+const track=document.querySelector(".track");
+const soft=matchMedia("(prefers-reduced-motion:no-preference)").matches?"smooth":"instant";
+function mark(i){
+  slides[cur].classList.remove("on"); cur=i; slides[cur].classList.add("on");
+  [...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===cur));
+  clearInterval(timer); timer=setInterval(()=>go(cur+1),6000);
+}
+function go(i){
+  const n=(i+slides.length)%slides.length, far=Math.abs(n-cur)>1;
+  track.scrollTo({left:n*track.clientWidth,behavior:far?"instant":soft});
+  mark(n);
+}
+document.querySelector(".prev").onclick=()=>go(cur-1);
+document.querySelector(".next").onclick=()=>go(cur+1);
+/* палец листает ленту сам; здесь только обновляем точки */
+let settle;
+track.addEventListener("scroll",()=>{
+  clearInterval(timer); clearTimeout(settle);
+  settle=setTimeout(()=>{if(!track.classList.contains("drag")) mark(Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth))))},120);
+},{passive:true});
+/* то же самое мышкой: потянуть фото */
+let drag=null;
+track.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="mouse"||e.button) return;
+  e.preventDefault(); clearInterval(timer);
+  drag={x:e.clientX,left:track.scrollLeft,from:cur}; track.classList.add("drag"); track.setPointerCapture(e.pointerId);
+});
+track.addEventListener("pointermove",e=>{if(drag) track.scrollLeft=drag.left-(e.clientX-drag.x)});
+function drop(e){
+  if(!drag) return;
+  const dx=e.clientX-drag.x, from=drag.from; drag=null;
+  const n=Math.max(0,Math.min(slides.length-1,Math.abs(dx)>40?from+(dx<0?1:-1):from));
+  track.scrollTo({left:n*track.clientWidth,behavior:soft}); mark(n);
+  setTimeout(()=>track.classList.remove("drag"),450);
+}
+track.addEventListener("pointerup",drop);
+track.addEventListener("pointercancel",drop);
+addEventListener("resize",()=>track.scrollTo({left:cur*track.clientWidth,behavior:"instant"}));
+go(0);
+
+/* ---------- Меню и окна ---------- */
+document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();
+  openDrawer(false);
+  document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"));
+  go(0);
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+const drawer=document.getElementById("drawer");
+function openDrawer(v){
+  drawer.classList.toggle("open",v); drawer.setAttribute("aria-hidden",!v);
+  document.querySelectorAll("[data-open-drawer]").forEach(b=>b.setAttribute("aria-expanded",v));
+  if(v) drawer.querySelector(".close").focus();
+}
+document.querySelectorAll("[data-open-drawer]").forEach(b=>b.onclick=()=>openDrawer(true));
+document.querySelector("[data-close-drawer]").onclick=()=>openDrawer(false);
+drawer.addEventListener("click",e=>{if(e.target===drawer)openDrawer(false)});
+
+function openLayer(id){
+  document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"));
+  openDrawer(false);
+  const l=document.getElementById(id); l.classList.add("open"); l.scrollTop=0;
+  l.querySelector("[data-close-layer]").focus();
+  if(id==="carta") spy();
+  if(id==="galeria") renderGallery();
+  reveal();
+}
+document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.layer==="carta"){menuTab=b.dataset.openTab||"cocina";renderMenu()}
+  openLayer(b.dataset.layer);
+}));
+document.querySelectorAll("[data-close-layer]").forEach(b=>b.onclick=()=>b.closest(".layer").classList.remove("open"));
+document.addEventListener("keydown",e=>{
+  if(lb.open) return;
+  if(e.key==="Escape"){openDrawer(false);document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"))}
+  if(e.key==="ArrowRight"&&!document.querySelector(".layer.open"))go(cur+1);
+  if(e.key==="ArrowLeft"&&!document.querySelector(".layer.open"))go(cur-1);
+});
+
+/* ---------- «Окно в TANTO»: заставка при входе ---------- */
+(function intro(){
+  if(!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const en=document.documentElement.lang==="en";
+  const box=document.createElement("div"); box.className="intro";
+  box.innerHTML=`<img src="img/00-tanto-fachada.jpg" alt=""><svg aria-hidden="true"><defs><mask id="intro-m"><rect width="100%" height="100%" fill="#fff"/><text fill="#000" text-anchor="middle">TANTO</text></mask></defs><rect width="100%" height="100%" fill="#14110F" mask="url(#intro-m)"/><text fill="none" stroke="#D6A15C" stroke-width="1.5" vector-effect="non-scaling-stroke" text-anchor="middle">TANTO</text></svg><p>${en?"Scroll or tap to come in":"Deslizá o tocá para entrar"}</p>`;
+  document.body.append(box);
+  const [word,edge]=box.querySelectorAll("text"), veil=box.querySelector("svg>rect"), hint=box.querySelector("p");
+  let p=0, goal=0, auto=false, y0=null, raf, wait;
+  function size(){
+    const w=box.clientWidth, h=box.clientHeight;
+    [word,edge].forEach(t=>{t.setAttribute("font-size",w*.25);t.setAttribute("x",w/2);t.setAttribute("y",h/2+w*.25*.35)});
+  }
+  let before=performance.now();
+  function draw(){
+    const now=performance.now(), dt=Math.min(1,(now-before)/1000); before=now;   /* скорость не зависит от мощности телефона */
+    if(auto) goal=Math.min(1,goal+dt*.55);
+    p+=(goal-p)*(1-Math.exp(-dt*9));
+    const w=box.clientWidth/2, h=box.clientHeight/2, z=1+Math.pow(Math.min(1,p/.8),3)*45;
+    [word,edge].forEach(t=>t.setAttribute("transform",`translate(${w} ${h}) scale(${z}) translate(${-w} ${-h})`));
+    edge.style.opacity=Math.max(0,1-p/.4);
+    veil.style.opacity=Math.min(1,Math.max(0,(.85-p)/.2));
+    hint.style.opacity=Math.max(0,1-p/.2);
+    box.style.opacity=Math.min(1,(1-p)/.12);
+    if(p>.99) return done();
+    raf=requestAnimationFrame(draw);
+  }
+  const push=d=>{clearTimeout(wait); auto=false; goal=Math.min(1,Math.max(0,goal+d)); if(goal>.6) auto=true; else wait=setTimeout(play,1800)};
+  const play=()=>{clearTimeout(wait); auto=true};
+  const key=e=>{e.stopImmediatePropagation(); if(["Escape","Tab"].includes(e.key)) done(); else {e.preventDefault(); play()}};
+  function done(){
+    cancelAnimationFrame(raf); clearTimeout(wait);
+    removeEventListener("keydown",key,true); removeEventListener("resize",size);
+    box.remove(); go(0);
+  }
+  box.addEventListener("wheel",e=>push(e.deltaY/1400),{passive:true});
+  box.addEventListener("pointerdown",e=>y0=e.clientY);
+  box.addEventListener("pointermove",e=>{if(y0===null || Math.abs(y0-e.clientY)<4) return; push((y0-e.clientY)/500); y0=e.clientY; box.dataset.drag=1});
+  box.addEventListener("pointerup",()=>{y0=null; if(!box.dataset.drag) play(); delete box.dataset.drag});
+  box.addEventListener("pointercancel",()=>y0=null);
+  addEventListener("keydown",key,true); addEventListener("resize",size);
+  wait=setTimeout(play,4000);      /* гость ничего не делает — входим сами */
+  document.fonts.ready.then(size); size(); draw();
+})();
+</script>
+<!-- Перенос в Figma: ?screen=home|carta|vinos|galeria|reserva показывает один экран целиком и без анимаций -->
+<script>
+(function(){
+  const screen=new URLSearchParams(location.search).get("screen"); if(!screen) return;
+  document.querySelector(".intro")?.remove();
+  document.head.insertAdjacentHTML("beforeend",`<style>
+    *{transition:none!important;animation:none!important}
+    .rv{opacity:1!important;translate:none!important}
+    img{scale:1!important}
+    .gal button{opacity:1!important;translate:none!important}
+    .panel{position:absolute}
+    .export .stage{display:none}
+    .export .layer.open{position:relative;inset:auto;overflow:visible;margin-left:var(--panel-w);min-height:100vh}
+    .export .layer-close,.export .menu-bar,.export #carta .cover,.export .zside img{position:relative;top:auto}
+    @media (max-width:860px){.export .layer.open{margin-left:0}.export .panel{display:none}.sticky{display:none}.mtop{position:absolute}}
+  </style>`);
+  if(screen!=="home"){
+    document.documentElement.classList.add("export");
+    if(screen==="carta"||screen==="vinos"){menuTab=screen==="vinos"?"vinos":"cocina"; renderMenu()}
+    openLayer(screen==="vinos"?"carta":screen);
+    if(screen==="reserva") openReserva();
+  }
+  document.querySelectorAll("img").forEach(i=>i.loading="eager");
+})();
+</script>
+</body>
+</html>
