@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TANTO · Restaurante en la costanera de Villa Carlos Paz</title>
 <meta name="description" content="TANTO — restaurante a orillas del lago San Roque en Villa Carlos Paz. Cocina de autor, vinos y vista al lago. Reservá tu mesa.">
+<!-- ТЕСТОВЫЙ АДРЕС: закрыт от поиска (регламент, этап 5). Перед запуском на боевом домене этот тег УБРАТЬ (этап 8). -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1714">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"TANTO",
+ "description":"Restaurante a orillas del lago San Roque en Villa Carlos Paz. Cocina de autor, vinos y vista al lago.",
+ "address":{"@type":"PostalAddress","streetAddress":"Av. Arturo Umberto Illia esq. Sion","addressLocality":"Villa Carlos Paz","addressRegion":"Córdoba","addressCountry":"AR"},
+ "telephone":"+543541544012",
+ "sameAs":["https://www.instagram.com/tanto.vcp/"],
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"15:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"20:30","closes":"23:59"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -507,9 +517,9 @@ img{display:block;max-width:100%}
     <header class="cover">
       <img src="img/menu/cover.jpg" alt="" width="1800" height="1100">
       <div>
-    <p class="kicker" data-i18n="carta-k">Cocina de autor</p>
+    <p class="kicker">Cocina de autor</p>
     <h2 class="h2" id="carta-h" data-i18n="carta">La carta</h2>
-    <p class="lead" data-i18n="carta-lead">La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.</p>
+    <p class="lead">La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.</p>
       </div>
     </header>
     <div class="menu-bar">
@@ -865,13 +875,23 @@ function spy(){
 }
 document.getElementById("carta").addEventListener("scroll",spy,{passive:true});
 
+/* Свой заголовок и описание для каждой вкладки: [надпись сверху, описание] — сначала ES, потом EN */
+const TAB_INTRO={
+  cocina:{k:["Cocina de autor","Signature cuisine"], l:["La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.","Our kitchen, our world: raw bar, meats, homemade pasta, fish and seafood, with a list of Argentine wines to match."]},
+  bebidas:{k:["Para brindar","Cheers"], l:["Limonadas, cervezas, espumantes y bebidas sin alcohol. Para empezar, acompañar la comida o cerrar la noche.","Lemonades, beers, sparkling wines and soft drinks. To start, to go with your meal, or to close the night."]},
+  vinos:{k:["Carta de vinos","Wine list"], l:["Vinos argentinos elegidos por nuestro sommelier. Te ayudamos a encontrar el que mejor acompañe tu plato.","Argentine wines chosen by our sommelier. We will help you find the one that best suits your dish."]},
+  anonuevo:{k:["✦ Noche especial","✦ Special night"], l:["Menú especial para la noche de Año Nuevo: entradas, platos principales, postre y menú para los chicos.","Our special New Year's Eve menu: starters, main courses, dessert and a menu for the kids."]}
+};
 function renderMenu(){
   const en=document.documentElement.lang==="en";
   const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const secs=MENU.filter(s=>s.tab===menuTab);
+  const intro=TAB_INTRO[menuTab]||TAB_INTRO.cocina, coverBox=document.querySelector("#carta .cover");
+  coverBox.querySelector(".kicker").textContent=en?intro.k[1]:intro.k[0];
+  coverBox.querySelector(".lead").textContent=en?intro.l[1]:intro.l[0];
   document.getElementById("carta-list").classList.add("zh");
   /* у вин наверху своё фото */
-  document.querySelector("#carta .cover img").src={vinos:"img/06-vino.jpg",bebidas:"img/menu/cover-bebidas.jpg",anonuevo:"img/menu/cover-anonuevo.jpg"}[menuTab]||"img/menu/cover.jpg";
+  document.querySelector("#carta .cover img").src={vinos:"img/06-vino.jpg",bebidas:"img/menu/cover-bebidas.jpg",anonuevo:"img/menu/cover-anonuevo-podarki.jpg"}[menuTab]||"img/menu/cover.jpg";
   document.getElementById("carta-list").innerHTML = secs.map((s,i)=>{
     const pics=PHOTOS[s.tab+"|"+s.es], banner=BANNERS[s.es], title=esc(en?s.en:s.es);
     const text=it=>{
@@ -1208,6 +1228,20 @@ track.addEventListener("pointerup",drop);
 track.addEventListener("pointercancel",drop);
 addEventListener("resize",()=>track.scrollTo({left:cur*track.clientWidth,behavior:"instant"}));
 go(0);
+/* параллакс на главном экране: фото движется чуть медленнее ленты, как на Kuma's Corner.
+   Сдвиг до 5% ширины — он укладывается в запас, который даёт зум фото (1.11), поэтому краёв не видно */
+const parallaxOK=matchMedia("(prefers-reduced-motion:no-preference)").matches;
+function parallax(){
+  if(!parallaxOK) return;
+  const w=track.clientWidth;
+  slides.forEach((s,i)=>{
+    const off=(i*w-track.scrollLeft)/w;      /* где сейчас фото: 0 — по центру, ±1 — на полэкрана */
+    s.querySelector("img").style.translate=(-off*5).toFixed(2)+"% 0";
+  });
+}
+track.addEventListener("scroll",parallax,{passive:true});
+addEventListener("resize",parallax);
+parallax();
 
 /* ---------- Меню и окна ---------- */
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{
