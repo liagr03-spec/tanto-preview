@@ -19,18 +19,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/00-tanto-fachada.jpg">
+<link rel="preload" as="image" href="img/03-salon-cena.jpg">
 <style>
 :root{
   --panel:#1B1714;
   --ink:#F3ECE2;
   --muted:#A99F93;
   --line:#6B5F50;
-  --accent:#D6A15C;   /* золото вечерних огней */
+  --accent:#F1EDE4;   /* спокойный кремовый — один цвет на всём сайте */
   --white:#14110F;    /* тёмный фон окон */
   --hair:#3A332C;
   color-scheme:dark;
   --panel-w:clamp(260px,22vw,340px);
+  --orange:#F1EDE4;
   --serif:"Cormorant Garamond",Georgia,serif;
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -57,12 +58,17 @@ img{display:block;max-width:100%}
 .logo:hover{opacity:.7}
 .layer-close .layer-logo{display:none}
 .logo b{color:var(--accent)}
+/* логотип TANTO (официальный, белый на прозрачном фоне) */
+.logo img{display:block;width:240px;max-width:100%;height:auto}
+.sheet .logo img,.mtop .logo img{width:150px}
 .tagline{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
 .actions{display:grid;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:5px;font-size:13.5px;text-align:center;transition:background .25s,color .25s}
 .btn:hover{background:var(--ink);color:var(--white)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--white);font-weight:600}
 .btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+/* подсветка кнопок слева: при наведении и у открытого раздела — оранжевым */
+.actions .btn:hover,.actions .btn.is-active{background:transparent;border-color:var(--orange);color:var(--orange)}
 .info{margin-top:auto;padding-top:36px;font-size:13.5px}
 .info h3{font-size:13.5px;font-weight:600;margin-bottom:4px}
 .info p{color:var(--muted)}
@@ -78,14 +84,19 @@ img{display:block;max-width:100%}
 
 /* ===== Слайдер на весь экран ===== */
 .stage{position:fixed;inset:0 0 0 var(--panel-w);background:#111;overflow:hidden}
-.track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
-.track::-webkit-scrollbar{display:none}
-.track.drag{scroll-snap-type:none;cursor:grabbing}
-.slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.track{position:relative;width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:pan-y}
+.track.drag{cursor:grabbing}
+/* фото лежат друг на друге и плавно сменяют одно другое (растворение) */
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 1.4s}
+.slide.on{opacity:1;visibility:visible;z-index:1}
 .slide img{-webkit-user-drag:none;user-select:none}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 0s 1.2s}
-.slide.on img{transform:scale(1.11);transition:transform 9s ease-out}
-@starting-style{.slide.on img{transform:scale(1)}}
+.slide video{width:100%;height:100%;object-fit:cover;display:block}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.slide video{transform:scale(1.06)}
+/* смена фото: экран на миг темнеет до цвета сайта и светлеет на новом фото (без приближения) */
+.stage::after{content:"";position:absolute;inset:0;background:#0b0907;opacity:0;pointer-events:none;z-index:5}
+.stage.dip::after{animation:dipDark 1s ease both}
+@keyframes dipDark{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
 .cap{position:absolute;left:32px;bottom:28px;color:#fff;font-family:var(--serif);font-size:17px;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .arrow{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;display:grid;place-items:center;color:#fff;opacity:.85;z-index:2;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
 .arrow:hover{opacity:1}
@@ -106,7 +117,8 @@ img{display:block;max-width:100%}
 .close{width:32px;height:32px;display:grid;place-items:center;margin:-4px -6px 0 0}
 .nav{margin-top:30px;display:grid;gap:6px}
 .nav button,.nav a{font-family:var(--serif);font-size:30px;line-height:1.15;text-align:left;transition:color .2s}
-.nav button:hover,.nav a:hover{color:var(--accent)}
+.nav button:hover,.nav a:hover,.nav button.is-active{color:var(--orange)}
+.nav button.is-active{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 .sheet .info{margin-top:auto}
 
 /* ===== Окна: карта, галерея, о нас ===== */
@@ -141,8 +153,8 @@ img{display:block;max-width:100%}
 .carta img{background:#241f1b}
 .carta ul{list-style:none}
 /* Бронирование стола */
-#reserva{background:linear-gradient(rgba(14,11,9,.55),rgba(14,11,9,.68)),url("img/reserva-salon.jpg") center 55%/cover var(--bg,#14110f)}
-.rsv{max-width:640px;margin:0 auto;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);background:rgba(28,23,19,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:32px 36px 36px;color-scheme:dark}
+#reserva{background:linear-gradient(rgba(14,11,9,.6),rgba(14,11,9,.75)),url("img/14-terraza-reserva.jpg") center 55%/cover var(--bg,#14110f)}
+.rsv{max-width:640px;margin:0 auto;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);background:rgba(28,23,19,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:32px 36px 36px;color-scheme:dark}
 .rsv h2{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;text-transform:uppercase}
 .rsv>p{color:var(--muted);margin:8px 0 24px}
 .rsv form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -265,6 +277,28 @@ img{display:block;max-width:100%}
 .gal-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:48px;padding:34px 20px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .gal-cta p{width:100%;text-align:center;font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.1}
 .gal-cta .btn{min-width:220px}
+/* Галерея: одна фото на весь экран, без обрезки; внизу черточки-разделы, по бокам стрелки */
+#galeria{background:#14110f;overflow:hidden}
+#galeria .layer-close{position:absolute;top:0;left:0;right:0;background:none;z-index:4}
+#galeria .layer-close button{color:#F3ECE2}
+.gal-view{position:absolute;inset:0}
+.gal-stage{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;padding:0;z-index:1}
+/* фон за фото: та же фотография, размытая и затемнённая — заполняет пустые места, сама фото не обрезается */
+.gal-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.4);transform:scale(1.05)}
+.gal-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0}
+.gal-arrow{position:absolute;top:50%;translate:0 -50%;width:56px;height:56px;display:grid;place-items:center;color:#F3ECE2;z-index:3;transition:color .2s}
+.gal-arrow:hover{color:var(--orange)}
+.gal-prev{left:12px}
+.gal-next{right:12px}
+/* разделы — текстом вверху слева */
+.gal-tabs{position:absolute;left:22px;top:22px;display:flex;flex-wrap:wrap;gap:6px 22px;z-index:4}
+.gal-tabs button{font-size:13.5px;color:#F3ECE2;opacity:.55;padding:0 0 5px;border-bottom:1px solid transparent;transition:opacity .25s,color .25s}
+.gal-tabs button:hover{opacity:1;color:var(--accent)}
+.gal-tabs button[aria-selected="true"]{opacity:1;border-bottom-color:var(--accent)}
+/* прогресс просмотра внизу справа: черточки показывают, где мы в ленте фото */
+.gal-dash{position:absolute;right:32px;bottom:34px;display:flex;gap:7px;z-index:3;pointer-events:none}
+.gal-dash i{display:block;width:22px;height:2px;background:rgba(255,255,255,.35);transition:background .3s}
+.gal-dash i.on{background:#fff}
 .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:56px 70px;background:rgba(10,8,7,.96);color:var(--ink)}
 .lightbox[open]{display:flex;align-items:center;justify-content:center}
 .lightbox figure{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%;min-height:0}
@@ -433,12 +467,12 @@ img{display:block;max-width:100%}
 
   <div class="brand">
     <small data-i18n="restaurante">Restaurante</small>
-    <h1><a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a></h1>
+    <h1><a class="logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a></h1>
     <p class="tagline" data-i18n="tagline">La cocina, nuestro mundo…</p>
   </div>
 
   <nav class="actions" aria-label="Acciones">
-    <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+    <a class="btn" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
     <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
     <button class="btn" data-layer="galeria" data-i18n="galeria">Galería</button>
     <button class="btn" type="button" data-layer="ubicacion" data-i18n="llegar">Cómo llegar</button>
@@ -472,12 +506,10 @@ img{display:block;max-width:100%}
 <main class="stage" aria-roledescription="carousel" aria-label="Fotos de TANTO">
 
   <div class="track">
-  <div class="slide on"><img src="img/00-tanto-fachada.jpg" alt="Fachada de TANTO de noche" fetchpriority="high"><p class="cap" data-i18n="cap0">TANTO, en la costanera</p></div>
-  <div class="slide"><img src="img/01-terraza-lago.jpg" alt="Terraza con vista al lago"><p class="cap" data-i18n="cap1">La terraza frente al lago</p></div>
-  <div class="slide"><img src="img/02-salon.jpg" alt="Salón del restaurante"><p class="cap" data-i18n="cap2">Nuestro salón</p></div>
-  <div class="slide"><img src="img/04-steak.jpg" alt="Bife con espárragos"><p class="cap" data-i18n="cap3">Carnes a las brasas</p></div>
-  <div class="slide"><img src="img/05-pasta.jpg" alt="Pastas caseras"><p class="cap" data-i18n="cap4">Pastas caseras</p></div>
-  <div class="slide"><img src="img/06-vino.jpg" alt="Copas de vino tinto"><p class="cap" data-i18n="cap5">Vinos con guía de sommelier</p></div>
+  <div class="slide on"><img src="img/03-salon-cena.jpg" alt="Salón con mesas preparadas para la cena" style="object-position:50% 60%"></div>
+  <div class="slide"><img src="img/04-steak.jpg" alt="Bife con espárragos"></div>
+  <div class="slide"><img src="img/13-tomahawk-horizontal.jpg" alt="Tomahawk a la parrilla con salsas" style="object-position:40% 50%"></div>
+  <div class="slide"><img src="img/15-terraza-lago-graded.jpg" alt="Terraza con vista al lago" style="object-position:50% 40%"></div>
   </div>
 
   <button class="arrow prev" aria-label="Anterior"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 2 14l13 13"/></svg></button>
@@ -489,7 +521,7 @@ img{display:block;max-width:100%}
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="sheet" role="dialog" aria-label="Menú">
     <div class="sheet-top">
-      <a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a>
+      <a class="logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a>
       <button class="close" data-close-drawer aria-label="Cerrar">
         <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg>
       </button>
@@ -512,7 +544,7 @@ img{display:block;max-width:100%}
 
 <!-- ОКНО: КАРТА БЛЮД -->
 <section class="layer" id="carta" aria-labelledby="carta-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
   <div class="layer-in">
     <header class="cover">
       <img src="img/menu/cover.jpg" alt="" width="1800" height="1100">
@@ -538,7 +570,7 @@ img{display:block;max-width:100%}
 
 <!-- ОКНО: БРОНЬ СТОЛА -->
 <section class="layer" id="reserva" aria-labelledby="rsv-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
   <div class="layer-in">
     <div class="rsv">
       <h2 id="rsv-h" data-i18n="rsv-h">Reservar mesa</h2>
@@ -570,29 +602,25 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- ОКНО: ГАЛЕРЕЯ -->
-<section class="layer" id="galeria" aria-labelledby="gal-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
-  <div class="layer-in">
-    <p class="kicker">TANTO</p>
-    <h2 class="h2" id="gal-h" data-i18n="galeria">Galería</h2>
-    <div class="tabs gal-tabs">
+<section class="layer" id="galeria" aria-label="Galería" role="dialog">
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="gal-view">
+    <div class="gal-bg" id="gal-bg" aria-hidden="true"></div>
+    <figure class="gal-stage"><img id="gal-img" src="" alt=""></figure>
+    <button type="button" class="gal-arrow gal-prev" aria-label="Anterior"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 2 14l13 13"/></svg></button>
+    <button type="button" class="gal-arrow gal-next" aria-label="Siguiente"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 1 13 13L1 27"/></svg></button>
+    <div class="gal-tabs" role="tablist">
       <button type="button" data-gal="todo" aria-selected="true" data-i18n="gal-all">Todo</button>
       <button type="button" data-gal="platos" data-i18n="gal-food">Nuestros platos</button>
       <button type="button" data-gal="lugar" data-i18n="gal-place">El lugar</button>
     </div>
-    <div class="gal" id="gal-grid"></div>
-    <div class="gal-cta">
-      <p data-i18n="gal-cta">¿Venís a probarlo?</p>
-      <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
-      <a class="btn" href="https://www.instagram.com/tanto.vcp/" target="_blank" rel="noopener" data-i18n="gal-ig">Más fotos en Instagram</a>
-    </div>
-    <p class="note" data-i18n="gal-note">Tocá una foto para verla en grande. Algunas fotos del salón y la terraza son ilustrativas.</p>
+    <div class="gal-dash" id="gal-dash" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- ОКНО: О НАС -->
 <section class="layer" id="nosotros" aria-labelledby="nos-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
   <div class="layer-in">
     <div class="about">
       <div>
@@ -620,7 +648,7 @@ img{display:block;max-width:100%}
 </dialog>
 
 <section class="layer" id="ubicacion" aria-labelledby="ubi-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
   <div class="layer-in">
     <p class="kicker" data-i18n="ubi-k">Cómo llegar</p>
     <h2 class="h2" id="ubi-h" data-i18n="ubicacion">Ubicación</h2>
@@ -632,14 +660,14 @@ img{display:block;max-width:100%}
 
 <!-- Нижняя панель на телефоне -->
 <div class="mtop">
-  <a class="logo" href="./" data-home aria-label="TANTO — inicio">TANTO<b>.</b></a>
+  <a class="logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a>
   <button class="menu-btn" data-open-drawer aria-expanded="false" aria-controls="drawer">
     <span data-i18n="menu">Menú</span>
     <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
   </button>
 </div>
 <div class="sticky">
-  <a class="btn primary" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+  <a class="btn" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
   <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
 </div>
 
@@ -1049,13 +1077,15 @@ const GAL_PLACE = [   /* фото, надпись ES, надпись EN, стр�
   ["img/00-tanto-fachada.jpg","La cocina, nuestro mundo","La cocina, nuestro mundo","TANTO · Villa Carlos Paz","TANTO · Villa Carlos Paz"],
   ["img/01-terraza-lago.jpg","La terraza","The terrace","Costanera de Villa Carlos Paz","Villa Carlos Paz lakefront"],
   ["img/02-salon.jpg","El salón","The dining room","Todos los días · 12:00–15:30 y 20:30–00:00","Every day · 12:00–15:30 and 20:30–00:00"],
-  ["img/03-mesa.jpg","La mesa","The table","Reservas · WhatsApp 3541 29-2119","Bookings · WhatsApp 3541 29-2119"],
-  ["img/06-vino.jpg","Vinos","Wines","La carta","Our menu"]
+  ["img/06-vino.jpg","Vinos","Wines","La carta","Our menu"],
+  ["img/galeria/salon-ventana.jpg","El salón","The dining room","",""],
+  ["img/galeria/terraza-arbol.jpg","La terraza","The terrace","",""],
+  ["img/galeria/bodega-vinos.jpg","Bodega","Wine cellar","",""]
 ];
-const GAL_FOOD = ["langbbq","pavlova","papp-mar","emp-tartaras","cesar","rav-ossobuco","mero","mousse","costillas","lang-jamon","raviolone","pollo-ajo","cheesecake","emp-morcilla"];
+const GAL_FOOD = ["costillas","raviolone","pollo-ajo","img/galeria/platos-carne-maiz.jpg"];
 /* порядок: два одинаковых рядом, затем одно во всю ширину */
 const GAL_SHAPE = ["","","wide"];
-let galTab="todo", galList=[], galShown=[], lbPos=0;
+let galTab="todo", galList=[], galShown=[], lbPos=0, galPos=0;
 function dishName(slug,en){
   for(const key in PHOTOS){
     const k=PHOTOS[key].indexOf(slug); if(k<0) continue;
@@ -1066,23 +1096,29 @@ function dishName(slug,en){
 }
 function renderGallery(){
   const en=document.documentElement.lang==="en";
-  const food=GAL_FOOD.map(f=>{const d=dishName(f,en); return {src:`img/menu/${f}.jpg`,cap:d.name,kick:d.sec}});
+  const food=GAL_FOOD.map(f=>{const d=dishName(f,en); return {src:f.startsWith("img/")?f:`img/menu/${f}.jpg`,cap:d.name,kick:d.sec}});
   const place=GAL_PLACE.map(([src,es,eng,kes,ken])=>({src,cap:en?eng:es,kick:en?ken:kes}));
   if(galTab==="platos") galList=food;
   else if(galTab==="lugar") galList=place;
   else{                                   /* всё вперемешку: место через каждые три блюда */
-    galList=[]; let p=0;
-    food.forEach((x,i)=>{ if(i%3===0 && p<place.length) galList.push(place[p++]); galList.push(x); });
+    galList=[]; const n=Math.max(food.length,place.length);
+    for(let i=0;i<n;i++){ if(i<place.length) galList.push(place[i]); if(i<food.length) galList.push(food[i]); }
   }
-  galShown=galList;
-  const grid=document.getElementById("gal-grid");
-  grid.innerHTML=galList.map((x,i)=>{
-    let shape=GAL_SHAPE[i%3];
-    if(i===galList.length-1 && (i%3===0)) shape="wide";   /* последнее фото без пары — во всю ширину */
-    return `<button type="button" data-i="${i}" class="${shape}" aria-label="${x.cap}"><img src="${x.src}" alt="${x.cap}" loading="lazy"><span class="gcap"><small>${x.kick}</small><b>${x.cap}</b></span></button>`;
-  }).join("");
-  galIO.disconnect();
-  grid.querySelectorAll("button").forEach(b=>galIO.observe(b));
+  galShown=galList; galPos=0; showGal(0);
+}
+/* показать одну фото на весь экран, без обрезки */
+function showGal(i){
+  if(!galShown.length) return;
+  galPos=(i+galShown.length)%galShown.length;
+  const x=galShown[galPos], img=document.getElementById("gal-img");
+  img.src=x.src; img.alt=x.cap;
+  document.getElementById("gal-bg").style.backgroundImage=`url("${x.src}")`;
+  document.querySelectorAll("[data-gal]").forEach(b=>b.setAttribute("aria-selected",b.dataset.gal===galTab));
+  /* черточки внизу: если фото много, показываем до 9 черточек, которые отмечают, где мы в ленте */
+  const seg=9, n=galShown.length, dash=document.getElementById("gal-dash");
+  const count=Math.min(n,seg), on=n<=seg?galPos:Math.floor(galPos*seg/n);
+  if(dash.children.length!==count) dash.innerHTML=Array.from({length:count},()=>"<i></i>").join("");
+  [...dash.children].forEach((d,k)=>d.classList.toggle("on",k===on));
 }
 /* фото мягко появляются при прокрутке */
 const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); galIO.unobserve(e.target)}}),{root:document.getElementById("galeria"),rootMargin:"0px 0px -6% 0px"});
@@ -1149,9 +1185,16 @@ carta.addEventListener("click",e=>{if(e.target.matches(dishSel)) zoomDish(e.targ
 carta.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(dishSel)){e.preventDefault(); zoomDish(e.target)}});
 const dishKeys=()=>carta.querySelectorAll(dishSel).forEach(x=>{x.tabIndex=0; x.setAttribute("role","button")});
 new MutationObserver(dishKeys).observe(carta,{childList:true,subtree:true}); dishKeys();
-document.getElementById("gal-grid").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-i]"); if(!b) return;
-  openZoom(galShown,+b.dataset.i,[...e.currentTarget.querySelectorAll("button[data-i]")].sort((p,q)=>p.dataset.i-q.dataset.i).map(x=>x.querySelector("img")));
+document.querySelector(".gal-prev").onclick=()=>showGal(galPos-1);
+document.querySelector(".gal-next").onclick=()=>showGal(galPos+1);
+document.getElementById("gal-img").addEventListener("click",()=>showGal(galPos+1));
+const galView=document.querySelector(".gal-view"); let gX=null;
+galView.addEventListener("touchstart",e=>{gX=e.touches[0].clientX},{passive:true});
+galView.addEventListener("touchend",e=>{if(gX===null) return; const d=e.changedTouches[0].clientX-gX; gX=null; if(Math.abs(d)>40) showGal(galPos+(d<0?1:-1))});
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("galeria").classList.contains("open")||lb.open) return;
+  if(e.key==="ArrowRight") showGal(galPos+1);
+  if(e.key==="ArrowLeft") showGal(galPos-1);
 });
 document.querySelectorAll("[data-gal]").forEach(b=>b.addEventListener("click",()=>{
   galTab=b.dataset.gal;
@@ -1191,57 +1234,33 @@ let cur=0, timer;
 slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Foto "+(i+1));b.onclick=()=>go(i);dots.append(b)});
 const track=document.querySelector(".track");
 const soft=matchMedia("(prefers-reduced-motion:no-preference)").matches?"smooth":"instant";
+let dipReady=false;
 function mark(i){
+  const changed=i!==cur;
   slides[cur].classList.remove("on"); cur=i; slides[cur].classList.add("on");
   [...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===cur));
-  clearInterval(timer); timer=setInterval(()=>go(cur+1),6000);
+  clearInterval(timer); timer=setInterval(()=>go(cur+1),5000);
 }
 function go(i){
   const n=(i+slides.length)%slides.length, far=Math.abs(n-cur)>1;
-  track.scrollTo({left:n*track.clientWidth,behavior:far?"instant":soft});
   mark(n);
 }
 document.querySelector(".prev").onclick=()=>go(cur-1);
 document.querySelector(".next").onclick=()=>go(cur+1);
 /* палец листает ленту сам; здесь только обновляем точки */
 let settle;
-track.addEventListener("scroll",()=>{
-  clearInterval(timer); clearTimeout(settle);
-  settle=setTimeout(()=>{if(!track.classList.contains("drag")) mark(Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth))))},120);
-},{passive:true});
 /* то же самое мышкой: потянуть фото */
-let drag=null;
-track.addEventListener("pointerdown",e=>{
-  if(e.pointerType!=="mouse"||e.button) return;
-  e.preventDefault(); clearInterval(timer);
-  drag={x:e.clientX,left:track.scrollLeft,from:cur}; track.classList.add("drag"); track.setPointerCapture(e.pointerId);
+let sx=null;
+track.addEventListener("pointerdown",e=>{sx=e.clientX; clearInterval(timer);});
+track.addEventListener("pointerup",e=>{
+  if(sx===null) return;
+  const dx=e.clientX-sx; sx=null;
+  if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); else go(cur);
 });
-track.addEventListener("pointermove",e=>{if(drag) track.scrollLeft=drag.left-(e.clientX-drag.x)});
-function drop(e){
-  if(!drag) return;
-  const dx=e.clientX-drag.x, from=drag.from; drag=null;
-  const n=Math.max(0,Math.min(slides.length-1,Math.abs(dx)>40?from+(dx<0?1:-1):from));
-  track.scrollTo({left:n*track.clientWidth,behavior:soft}); mark(n);
-  setTimeout(()=>track.classList.remove("drag"),450);
-}
-track.addEventListener("pointerup",drop);
-track.addEventListener("pointercancel",drop);
-addEventListener("resize",()=>track.scrollTo({left:cur*track.clientWidth,behavior:"instant"}));
-go(0);
+track.addEventListener("pointercancel",()=>{sx=null;});
+go(0); dipReady=true;
 /* параллакс на главном экране: фото движется чуть медленнее ленты, как на Kuma's Corner.
    Сдвиг до 5% ширины — он укладывается в запас, который даёт зум фото (1.11), поэтому краёв не видно */
-const parallaxOK=matchMedia("(prefers-reduced-motion:no-preference)").matches;
-function parallax(){
-  if(!parallaxOK) return;
-  const w=track.clientWidth;
-  slides.forEach((s,i)=>{
-    const off=(i*w-track.scrollLeft)/w;      /* где сейчас фото: 0 — по центру, ±1 — на полэкрана */
-    s.querySelector("img").style.translate=(-off*5).toFixed(2)+"% 0";
-  });
-}
-track.addEventListener("scroll",parallax,{passive:true});
-addEventListener("resize",parallax);
-parallax();
 
 /* ---------- Меню и окна ---------- */
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e=>{
@@ -1261,10 +1280,12 @@ document.querySelectorAll("[data-open-drawer]").forEach(b=>b.onclick=()=>openDra
 document.querySelector("[data-close-drawer]").onclick=()=>openDrawer(false);
 drawer.addEventListener("click",e=>{if(e.target===drawer)openDrawer(false)});
 
+/* подсветка открытого раздела в боковом меню */
+function setActive(id){document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("is-active",b.dataset.layer===id))}
 function openLayer(id){
   document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"));
   openDrawer(false);
-  const l=document.getElementById(id); l.classList.add("open"); l.scrollTop=0;
+  const l=document.getElementById(id); l.classList.add("open"); l.scrollTop=0; setActive(id);
   l.querySelector("[data-close-layer]").focus();
   if(id==="carta") spy();
   if(id==="galeria") renderGallery();
@@ -1274,10 +1295,10 @@ document.querySelectorAll("[data-layer]").forEach(b=>b.addEventListener("click",
   if(b.dataset.layer==="carta"){menuTab=b.dataset.openTab||"cocina";renderMenu()}
   openLayer(b.dataset.layer);
 }));
-document.querySelectorAll("[data-close-layer]").forEach(b=>b.onclick=()=>b.closest(".layer").classList.remove("open"));
+document.querySelectorAll("[data-close-layer]").forEach(b=>b.onclick=()=>{b.closest(".layer").classList.remove("open"); setActive(null)});
 document.addEventListener("keydown",e=>{
   if(lb.open) return;
-  if(e.key==="Escape"&&!lb.open){openDrawer(false);document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"))}
+  if(e.key==="Escape"&&!lb.open){openDrawer(false);document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"));setActive(null)}
   if(e.key==="ArrowRight"&&!document.querySelector(".layer.open"))go(cur+1);
   if(e.key==="ArrowLeft"&&!document.querySelector(".layer.open"))go(cur-1);
 });
@@ -1287,7 +1308,7 @@ document.addEventListener("keydown",e=>{
   if(!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
   const en=document.documentElement.lang==="en";
   const box=document.createElement("div"); box.className="intro";
-  box.innerHTML=`<img src="img/00-tanto-fachada.jpg" alt=""><svg aria-hidden="true"><defs><mask id="intro-m"><rect width="100%" height="100%" fill="#fff"/><text fill="#000" text-anchor="middle">TANTO</text></mask></defs><rect width="100%" height="100%" fill="#14110F" mask="url(#intro-m)"/><text fill="none" stroke="#D6A15C" stroke-width="1.5" vector-effect="non-scaling-stroke" text-anchor="middle">TANTO</text></svg><p>${en?"Scroll or tap to come in":"Deslizá o tocá para entrar"}</p>`;
+  box.innerHTML=`<img src="img/00-tanto-fachada.jpg" alt=""><svg aria-hidden="true"><defs><mask id="intro-m"><rect width="100%" height="100%" fill="#fff"/><text fill="#000" text-anchor="middle">TANTO</text></mask></defs><rect width="100%" height="100%" fill="#14110F" mask="url(#intro-m)"/><text fill="none" stroke="#F1EDE4" stroke-width="1.5" vector-effect="non-scaling-stroke" text-anchor="middle">TANTO</text></svg><p>${en?"Scroll or tap to come in":"Deslizá o tocá para entrar"}</p>`;
   document.body.append(box);
   const [word,edge]=box.querySelectorAll("text"), veil=box.querySelector("svg>rect"), hint=box.querySelector("p");
   let p=0, goal=0, auto=false, y0=null, raf, wait;
