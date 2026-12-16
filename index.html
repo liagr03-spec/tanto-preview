@@ -64,11 +64,12 @@ img{display:block;max-width:100%}
 .tagline{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
 .actions{display:grid;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:5px;font-size:13.5px;text-align:center;transition:background .25s,color .25s}
-.btn:hover{background:var(--ink);color:var(--white)}
+@media (hover:hover){.btn:hover{background:var(--ink);color:var(--white)}}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--white);font-weight:600}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+@media (hover:hover){.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}}
 /* подсветка кнопок слева: при наведении и у открытого раздела — оранжевым */
-.actions .btn:hover,.actions .btn.is-active{background:transparent;border-color:var(--orange);color:var(--orange)}
+@media (hover:hover){.actions .btn:hover{background:transparent;border-color:var(--orange);color:var(--orange)}}
+.actions .btn.is-active{background:transparent;border-color:var(--orange);color:var(--orange)}
 .info{margin-top:auto;padding-top:36px;font-size:13.5px}
 .info h3{font-size:13.5px;font-weight:600;margin-bottom:4px}
 .info p{color:var(--muted)}
@@ -130,7 +131,17 @@ img{display:block;max-width:100%}
 .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 18px}
 .lead{max-width:56ch;color:var(--muted)}
-#carta .layer-close{height:58px;align-items:center;background:var(--white)}
+#carta .layer-close{height:58px;align-items:center;background:var(--white);display:flex;gap:10px;padding:0 6px 0 16px;justify-content:flex-start}
+#carta .layer-close button[data-close-layer]{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+/* Меню: разделы — плитки как на образце: активный раздел залит светлым, остальные — тёмными плитками; листаются пальцем вправо */
+#carta .layer-close .tabs{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:4px 0}
+#carta .layer-close .tabs::-webkit-scrollbar{display:none}
+.menu-bar .tabs button,#carta .layer-close .tabs button{flex:0 0 auto;border:1px solid rgba(241,237,228,.16);border-radius:12px;background:rgba(241,237,228,.06);padding:8px 14px;font-size:13.5px;color:#D9D2C6;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+.menu-bar .tabs button:hover,#carta .layer-close .tabs button:hover{background:rgba(241,237,228,.14);color:var(--ink)}
+.menu-bar .tabs button[aria-selected="true"],#carta .layer-close .tabs button[aria-selected="true"]{background:#F1EDE4;border-color:#F1EDE4;color:#14110F;font-weight:600}
+.menu-bar .tabs .special,#carta .layer-close .tabs .special{color:var(--accent)}
+#carta .layer-close .tabs button[aria-selected="true"].special{color:#14110F}
+.layer-close button span{display:none}
 .menu-bar{position:sticky;top:58px;z-index:2;background:var(--white);margin-top:20px;padding:12px 0 10px;border-bottom:1px solid var(--hair)}
 .menu-bar .tabs{margin-top:0}
 .cats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;justify-content:center}
@@ -181,7 +192,7 @@ img{display:block;max-width:100%}
 .ztile .zhead .btn{margin-top:12px;width:100%}
 /* Кухня — «журнальное» меню клетками (по примеру Лии) */
 .carta.zh{gap:48px;container-type:inline-size}
-.zsec{border:1px solid var(--line);outline:1px solid var(--hair);outline-offset:5px;margin:0 6px}
+.zsec{border:1px solid var(--line);margin:0 6px}
 .carta .zsec>h3{padding:16px 18px}
 .zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #463E35}
 .zsec>.zrow:first-child{border-top:0}
@@ -224,7 +235,7 @@ img{display:block;max-width:100%}
   .zcover .zbig{font-size:74px}
 }
 /* Вид 1 — печатная карта */
-.carta .print{border:1px solid var(--line);outline:1px solid var(--hair);outline-offset:5px;padding:34px 40px 40px;margin:0 6px}
+.carta .print{border:1px solid var(--line);padding:34px 40px 40px;margin:0 6px}
 .carta .print h3{text-align:center;font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:27px;line-height:1.25;color:var(--accent);margin-bottom:24px}
 .carta .banner{width:100%;object-fit:cover}
 /* у каждого блюда своё фото */
@@ -375,7 +386,9 @@ img{display:block;max-width:100%}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
   .facts strong{font-size:24px}
   .map{aspect-ratio:4/3}
-  .sticky{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;position:fixed;left:0;right:0;bottom:0;z-index:11;padding:6px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(27,23,20,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hair)}
+  .sticky{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;position:fixed;left:0;right:0;bottom:0;z-index:11;transform:translateZ(0);-webkit-transform:translateZ(0);padding:6px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(27,23,20,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hair);transition:opacity .3s}
+  /* кнопки внизу — только на первом экране; при прокрутке вниз и внутри разделов меню — скрыты */
+  body.scrolled .sticky,body:has(.layer.open) .sticky{opacity:0;visibility:hidden;pointer-events:none}
   .sticky .btn{min-height:44px}
 }
 .foot>span{white-space:nowrap}
@@ -415,6 +428,7 @@ img{display:block;max-width:100%}
 #carta #carta-list{margin-top:0;padding-top:48px}
 /* фото в меню появляются так же, как в галерее */
 .zpic,.zphoto{overflow:hidden}
+.zempty{aspect-ratio:3/2;width:100%;background:#1d1815;border-radius:4px}
 /* эффект «Photo Grid»: фото чуть притемнены, оживают под курсором и раскрываются на весь экран */
 .carta :is(.zdish,.zphoto,.zside) img{cursor:zoom-in}
 @media (hover:hover){
@@ -512,8 +526,6 @@ img{display:block;max-width:100%}
   <div class="slide"><img src="img/15-terraza-lago-graded.jpg" alt="Terraza con vista al lago" style="object-position:50% 40%"></div>
   </div>
 
-  <button class="arrow prev" aria-label="Anterior"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 2 14l13 13"/></svg></button>
-  <button class="arrow next" aria-label="Siguiente"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 1 13 13L1 27"/></svg></button>
   <div class="dots"></div>
 </main>
 
@@ -544,7 +556,15 @@ img{display:block;max-width:100%}
 
 <!-- ОКНО: КАРТА БЛЮД -->
 <section class="layer" id="carta" aria-labelledby="carta-h" role="dialog">
-  <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
+  <div class="layer-close">
+    <div class="tabs" role="tablist" aria-label="Secciones de la carta">
+      <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
+      <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
+      <button role="tab" data-tab="vinos" aria-selected="false" data-i18n="t-vinos">Vinos</button>
+      <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">❄ Año Nuevo</button>
+    </div>
+    <button data-close-layer aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button>
+  </div>
   <div class="layer-in">
     <header class="cover">
       <img src="img/menu/cover.jpg" alt="" width="1800" height="1100">
@@ -555,12 +575,6 @@ img{display:block;max-width:100%}
       </div>
     </header>
     <div class="menu-bar">
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
-      <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
-      <button role="tab" data-tab="vinos" aria-selected="false" data-i18n="t-vinos">Vinos</button>
-      <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">✦ Año Nuevo</button>
-    </div>
     <div class="cats" id="cats"></div>
     </div>
     <div class="carta" id="carta-list"></div>
@@ -681,8 +695,8 @@ const EN = {
   "reservar":"Book a table","carta":"Our menu","galeria":"Gallery","llegar":"Directions","gal-all":"All","gal-food":"Our dishes","gal-place":"The place","gal-cta":"Come and try it","gal-ig":"More photos on Instagram","gal-note":"Tap a photo to enlarge it. Some dining room and terrace photos are illustrative.","ubi-open":"Open the route in Google Maps ↗","nosotros":"About us","ubicacion":"Location",
   "horario-t":"Hours:","horario":"Open daily\n12:00–15:30 · 20:30–00:00","reservas-t":"Bookings:","direccion-t":"Address:","cerrar":"Close",
   "cap0":"TANTO, on the lakefront","cap1":"The lakeside terrace","cap2":"Our dining room","cap3":"Grilled meats","cap4":"Homemade pasta","cap5":"Wines with our sommelier",
-  "carta-k":"Signature cuisine","carta-lead":"Our kitchen, our world: raw bar, meats, homemade pasta, fish and seafood, with a list of Argentine wines to match.",
-  "t-cocina":"Food","t-bebidas":"Drinks","t-vinos":"Wines","t-anonuevo":"✦ New Year's Eve","nye-btn":"✦ New Year's Eve menu",
+  "carta-k":"Signature cuisine","carta-lead":"Our kitchen, our world: raw bar, meats, handmade pasta, fish and seafood, paired with Argentine wines.",
+  "t-cocina":"Food","t-bebidas":"Drinks","t-vinos":"Wines","t-anonuevo":"❄ New Year's Eve","nye-btn":"✦ New Year's Eve menu",
   "carta-note":"🍷 — suggested wine pairing. Gluten-free options: ask your waiter. Photos are for illustration.",
   "nos-k":"Our story","nos-h":"There is so much more to discover around a table",
   "nos-1":"TANTO was born on the lakefront of Villa Carlos Paz, facing Lake San Roque. A kitchen with a global outlook: meats, homemade pasta and seafood prepared with technique and seasonal produce.",
@@ -699,89 +713,96 @@ const PAIR = {
   rosado:"Tiempo al tiempo rosado dulce de malbec", blanco:"Tiempo al tiempo blanco dulce torrontés"
 };
 const MENU = [
- {tab:"cocina", es:"Crudos", en:"Raw bar", items:[
-  ["Tartar de carne en caracú","lomo de ternera, alcaparras, pepinillos, cebolla morada, especias","beef tenderloin, capers, gherkins, red onion, spices",null,"Beef tartare on marrow bone"],
-  ["Ceviche de langostinos","langostinos, naranja, lima, cebolla morada, cilantro, chile, especias","prawns, orange, lime, red onion, coriander, chili, spices","chardonnay","Prawn ceviche"],
-  ["Tartar de atún con mango y maracuyá","atún rojo, palta, aceite de oliva, aceite de sésamo y cebolla crispy","bluefin tuna, avocado, olive oil, sesame oil, crispy onion",null,"Tuna tartare with mango & passion fruit"]]},
+ {tab:"cocina", es:"Crudo", en:"Raw bar", items:[
+  ["Carpaccio de ternera","lomo de ternera, alcaparras, especias, tomates secos, parmesano, crema de balsamico","thinly sliced beef tenderloin, capers, spices, sun-dried tomatoes, parmesan and a balsamic drizzle",null,"Beef carpaccio"],
+  ["Ceviche de langostinos y frutillas","langostinos, frutillas, lima, cebolla morada, cilantro, chile, especias","prawns and strawberries cured in lime, with red onion, coriander, chili and spices",null,"Prawn & strawberry ceviche"],
+  ["Tiradito de atún","atún rojo, salsa de palta, cebolla morada, especias","bluefin tuna, avocado sauce, red onion and spices",null,"Tuna tiradito"]]},
  {tab:"cocina", es:"Entradas frías", en:"Cold starters", items:[
-  ["Plato de fiambres","jamón, chorizo, basturma, roastbeef, pastrón de lengua, tomates confitados y olivas","ham, chorizo, basturma, roast beef, tongue pastrami, confit tomatoes and olives",null,"Cold cuts platter"],
-  ["Plato de quesos","brie, gruyère, queso de cabra, roquefort, parmesano","brie, gruyère, goat cheese, roquefort, parmesan",null,"Cheese platter"],
-  ["Vitello tonnato","roastbeef, salsa tonnato","roast beef, tonnato sauce"],
+  ["Plato de fiambres","jamón de pato, chorizo, basturma, pastrón de lengua, tomates confitados y olivas","duck ham, chorizo, basturma, tongue pastrami, slow-roasted tomatoes and olives",null,"Cold cuts platter"],
+  ["Plato de quesos","Gruyère, queso de cabra, roquefort, parmesano","Gruyère, goat cheese, Roquefort and parmesan",null,"Cheese platter"],
+  ["Ciruela y stracciatella","ciruelas confitadas, stracciatella, hierbas frescas, cebolla morada, aceite de oliva, crema de balsamico","candied plums, stracciatella, fresh herbs, red onion, olive oil and balsamic cream",null,"Plums with stracciatella"],
   ["Gravlax de trucha","trucha curada con especias","spice-cured trout",null,"Trout gravlax"]]},
- {tab:"cocina", es:"Entradas calientes", en:"Hot starters", items:[
-  ["Caracú asado","caracú, panagrattato, tostadas","roasted marrow bone, panagrattato, toast",null,"Roasted marrow bone"],
-  ["Langostinos BBQ y queso azul","langostinos, salsa de BBQ de jengibre, salsa de queso azul","prawns, ginger BBQ sauce, blue cheese sauce",null,"BBQ prawns & blue cheese"],
-  ["Provoleta","con hongos · con pimientos asados y panceta","with mushrooms · with roasted peppers and bacon"],
-  ["Berenjena ahumada","berenjena, queso de cabra, salsa gamadari, salsa fresca de tomates","aubergine, goat cheese, gamadari sauce, fresh tomato salsa",null,"Smoked aubergine"],
-  ["Mollejas en cremoso de choclo","","",null,"Sweetbreads on creamy corn"]]},
- {tab:"cocina", es:"Empanadas", en:"Empanadas", items:[
-  ["Empanadas de morcilla","morcilla, pera, queso azul","blood sausage, pear, blue cheese",null,"Blood sausage empanadas"],
-  ["Empanadas tártaras","carne, papas, cebolla","beef, potatoes, onion",null,"Tatar empanadas"],
-  ["Cheburek de carne","carne, cebolla","beef, onion",null,"Beef cheburek"],
-  ["Cheburek de cebolla y queso","","",null,"Onion & cheese cheburek"]]},
  {tab:"cocina", es:"Ensaladas", en:"Salads", items:[
-  ["Ensalada César","hojas de lechuga, salsa César, crutones, parmesano · clásica, con pollo, con langostinos o con trucha","lettuce, Caesar dressing, croutons, parmesan · classic, with chicken, prawns or trout",null,"Caesar salad"],
-  ["Ensalada de trucha con salsa curry","mezcla de hojas verdes, manzana verde, pepino, morrón, cebolla morada, trucha curada y salsa curry","mixed greens, green apple, cucumber, pepper, red onion, cured trout and curry sauce",null,"Trout salad with curry sauce"],
-  ["Ensalada de remolacha y queso de cabra","rúcula, cebolla morada, pistacho, reducción de balsámico","rocket, red onion, pistachio, balsamic reduction",null,"Beetroot & goat cheese salad"]]},
+  ["Ensalada César","hojas de lechuga, salsa César, crutones, parmesano · clásica · con pollo · con langostinos · con trucha","crisp lettuce, Caesar dressing, croutons and parmesan · classic · with chicken · with prawns · with trout",null,"Caesar salad"],
+  ["Ensalada de rúcula y lengua","rúcula, pastrón de lengua, salsa gamadari, tomates secos, maní","rocket, tongue pastrami, gamadari sauce, sun-dried tomatoes and peanuts",null,"Rocket and tongue salad"],
+  ["Ensalada de sandía y stracciatella","sandía, stracciatella, hierbas frescas, cebolla morada, tomates cherry, reducción de balsamico","watermelon, stracciatella, fresh herbs, red onion, cherry tomatoes and a balsamic reduction",null,"Watermelon and stracciatella salad"]]},
  {tab:"cocina", es:"Sopas", en:"Soups", items:[
-  ["Tom Yum","mariscos, leche de coco, jengibre, cilantro, lima, hongos, choclo, crema","seafood, coconut milk, ginger, coriander, lime, mushrooms, corn, cream"],
-  ["Sopa de arvejas y ahumados","cebolla, arvejas, panceta, cerdo, ajo, zanahoria","onion, peas, bacon, pork, garlic, carrot",null,"Pea soup with smoked meats"],
-  ["Sopa del día","consultá a tu camarero","ask your waiter",null,"Soup of the day"]]},
+  ["Tom Yum","mariscos, leche de coco, jengibre, cilantro, lima, hongos, choclo, crema","seafood in a coconut broth with ginger, coriander, lime, mushrooms, sweet corn and cream",null,"Tom Yum"],
+  ["Gazpacho","tomate, cebolla, pepino, pimiento, aceite de oliva, especias, con stracciatella o langostinos","chilled tomato, onion, cucumber and pepper with olive oil and spices, topped with stracciatella or prawns",null,"Gazpacho"],
+  ["Sopas del día","consultá a tu camarero","ask your waiter",null,"Soup of the day"]]},
+ {tab:"cocina", es:"Entradas calientes", en:"Hot starters", items:[
+  ["Caracu asado","caracu, panagrattato, tostadas","roasted bone marrow with panagrattato and toast",null,"Roasted bone marrow"],
+  ["Langostinos BBQ y queso azul","langostinos, salsa de BBQ de jengibre, salsa de queso azul","prawns glazed in ginger BBQ sauce, with blue cheese sauce",null,"BBQ prawns & blue cheese"],
+  ["Provoleta","con hongos · con pimientos asados y panceta","with mushrooms · with roasted peppers and bacon",null,"Provoleta"],
+  ["Berenjena ahumada","berenjena, queso de cabra, salsa gamadari, salsa fresca de tomates","smoked aubergine with goat cheese, gamadari sauce and fresh tomato salsa",null,"Smoked aubergine"],
+  ["Papas salteadas con hongos","papas, cebolla, hongos, ajo, perejil","potatoes sautéed with onion, mushrooms, garlic and parsley",null,"Sautéed potatoes with mushrooms"]]},
+ {tab:"cocina", es:"Empanadas", en:"Empanadas", items:[
+  ["Empanadas de cerdo BBQ","bondiola, cebolla, especias, arándanos, pasas","pulled pork shoulder, onion, spices, cranberries and raisins",null,"BBQ pork empanadas"],
+  ["Empanadas de morcilla y queso azul","morcilla, cebolla morada, queso azul, peras","blood sausage, red onion, blue cheese and pear",null,"Blood sausage & blue cheese empanadas"],
+  ["Cheburek de carne","carne, cebolla","beef and onion",null,"Beef cheburek"],
+  ["Cheburek de cebolla y queso","provoleta, cebolla","provoleta cheese and onion",null,"Onion and cheese cheburek"]]},
  {tab:"cocina", es:"Pescados y mariscos", en:"Fish & seafood", items:[
-  ["Mero, chorizo y hashbrown","con salsa de vino blanco y ciboulette","with white wine and chive sauce",null,"Grouper, chorizo & hash brown"],
-  ["Pacú","con salsa criolla con dátiles y papines","with criolla sauce, dates and baby potatoes"],
-  ["Langostinos y jamón","con puré y salsa tom yum","with mash and tom yum sauce",null,"Prawns & ham"],
-  ["Calamares, langostinos y chorizo","mariscos, chorizo, salsa de tomate, morrón y papines","seafood, chorizo, tomato sauce, pepper and baby potatoes","cabsauv","Squid, prawns & chorizo"]]},
- {tab:"cocina", es:"Carne", en:"Meat", items:[
-  ["Steak Tomahawk","papas fritas y ensalada de tomates · consultá a tu camarero","fries and tomato salad · ask your waiter","malbec"],
-  ["Lomo de ternera en salsa de pimienta verde","lomo de ternera, pimienta verde, crema, puré de coliflor","beef tenderloin, green peppercorn, cream, cauliflower purée",null,"Beef tenderloin, green peppercorn sauce"],
-  ["Steak con salsa de hongos","bife ancho, champiñones, aceite de trufa, crema, especias, puré de zanahorias","rib eye, mushrooms, truffle oil, cream, spices, carrot purée",null,"Steak with mushroom sauce"],
+  ["Sierra y mar","trucha, mariscos, salsa Tom Yum, arroz","trout and seafood with Tom Yum sauce and rice",null,"Sierra y mar"],
+  ["Pacú","con salsa criolla con dátiles y papines","with criolla sauce, dates and baby potatoes",null,"Pacú"],
+  ["Salmón asado","salmón, brócoli, salsa de limones salados","salmon with broccoli and salted lemon sauce",null,"Roasted salmon"],
+  ["Calamares, langostinos y chorizo","mariscos, chorizo, salsa de tomate, morrón y papines","seafood, chorizo, tomato sauce, peppers and baby potatoes",null,"Squid, prawns & chorizo"]]},
+ {tab:"cocina", es:"Carnes", en:"Meats", items:[
+  ["Steak con especias árabes","entrecot, especias, puré de coliflor, manteca de París","entrecôte with spices, cauliflower purée and Paris butter",null,"Steak with Arabic spices"],
+  ["Entrecot y langostinos","entrecot, langostinos, chimichurri verde y papas fritas","entrecôte and prawns with green chimichurri and fries",null,"Entrecôte and prawns"],
+  ["Beef stroganoff","lomo de ternera, chimichurri verde, hongos, crema y puré de papas","beef tenderloin with green chimichurri, mushrooms, cream and mashed potatoes",null,"Beef stroganoff"],
+  ["Steak con salsa de hongos","bife ancho, champiñones, aceite de trufa, crema, especias, puré de zanahorias","rib eye with mushrooms, truffle oil, cream, spices and carrot purée",null,"Steak with mushroom sauce"],
   ["Bife ancho","","",null,"Rib eye"],
-  ["Costillas de cerdo BBQ","costillas de cerdo, salsa de BBQ de jengibre, batata asada","pork ribs, ginger BBQ sauce, roasted sweet potato","cabfranc","BBQ pork ribs"],
-  ["Filet de pollo en crema de ajos negros","pechuga de pollo, crema, ajo negro, anchoa, papines","chicken breast, cream, black garlic, anchovy, baby potatoes",null,"Chicken fillet in black garlic cream"],
+  ["Codillo de cerdo","codillo de cerdo, salsa hoisin, batata asada","pork hock glazed in hoisin sauce, with roasted sweet potato",null,"Pork hock"],
+  ["Filet de pollo en crema de ajos negros","pechuga de pollo, crema, ajo negro, anchoa, papines","chicken breast in a black garlic and anchovy cream, with baby potatoes",null,"Chicken fillet in black garlic cream"],
   ["Filet de pollo","","",null,"Chicken fillet"],
-  ["Carrillera de ternera","con puré trufado","with truffled mash","bonarda","Braised beef cheek"]]},
+  ["Carrillera de ternera","con puré trufado","braised beef cheek with truffle mash",null,"Beef cheek"]]},
+ {tab:"cocina", es:"Carnes de caza", en:"Game meats", items:[
+  ["Pato","confit de pato, salsa de frutos rojos y cochujang, con papas doradas","duck confit with red berry and cochujang sauce and golden potatoes",null,"Duck"],
+  ["Ciervo","brochetas de ciervo, salsa de arope de chañar y verduras asadas","venison skewers with chañar syrup sauce and roasted vegetables",null,"Venison"],
+  ["Llama","milanesas de llama, humita y salsa criolla","llama milanesas with humita and criolla sauce",null,"Llama"]]},
  {tab:"cocina", es:"Pastas", en:"Pasta", items:[
   ["Papardelles con mariscos","","",null,"Seafood pappardelle"],
-  ["Ravioles de ossobuco","salsa de carne y misso, crema","meat and miso sauce, cream",null,"Osso buco ravioli"],
-  ["Ravioles de mortadela","con pesto de pistachos y brócoli","with pistachio pesto and broccoli",null,"Mortadella ravioli"],
-  ["Raviolone con ricotta","con salsa de hongos y aceite de trufa","with mushroom sauce and truffle oil"],
-  ["Papardelles TANTO","berenjena, pimiento, carne, salsa de tomate","aubergine, pepper, beef, tomato sauce",null,"Pappardelle TANTO"]]},
- {tab:"cocina", es:"Postres", en:"Desserts", items:[
-  ["Tiramisú","",""],
-  ["Cheesecake San Sebastián","",""],
-  ["Medovik","torta rusa de miel y crema ácida","Russian honey cake with sour cream"],
-  ["Anna Pavlova","","","rosado"],
-  ["Volcán de chocolate","","",null,"Chocolate lava cake"],
-  ["Mousse de palta","con salsa de mango y maracuyá","with mango and passion fruit sauce","blanco","Avocado mousse"],
-  ["Helados","","",null,"Ice cream"]]},
+  ["Ravioles de ossobuco","salsa de carne y misso, crema","osso buco ravioli in a meat and miso sauce with cream",null,"Osso buco ravioli"],
+  ["Sorrentinos de cordero","manteca, salvia, salsa de carne, frutos secos","lamb sorrentinos with butter, sage, a rich meat sauce and nuts",null,"Lamb sorrentinos"],
+  ["Ñoquis con ragout","ñoquis, carrillera de ternera, arrabiata, albahaca","gnocchi with beef cheek ragout, arrabbiata and basil",null,"Gnocchi with ragout"],
+  ["Pasta del día","consulte a su camarero","ask your waiter",null,"Pasta of the day"]]},
  {tab:"cocina", es:"Menú infantil", en:"Kids' menu", items:[
-  ["Milanesitas de peceto con papas fritas","con bebida y postre (hasta 10 años)","with drink and dessert (up to 10 years)",null,"Beef milanesa with fries"],
-  ["Ñoquis con crema","con bebida y postre (hasta 10 años)","with drink and dessert (up to 10 years)",null,"Gnocchi with cream"]]},
- {tab:"bebidas", es:"Limonadas", en:"Lemonades", items:[
-  ["Clásica","","",null,"Classic"],["Cítrica","","",null,"Citrus"],["Mango - Maracuyá","","",null,"Mango & passion fruit"],
-  ["Pera, jengibre y romero","","",null,"Pear, ginger & rosemary"],["Frutos rojos","","",null,"Red berries"]]},
- {tab:"bebidas", es:"Bebidas sin alcohol", en:"Soft drinks", items:[
-  ["Agua sin gas","","",null,"Still water"],["Agua con gas","","",null,"Sparkling water"],
-  ["Agua saborizada","","",null,"Flavoured water"],["Gaseosa","","",null,"Soda"]]},
- {tab:"bebidas", es:"Bebidas con alcohol", en:"Beer & aperitifs", items:[
-  ["Stella Artois","473 cc","473 ml"],["Corona","710 cc · 330 cc","710 ml · 330 ml"],["Patagonia","730 cc","730 ml"],
-  ["Gancia","",""],["Martini","",""],["Aperol","",""],["Fernet","",""],["Vermut","",""]]},
+  ["Milanesitas de peceto con papas fritas","con bebida y postre","with a drink and dessert",null,"Beef milanesitas with fries"],
+  ["Ñoquis con crema","con bebida y postre","with a drink and dessert",null,"Gnocchi with cream"]]},
  {tab:"bebidas", es:"Espumantes", en:"Sparkling", items:[
-  ["#","Las Perdices"],["Extra Brut Champenoise","",""],["Brut Nature Champenoise","",""],["Sweety Dulce Natural","",""],
-  ["#","Lamadrid"],["Tiempo al Tiempo rosado dulce de malbec","",""],["Tiempo al Tiempo blanco dulce torrontés","",""]]},
- {tab:"vinos", es:"Finca Atos · Piattelli", en:"Finca Atos · Piattelli", items:[
-  ["#","Bodega Finca Atos"],["Sauvignon Blanc Abocado 2022","",""],["Naranjo de Sauvignon Blanc","",""],["Pinot Noir","",""],["Merlot Reserva","",""],["Malbec Reserva","",""],
-  ["#","Bodega Piattelli (Salta)"],["Torrontés Reserva","",""],["Malbec Reserva","",""],["Cabernet Sauvignon","",""],["Natural Sweet de Torrontés","",""]]},
- {tab:"vinos", es:"Las Perdices · Lamadrid", en:"Las Perdices · Lamadrid", items:[
-  ["#","Bodega Las Perdices"],["Sauvignon Blanc Reserva","",""],["Chardonnay Reserva","",""],["Malbec Reserva","",""],["Pinot Noir Reserva","",""],["Cabernet Reserva","",""],
-  ["#","Bodega Lamadrid"],["Reserva Malbec","",""],["Reserva Cabernet Franc","",""],["Reserva Cabernet Sauvignon","",""],["Reserva Bonarda","",""],["Reserva Chardonnay","",""]]},
- {tab:"vinos", es:"Catena Zapata · Universo Vigil", en:"Catena Zapata · Universo Vigil", items:[
-  ["#","Bodega Catena Zapata"],["Saint Felicien Malbec","",""],["Saint Felicien Cabernet Franc","",""],["DV Malbec-Malbec","",""],["DV Cabernet-Malbec","",""],
-  ["#","Bodega Universo Vigil"],["Losance Chardonnay","",""],["Losance Rosé-Malbec","",""]]},
- {tab:"vinos", es:"Vinos de alta gama", en:"Premium wines", items:[
-  ["Gran Reserva Malbec 2018","Finca Atos","Finca Atos"],["Gran Enemigo Corte","Cabernet Franc - Malbec","Cabernet Franc - Malbec"],
-  ["Bressano Chardonnay","Blend de terroirs","Terroir blend"],["Lamadrid Matilde Malbec","",""]]}
+  ["Brunette 0% Alcohol Catena Zapata","","",null,"Brunette 0% Alcohol Catena Zapata"],
+  ["Chac Chac Brut Rosé Las Perdices","","",null,"Chac Chac Brut Rosé Las Perdices"],
+  ["Extra Brut Champenoise Las Perdices","","",null,"Extra Brut Champenoise Las Perdices"],
+  ["Brut Natura Las Perdices","","",null,"Brut Natura Las Perdices"],
+  ["Sweety Dulce Natural Las Perdices","","",null,"Sweety Dulce Natural Las Perdices"]]},
+ {tab:"bebidas", es:"Bebidas con alcohol", en:"Spirits & aperitifs", items:[
+  ["Gin","","",null,"Gin"],["Tequila Jose Cuervo","","",null,"Jose Cuervo tequila"],["Ron","","",null,"Rum"],
+  ["Ballantines","","",null,"Ballantine's"],["Jamenson","","",null,"Jameson"],["Coñac","","",null,"Cognac"],
+  ["Campari","","",null,"Campari"],["Aperol","","",null,"Aperol"],["Fernet Branca / Menta","","",null,"Fernet Branca / Mint"],
+  ["Jagermeister","","",null,"Jägermeister"],["Baileys","","",null,"Baileys"],["Tia Maria","","",null,"Tia Maria"],
+  ["Martini Extra Dry","","",null,"Martini Extra Dry"],["Vermut","","",null,"Vermouth"],["Gancia","","",null,"Gancia"]]},
+ {tab:"vinos", es:"Distintos", en:"Various", items:[
+  ["Tinto del Pueblo Bodega Durigutti","","",null,"Tinto del Pueblo, Bodega Durigutti"],
+  ["Puna Tempranillo Cachi- Salta Bodega Puna","","",null,"Puna Tempranillo Cachi, Salta, Bodega Puna"],
+  ["Naranjo Savignon Blanc Bodega Finca Atos","","",null,"Naranjo Sauvignon Blanc, Bodega Finca Atos"],
+  ["Finca Camiñas Garnacha Bodega Finca Camiñas","","",null,"Finca Camiñas Garnacha, Bodega Finca Camiñas"]]},
+ {tab:"vinos", es:"Piattelli", en:"Piattelli", items:[
+  ["Torrontés","","",null,"Torrontés"],["Malbec Reserva","","",null,"Malbec Reserva"],
+  ["Cabernet Savignon Reserva","","",null,"Cabernet Sauvignon Reserva"],["Natural Sweet de Torrontés","","",null,"Natural Sweet Torrontés"]]},
+ {tab:"vinos", es:"Las Perdices", en:"Las Perdices", items:[
+  ["Chardonnay Reserva","","",null,"Chardonnay Reserva"],["Malbec Reserva 3/8","","",null,"Malbec Reserva 3/8"],
+  ["Pinot Noir Reserva","","",null,"Pinot Noir Reserva"],["Cabernet Reserva","","",null,"Cabernet Reserva"],
+  ["Ancellotta Ala Colorada","","",null,"Ancellotta Ala Colorada"],["Savignon Blanc Varietal 3/8","","",null,"Sauvignon Blanc Varietal 3/8"]]},
+ {tab:"vinos", es:"Lamadrid", en:"Lamadrid", items:[
+  ["Reserva Malbec","","",null,"Reserva Malbec"],["Reserva Cabernet Franc","","",null,"Reserva Cabernet Franc"],
+  ["Reserva Bonarda","","",null,"Reserva Bonarda"],["Reserva Chardonnay","","",null,"Reserva Chardonnay"],
+  ["Matilde Malbec","","",null,"Matilde Malbec"]]},
+ {tab:"vinos", es:"Catena Zapata", en:"Catena Zapata", items:[
+  ["Saint Felicien Malbec","","",null,"Saint Felicien Malbec"],["Saint Felicien Cabernet Franc","","",null,"Saint Felicien Cabernet Franc"],
+  ["Saint Felicien Fume Blanc","","",null,"Saint Felicien Fume Blanc"],["DV Malbec-Malbec","","",null,"DV Malbec-Malbec"],
+  ["DV Cabernet-Malbec","","",null,"DV Cabernet-Malbec"],["DV Histórico Semillon-Chenin","","",null,"DV Historic Semillon-Chenin"],
+  ["Nicasia Red Blend","","",null,"Nicasia Red Blend"],["Nicasia Brand Blend","","",null,"Nicasia Brand Blend"],
+  ["Gran Enemigo corte Cabernet Franc-Malbec","","",null,"Gran Enemigo blend Cabernet Franc-Malbec"]]}
 ];
 /* Новогоднее меню (сторис Instagram @tanto.vcp, декабрь 2026) */
 MENU.push(
@@ -810,18 +831,18 @@ MENU.push(
   ["Reservas","WhatsApp 3541 29-2119 · Tel. 3541 544012","WhatsApp 3541 29-2119 · Phone 3541 544012",null,"Bookings"]]}
 );
 let menuTab="cocina";
-/* Фото блюд (временные, из интернета). Ключ — название раздела; порядок = порядок блюд. */
+/* Фото блюд: порядок фото = порядок блюд. "_e…" — блюдо без фото (пустое место) */
 const PHOTOS = {
- "cocina|Crudos":["tartar","ceviche","atun"],
- "cocina|Entradas frías":["fiambres","quesos","vitello","gravlax"],
- "cocina|Entradas calientes":["caracu","langbbq","provoleta","berenjena","mollejas"],
- "cocina|Empanadas":["emp-morcilla","emp-tartaras","cheb-carne","cheb-queso"],
- "cocina|Ensaladas":["cesar","ens-trucha","ens-remolacha"],
- "cocina|Sopas":["tomyum","arvejas","sopadia"],
- "cocina|Pescados y mariscos":["mero","pacu","lang-jamon","calamares"],
- "cocina|Carne":["tomahawk","lomo","hongos","bife","costillas","pollo-ajo","pollo","carrillera"],
- "cocina|Pastas":["papp-mar","rav-ossobuco","rav-mortadela","raviolone","papp-tanto"],
- "cocina|Postres":["tiramisu","cheesecake","medovik","pavlova","volcan","mousse","helados"],
+ "cocina|Crudo":["tartar","ceviche","atun"],
+ "cocina|Entradas frías":["fiambres","quesos","_e2","gravlax"],
+ "cocina|Ensaladas":["cesar","_e1","_e2"],
+ "cocina|Sopas":["tomyum","_e1","sopadia"],
+ "cocina|Entradas calientes":["caracu","langbbq","provoleta","berenjena","_e4"],
+ "cocina|Empanadas":["_e0","emp-morcilla","cheb-carne","cheb-queso"],
+ "cocina|Pescados y mariscos":["_e0","pacu","_e2","calamares"],
+ "cocina|Carnes":["_e0","_e1","_e2","hongos","bife","_e5","pollo-ajo","pollo","carrillera"],
+ "cocina|Carnes de caza":["_e0","_e1","_e2"],
+ "cocina|Pastas":["papp-mar","rav-ossobuco","_e2","_e3","_e4"],
  "cocina|Menú infantil":["milanesa","noquis"],
  "anonuevo|Entradas":["vitello","nye-olivier"],
  "anonuevo|Platos principales":["nye-salmon","nye-bife","rav-ossobuco"],
@@ -830,44 +851,27 @@ const PHOTOS = {
 };
 /* Одна широкая картинка на раздел напитков и вин */
 const BANNERS = {
- "Limonadas":"limonada","Bebidas sin alcohol":"agua","Bebidas con alcohol":"cerveza","Espumantes":"champagne",
- "Finca Atos · Piattelli":"vino-a","Las Perdices · Lamadrid":"vino-b","Catena Zapata · Universo Vigil":"vino-c","Vinos de alta gama":"vino-d"
+ "Distintos":"vino-a","Piattelli":"vino-b","Las Perdices":"vino-c","Lamadrid":"vino-d",
+ "Espumantes":"champagne","Bebidas con alcohol":"cerveza"
 };
-/* Описания для блюд, у которых в карте их не было (проверить с рестораном) */
-const EXTRA = {
- "Mollejas en cremoso de choclo":["mollejas doradas sobre crema de choclo","golden sweetbreads on creamed corn"],
- "Cheburek de cebolla y queso":["empanada frita crocante rellena de queso y cebolla","crispy fried turnover filled with cheese and onion"],
- "Bife ancho":["un clásico corte argentino, jugoso y sabroso","a classic Argentine cut, juicy and full of flavour"],
- "Filet de pollo":["pechuga de pollo, simple y tierna","simple, tender chicken breast"],
- "Papardelles con mariscos":["pasta ancha con frutos de mar","wide ribbon pasta with seafood"],
- "Tiramisú":["el clásico postre italiano de café y mascarpone","the classic Italian coffee and mascarpone dessert"],
- "Cheesecake San Sebastián":["tarta de queso de estilo vasco, cremosa por dentro","Basque-style cheesecake, creamy inside"],
- "Anna Pavlova":["merengue crocante con crema y frutas","crisp meringue with cream and fruit"],
- "Volcán de chocolate":["bizcocho tibio con centro de chocolate fundido","warm cake with a molten chocolate centre"],
- "Helados":["consultá los sabores del día","ask for today's flavours"],
- "Vitello tonnato":["finas láminas de ternera con salsa de atún","thinly sliced veal with tuna sauce"],
- "Olivier con salmón y caviar":["la clásica ensalada rusa de fiesta","the classic festive Russian salad"],
- "Frutas asadas con toffee salado":["fruta de estación asada, con caramelo salado","roasted seasonal fruit with salted caramel"],
- "Milafrita con papas noisette":["milanesa frita con papas noisette","fried milanesa with noisette potatoes"],
- "Ñoquis con estofado de pollo":["ñoquis caseros con salsa de pollo","gnocchi with chicken stew"]
-};
+/* Описания для блюд, которых раньше не было в карте (сейчас описания прописаны прямо в списке) */
+const EXTRA = {};
 /* Цены. Пока везде 0. Чтобы поставить настоящую, добавьте строку "Раздел или бодега|Блюдо": 12500 */
 const PRICES = {
 };
 const priceTag=(s,group,name)=> s.tab==="anonuevo" ? "" : `<b class="cost">$ ${(PRICES[group+"|"+name]??0).toLocaleString("es-AR")}</b>`;
-/* Раскладка «журнального» меню кухни: ряды из клеток [вид, фото блюд, заголовок].
-   вид: "" — фото друг под другом, "tall" — одно крупное, "s2"/"s3" — клетка на две/три колонки; "name" — крупное название раздела над фото */
+/* Раскладка блюд с фото: ряды из клеток [вид, фото, заголовок] */
 const GRID = {
- "Crudos":[["cover",["",["atun","tartar"]],["tall",["ceviche"]]]],
- "Entradas frías":[[["tall",["gravlax"],"name"],["",["fiambres","vitello"]],["tall",["quesos"]]]],
- "Entradas calientes":[[["tall",["langbbq"]],["s2",["caracu","provoleta","berenjena","mollejas"]]]],
- "Empanadas":[[["tall",["cheb-queso"],"name"],["",["emp-morcilla","cheb-carne"]],["tall",["emp-tartaras"]]]],
- "Ensaladas":[[["s3",["cesar","ens-trucha","ens-remolacha"]]]],
- "Sopas":[[["tall",["sopadia"],"name"],["tall",["tomyum"]],["tall",["arvejas"]]]],
- "Pescados y mariscos":[[["tall",["calamares"],"name"],["tall",["pacu"]],["",["mero","lang-jamon"]]]],
- "Carne":[[["tall",["tomahawk"]],["",["lomo","hongos"]],["",["bife","costillas"]]],[["s3",["pollo-ajo","pollo","carrillera"]]]],
- "Pastas":[[["tall",["papp-tanto"]],["s2",["papp-mar","rav-ossobuco","rav-mortadela","raviolone"]]]],
- "Postres":[[["tall",["medovik"],"name"],["",["tiramisu","cheesecake"]],["tall",["pavlova"]]],[["s3",["volcan","mousse","helados"]]]],
+ "Crudo":[["cover",["",["atun","tartar"]],["tall",["ceviche"]]]],
+ "Entradas frías":[[["tall",["gravlax"],"name"],["",["fiambres","_e2"]],["tall",["quesos"]]]],
+ "Ensaladas":[[["s3",["cesar","_e1","_e2"]]]],
+ "Sopas":[[["tall",["sopadia"],"name"],["tall",["tomyum"]],["tall",["_e1"]]]],
+ "Entradas calientes":[[["tall",["langbbq"]],["s2",["caracu","provoleta","berenjena","_e4"]]]],
+ "Empanadas":[[["tall",["cheb-queso"],"name"],["",["emp-morcilla","cheb-carne"]],["tall",["_e0"]]]],
+ "Pescados y mariscos":[[["tall",["calamares"],"name"],["tall",["pacu"]],["",["_e0","_e2"]]]],
+ "Carnes":[[["tall",["_e0"]],["",["_e1","hongos"]],["",["bife","_e5"]]],[["s3",["pollo-ajo","pollo","carrillera"]]]],
+ "Carnes de caza":[[["s3",["_e0","_e1","_e2"]]]],
+ "Pastas":[[["tall",["_e4"]],["s2",["papp-mar","rav-ossobuco","_e2","_e3"]]]],
  "Menú infantil":[[["tall",["milanesa"]],["tall",["noquis"]],"book"]]
 };
 /* Мягкое появление блюд и заголовков при прокрутке */
@@ -905,10 +909,10 @@ document.getElementById("carta").addEventListener("scroll",spy,{passive:true});
 
 /* Свой заголовок и описание для каждой вкладки: [надпись сверху, описание] — сначала ES, потом EN */
 const TAB_INTRO={
-  cocina:{k:["Cocina de autor","Signature cuisine"], l:["La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.","Our kitchen, our world: raw bar, meats, homemade pasta, fish and seafood, with a list of Argentine wines to match."]},
-  bebidas:{k:["Para brindar","Cheers"], l:["Limonadas, cervezas, espumantes y bebidas sin alcohol. Para empezar, acompañar la comida o cerrar la noche.","Lemonades, beers, sparkling wines and soft drinks. To start, to go with your meal, or to close the night."]},
-  vinos:{k:["Carta de vinos","Wine list"], l:["Vinos argentinos elegidos por nuestro sommelier. Te ayudamos a encontrar el que mejor acompañe tu plato.","Argentine wines chosen by our sommelier. We will help you find the one that best suits your dish."]},
-  anonuevo:{k:["✦ Noche especial","✦ Special night"], l:["Menú especial para la noche de Año Nuevo: entradas, platos principales, postre y menú para los chicos.","Our special New Year's Eve menu: starters, main courses, dessert and a menu for the kids."]}
+  cocina:{k:["Cocina de autor","Signature cuisine"], l:["La cocina, nuestro mundo: crudos, carnes, pastas caseras, pescados y mariscos, con una carta de vinos argentinos para acompañar.","Our kitchen, our world: raw bar, meats, handmade pasta, fish and seafood, paired with Argentine wines."]},
+  bebidas:{k:["Para brindar","Cheers"], l:["Espumantes y bebidas con alcohol. Para empezar, acompañar la comida o cerrar la noche.","Sparkling wines and spirits, to start the evening, go with your meal or close the night."]},
+  vinos:{k:["Carta de vinos","Wine list"], l:["Vinos argentinos elegidos por nuestro sommelier. Te ayudamos a encontrar el que mejor acompañe tu plato.","Argentine wines picked by our sommelier. Let us help you find the perfect match for your dish."]},
+  anonuevo:{k:["❄ Noche especial","❄ Special night"], l:["Menú especial para la noche de Año Nuevo: entradas, platos principales, postre y menú para los chicos.","Our special New Year's Eve menu: starters, main courses, dessert and a menu for the kids."]}
 };
 function renderMenu(){
   const en=document.documentElement.lang==="en";
@@ -960,7 +964,7 @@ function gridSection(s,i,pics,title,text,extra,esc,en){
   const tile=([kind,list,head])=>{
     const items=list.filter(p=>dishes.has(p)).map(p=>{
       const it=dishes.get(p), t=text(it); dishes.delete(p);
-      const img=`<img src="${photo(p)}" alt="${esc(t.name)}" width="900" height="600" loading="lazy">`;
+      const img=p.startsWith("_")?`<div class="zempty"></div>`:`<img src="${photo(p)}" alt="${esc(t.name)}" width="900" height="600" loading="lazy">`;
       return `<div class="zdish">${kind==="tall"?`<div class="zpic">${img}</div>`:img}<div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
     }).join("");
     const top=head?`<div class="zhead"><h3 class="zbig">${title}</h3></div>`:"";   /* крупно — название раздела */
@@ -1225,8 +1229,11 @@ function setLang(l){
 renderMenu();
 renderGallery();
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-let saved=null; try{saved=localStorage.getItem("tanto-lang")}catch(e){}
-if(saved==="en" || (!saved && !navigator.language.startsWith("es") && !navigator.language.startsWith("ru"))) setLang("en");
+/* Всегда открываем на испанском; на английский — только по кнопке EN или ?lang=en */
+setLang(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
+
+/* Кнопки внизу телефона прячутся, когда страница уже прокручена вниз */
+window.addEventListener("scroll",()=>document.body.classList.toggle("scrolled", scrollY>40),{passive:true});
 
 /* ---------- Слайдер ---------- */
 const slides=[...document.querySelectorAll(".slide")], dots=document.querySelector(".dots");
@@ -1245,8 +1252,6 @@ function go(i){
   const n=(i+slides.length)%slides.length, far=Math.abs(n-cur)>1;
   mark(n);
 }
-document.querySelector(".prev").onclick=()=>go(cur-1);
-document.querySelector(".next").onclick=()=>go(cur+1);
 /* палец листает ленту сам; здесь только обновляем точки */
 let settle;
 /* то же самое мышкой: потянуть фото */
