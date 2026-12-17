@@ -1182,7 +1182,9 @@ function scrollMenuTo(el,behavior){
   const stick=parseFloat(getComputedStyle(bar).top)||0;
   /* к списку целиком — лист встаёт так, чтобы планка вкладок села ровно на него; к разделу — раздел под планкой */
   const off=el.id==="carta-list"?bar.offsetHeight:bar.firstElementChild.offsetHeight+16;
-  const top=el.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-stick-off;
+  const listTop=document.getElementById("carta-list").getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop;
+  const stuckAt=listTop-bar.offsetHeight-stick;   /* прокрутка, при которой лист дошёл до верха и закрыл мозаику целиком */
+  const top=Math.max(stuckAt, el.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-stick-off);
   layer.scrollTo({top,behavior});
 }
 document.querySelectorAll(".tabmosaic .tm").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>scrollMenuTo(document.getElementById("carta-list"),"smooth"),60)));
@@ -1352,10 +1354,11 @@ const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
   },{passive:false});
 });
 /* вкладки и разделы показываем, только когда лист меню поднялся до верха */
+let snapT=0;
 function barStuck(){
   const L=document.getElementById("carta"), b=L.querySelector(".menu-bar");
   const stick=parseFloat(getComputedStyle(b).top)||0;
-  return b.getBoundingClientRect().top-L.getBoundingClientRect().top<=stick+22;   /* запас 22 px */
+  return b.getBoundingClientRect().top-L.getBoundingClientRect().top<=stick+1;   /* лист дошёл до самого верха */
 }
 function updateBar(){document.getElementById("carta").classList.toggle("bar-on",barStuck())}
 /* темнеет первое фото, пока меню наезжает на него */
@@ -1363,6 +1366,13 @@ document.getElementById("carta").addEventListener("scroll",e=>{
   const c=e.currentTarget.querySelector(".tabmosaic");
   c.style.setProperty("--dim",Math.min(1,e.currentTarget.scrollTop/c.offsetHeight).toFixed(2));
   updateBar(); requestAnimationFrame(updateBar);
+  /* если лист остановился в паре десятков пикселей от верха — доводим его доверху, чтобы снизу не просвечивала мозаика */
+  clearTimeout(snapT); const L=e.currentTarget;
+  snapT=setTimeout(()=>{
+    const b=L.querySelector(".menu-bar"), stick=parseFloat(getComputedStyle(b).top)||0;
+    const d=b.getBoundingClientRect().top-L.getBoundingClientRect().top-stick;
+    if(d>1&&d<=40) L.scrollBy({top:d,behavior:"smooth"});
+  },160);
 },{passive:true});
 function showPhoto(i){
   lbPos=(i+galList.length)%galList.length;
