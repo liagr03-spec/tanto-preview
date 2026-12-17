@@ -241,33 +241,33 @@ img{display:block;max-width:100%}
 .fav,.picks-bar,.picks-sheet{display:none}
 .picks-bar[hidden],.picks-sheet[hidden]{display:none!important}
 @media (max-width:860px){
-  .carta.zh .zdish{position:relative;background:#fff;color:#1b1714;border-radius:20px;padding:12px 12px 14px;box-shadow:0 6px 22px rgba(0,0,0,.28)}
-  .carta.zh .zdish img{border-radius:14px;filter:none;object-position:50% 38%}
+  .carta.zh .zdish{position:relative;background:#2a241f;color:#f3ece2;border-radius:10px;padding:12px 12px 16px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+  .carta.zh .zdish img{border-radius:6px;filter:none;object-position:50% 38%}
   /* у блюд без фото — светлая заглушка с логотипом (вместо тёмного пустого поля) */
-  .carta.zh .zdish .zempty{position:relative;background:#ece7dd}
-  .carta.zh .zdish .zempty::after{content:"";position:absolute;inset:0;background:#cdc3b3;-webkit-mask:url(img/logo-tanto-white.png) center/38% no-repeat;mask:url(img/logo-tanto-white.png) center/38% no-repeat}
-  .carta.zh .zdish .zpic,.carta.zh .zdish .zempty{border-radius:14px}
+  .carta.zh .zdish .zempty{position:relative;background:#1f1a16}
+  .carta.zh .zdish .zempty::after{content:"";position:absolute;inset:0;background:#4a4037;-webkit-mask:url(img/logo-tanto-white.png) center/38% no-repeat;mask:url(img/logo-tanto-white.png) center/38% no-repeat}
+  .carta.zh .zdish .zpic,.carta.zh .zdish .zempty{border-radius:6px}
   .carta.zh .zdish .zpic .zempty{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   /* одна колонка (телефон): все карточки одной высоты, фото занимает всё свободное место */
   @container (max-width:620px){
-    .carta.zh .zdish{aspect-ratio:347/402}
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
     .carta.zh .zsec{border:0;margin:0}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
-    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:1;min-height:0;aspect-ratio:auto;height:auto}
-    .carta.zh .zdish .zpic{flex:1;min-height:0;aspect-ratio:auto}
+    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:5/4;height:auto}
+    .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:5/4}
     .carta.zh .zdish .zpic img{position:absolute;inset:0;height:100%}
   }
   .carta.zh .zdish .zl{display:contents}
-  .carta.zh .zdish h4{order:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:#1b1714}
-  .carta.zh .zdish .d{order:2;margin-top:6px;font-size:12px;line-height:1.45;min-height:calc(2*1.45*12px);color:#8a857d;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
-  .carta.zh .zdish .wine{order:3;margin-top:6px;font-size:12px;color:#8a857d}
-  .carta.zh .zdish .cost{order:4;align-self:flex-end;margin-top:auto;padding-top:8px;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.2;color:#1b1714}
+  .carta.zh .zdish h4{order:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:#f3ece2}
+  .carta.zh .zdish .d{order:2;margin-top:6px;font-size:12px;line-height:1.45;min-height:calc(2*1.45*12px);color:#a99f93;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+  .carta.zh .zdish:not(:has(.d)) h4{margin-bottom:calc(2*1.45*12px + 6px)}   /* без описания: место под него остаётся, цена на том же месте */
+  .carta.zh .zdish .wine{order:3;margin-top:6px;font-size:12px;color:#a99f93}
+  .carta.zh .zdish .cost{order:4;align-self:flex-end;margin-top:6px;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.2;color:#f3ece2}
 
   .carta.zh .zdish .fav{display:grid;place-items:center;position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;background:#fff;color:#1b1714;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2;transition:background .2s,color .2s,transform .15s}
   .fav:active{transform:scale(.9)}
   .fav .i-ok{display:none}
-  .carta.zh .zdish .fav.on{background:#1b1714;color:#fff}
+  .carta.zh .zdish .fav.on{background:#1b1714;color:#fff;box-shadow:0 0 0 2px #f3ece2}
   .fav.on .i-plus{display:none}
   .fav.on .i-ok{display:block}
 
@@ -571,7 +571,7 @@ img{display:block;max-width:100%}
   <!-- Фото для телефона: показываются только на мобильной версии главной -->
 
   <!-- Логотип на телефоне: под кнопками, слева (перенесён по макету Лии 17.12) -->
-  <div class="m-foot-logo"><img src="img/logo-tanto-full-white.png" alt="TANTO — La Cocina, Nuestro Mundo"></div>
+  <div class="m-foot-logo"><a href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-full-white.png" alt="TANTO — La Cocina, Nuestro Mundo"></a></div>
 
   <div class="info">
     <h3 data-i18n="horario-t">Horario:</h3>
@@ -1437,6 +1437,8 @@ document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",e
   e.preventDefault();
   openDrawer(false);
   document.querySelectorAll(".layer.open").forEach(l=>l.classList.remove("open"));
+  const ps=document.getElementById("picks-sheet"); if(ps) ps.hidden=true;   /* закрыть «Мою подборку» */
+  setActive(null);                                                          /* снять подсветку в меню */
   go(0);
   window.scrollTo({top:0,behavior:"smooth"});
 }));
