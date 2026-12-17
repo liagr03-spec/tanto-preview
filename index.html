@@ -220,6 +220,7 @@ img{display:block;max-width:100%}
 .zbig{font-family:var(--serif);font-weight:400;font-size:42px;font-size:clamp(22px,4.1cqw,40px);line-height:.98;text-transform:uppercase}
 .zcover{justify-content:space-between;gap:24px;padding:30px clamp(14px,2.8cqw,26px)}
 .zcover .zbig{font-size:clamp(34px,7.4cqw,70px);letter-spacing:-.02em}
+.z-after{display:none}
 .zcover hr{width:26px;border:0;border-top:1px solid var(--ink);margin:20px 0}
 .zcover small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9}
 .zstamp{width:96px;height:96px;border:1px solid var(--ink);border-radius:50%;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.05;text-transform:uppercase}
@@ -253,6 +254,8 @@ img{display:block;max-width:100%}
     .carta.zh .zdish{aspect-ratio:358/472}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
     .carta.zh .zsec{border:0;margin:0}
+    .carta.zh .zsec>h3.zt-top{display:none}
+    .carta.zh .z-after{display:block;padding:22px 4px 6px;grid-column:auto}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
     .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1/1;height:auto}
     .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1/1}
@@ -1123,10 +1126,11 @@ function gridSection(s,i,pics,title,text,extra,esc,en){
     const top=head?`<div class="zhead"><h3 class="zbig">${title}</h3></div>`:"";   /* крупно — название раздела */
     return `<div class="ztile${kind?" z"+kind:""}">${top}<div class="zgrid">${items}</div></div>`;
   };
-  let rows=GRID[s.es].map(row=>`<div class="zrow">${row.map(c=>c==="cover"?cover():c==="book"?book():tile(c)).join("")}</div>`).join("");
+  let rows=GRID[s.es].map(row=>`<div class="zrow">${row.map(c=>c==="cover"?cover()+`<h3 class="zbig z-after">${title}</h3>`:c==="book"?book():tile(c)).join("")}</div>`).join("");
   if(dishes.size) rows+=`<div class="zrow">${tile(["s3",[...dishes.keys()]])}</div>`;   /* новое блюдо без места в раскладке */
   const white=GRID[s.es].some(row=>row.some(c=>c[2]==="name"));   /* тогда золотое название не повторяем */
-  return `<section id="sec-${i}" class="zsec">${white?"":`<h3 class="zbig">${title}</h3>`}${rows}</section>`;
+  const hasCover=GRID[s.es].some(row=>row.includes("cover"));   /* на телефоне название раздела идёт после плитки «Carta» */
+  return `<section id="sec-${i}" class="zsec">${white?"":`<h3 class="zbig${hasCover?" zt-top":""}">${title}</h3>`}${rows}</section>`;
 }
 function scrollMenuTo(el,behavior){
   const layer=document.getElementById("carta"), bar=layer.querySelector(".menu-bar");
