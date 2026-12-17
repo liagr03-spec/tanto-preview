@@ -537,13 +537,12 @@ img{display:block;max-width:100%}
 #carta .tabmosaic{position:sticky;top:58px;z-index:0;filter:brightness(calc(1 - var(--dim,0) * .75))}
 #carta .tabmosaic~*:not(.menu-bar){position:relative;z-index:1;background:var(--white)}
 #carta #carta-list{margin-top:0;padding-top:16px;box-shadow:0 -20px 36px rgba(0,0,0,.5)}
-/* веб: сверху 80 px до мозаики, верхняя полоса только с крестиком — без высоты */
-@media (min-width:861px){
-  #carta .layer-close{height:0;padding:0;z-index:6}
-  #carta .layer-close button[data-close-layer]{position:absolute;top:10px;right:14px}
-  #carta .layer-in{padding-top:80px}
-  #carta .tabmosaic,#carta .menu-bar{top:0}
-}
+/* в окне меню крестика нет (закрыть можно кнопками слева / в шапке или клавишей Esc), верхней полосы тоже нет */
+#carta .layer-close{height:0;padding:0;overflow:visible}
+#carta .layer-close button[data-close-layer]{display:none}
+#carta .tabmosaic,#carta .menu-bar{top:0}
+/* веб: сверху 80 px до мозаики */
+@media (min-width:861px){#carta .layer-in{padding-top:80px}}
 /* фото в меню появляются так же, как в галерее */
 .zpic,.zphoto{overflow:hidden}
 .zempty{aspect-ratio:3/2;width:100%;background:#1d1815;border-radius:4px}
@@ -557,7 +556,7 @@ img{display:block;max-width:100%}
 .carta .ztile.rv.in{translate:0 0}
 .carta .ztile img{transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
 .carta .ztile.rv:not(.in) img{scale:1.14}
-@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:12px}#carta .carta{margin-top:0}}
+@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:20px}#carta .carta{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.carta .ztile img{transition:none;scale:1!important}}
 /* напитки, вина, новогоднее: фото слева, текст справа */
 .zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #463E35}
