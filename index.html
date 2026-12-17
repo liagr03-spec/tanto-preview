@@ -240,7 +240,7 @@ img{display:block;max-width:100%}
 .tabmosaic .tm-c{grid-column:2;grid-row:2}
 .tabmosaic .tm-d{grid-column:1/3;grid-row:3}
 .tabmosaic .tm-a span{font-size:28px}
-.tabmosaic .tm[aria-selected="true"]{box-shadow:0 0 0 2px #14110F,0 0 0 4px #f1ede4}
+.tabmosaic .tm[aria-selected="true"]{box-shadow:inset 0 0 0 3px #f1ede4}   /* обводка внутри плитки — за края не выходит */
 @media (min-width:861px){
   .tabmosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:230px 230px;gap:12px}
   .tabmosaic .tm{padding:20px 24px;border-radius:18px;font-size:30px}
@@ -250,8 +250,8 @@ img{display:block;max-width:100%}
   .tabmosaic .tm-d{grid-column:4;grid-row:2}
   .tabmosaic .tm-a span{font-size:40px}
   .tabmosaic .tm:hover,.tabmosaic .tm:focus-visible{transform:scale(1.015)}
-  .tabmosaic .tm:focus-visible{outline:2px solid #f1ede4;outline-offset:3px}
-  .tabmosaic .tm[aria-selected="true"]{box-shadow:0 0 0 3px #14110F,0 0 0 5px #f1ede4}
+  .tabmosaic .tm:focus-visible{outline:2px solid #f1ede4;outline-offset:-6px}
+  .tabmosaic .tm[aria-selected="true"]{box-shadow:inset 0 0 0 4px #f1ede4}
 }
 .zcover hr{width:26px;border:0;border-top:1px solid var(--ink);margin:20px 0}
 .zcover small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9}
