@@ -146,7 +146,11 @@ img{display:block;max-width:100%}
 /* вкладки блоков и кнопки разделов живут в поднимающемся листе и видны, только когда он поднялся доверху и закрыл мозаику */
 #carta .menu-bar .tabs,#carta .menu-bar .cats{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 #carta.bar-on .menu-bar .tabs,#carta.bar-on .menu-bar .cats,.export #carta .menu-bar .tabs,.export #carta .menu-bar .cats{opacity:1;visibility:visible;transition-delay:0s}
-.menu-bar{position:sticky;top:58px;z-index:2;background:var(--white);margin-top:20px;padding:12px 0 10px;border-bottom:1px solid var(--hair)}
+.menu-bar{position:sticky;top:58px;z-index:2;height:64px;margin:0}
+.menu-bar-in{position:absolute;left:0;right:0;top:0;min-height:64px;padding:8px 0 6px;background:transparent;border-bottom:1px solid transparent;pointer-events:none;transition:background .3s,border-color .3s}
+#carta.bar-on .menu-bar-in,.export #carta .menu-bar-in{background:var(--white);border-bottom-color:var(--hair);pointer-events:auto}
+#carta .menu-bar .tabs button{padding:6px 14px}
+#carta .menu-bar .cats{margin-top:8px}
 .menu-bar .tabs{margin-top:0}
 .cats{display:flex;flex-wrap:nowrap;gap:0 16px;margin-top:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
@@ -464,7 +468,7 @@ img{display:block;max-width:100%}
   .layer{inset:0}
   .layer-in{padding:40px 16px 150px}
   .carta{gap:60px;margin-top:28px}
-  .menu-bar{margin:16px -16px 0;padding:10px 16px}
+  .menu-bar-in{left:-16px;right:-16px;padding:8px 16px 6px}
   .menu-bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
   .menu-bar .tabs button{white-space:nowrap;padding:7px 14px;font-size:13px}
   .menu-bar .tabs,.cats{justify-content:flex-start}
@@ -532,8 +536,14 @@ img{display:block;max-width:100%}
 /* La carta: первое фото стоит на месте, меню наезжает на него сплошным листом */
 #carta .tabmosaic{position:sticky;top:58px;z-index:0;filter:brightness(calc(1 - var(--dim,0) * .75))}
 #carta .tabmosaic~*:not(.menu-bar){position:relative;z-index:1;background:var(--white)}
-#carta .menu-bar{margin-top:0;padding-top:16px;box-shadow:0 -26px 44px rgba(0,0,0,.55)}
-#carta #carta-list{margin-top:0;padding-top:48px}
+#carta #carta-list{margin-top:0;padding-top:16px;box-shadow:0 -20px 36px rgba(0,0,0,.5)}
+/* веб: сверху 80 px до мозаики, верхняя полоса только с крестиком — без высоты */
+@media (min-width:861px){
+  #carta .layer-close{height:0;padding:0;z-index:6}
+  #carta .layer-close button[data-close-layer]{position:absolute;top:10px;right:14px}
+  #carta .layer-in{padding-top:80px}
+  #carta .tabmosaic,#carta .menu-bar{top:0}
+}
 /* фото в меню появляются так же, как в галерее */
 .zpic,.zphoto{overflow:hidden}
 .zempty{aspect-ratio:3/2;width:100%;background:#1d1815;border-radius:4px}
@@ -547,7 +557,7 @@ img{display:block;max-width:100%}
 .carta .ztile.rv.in{translate:0 0}
 .carta .ztile img{transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
 .carta .ztile.rv:not(.in) img{scale:1.14}
-@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:12px}#carta .carta{margin-top:12px}}
+@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:12px}#carta .carta{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.carta .ztile img{transition:none;scale:1!important}}
 /* напитки, вина, новогоднее: фото слева, текст справа */
 .zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #463E35}
@@ -699,7 +709,7 @@ img{display:block;max-width:100%}
       <button type="button" class="tm tm-c" data-tab="vinos" aria-selected="false" style="--bg:url('img/06-vino.jpg')"><span data-i18n="t-vinos">Vinos</span></button>
       <button type="button" class="tm tm-d" data-tab="anonuevo" aria-selected="false" style="--bg:url('img/menu/cover-anonuevo-podarki.jpg')"><span data-i18n="t-anonuevo">❄ Año Nuevo</span></button>
     </nav>
-    <div class="menu-bar">
+    <div class="menu-bar"><div class="menu-bar-in">
     <div class="tabs" role="tablist" aria-label="Secciones de la carta">
       <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
       <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
@@ -707,7 +717,7 @@ img{display:block;max-width:100%}
       <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">❄ Año Nuevo</button>
     </div>
     <div class="cats" id="cats"></div>
-    </div>
+    </div></div>
     <div class="carta" id="carta-list"></div>
     <p class="note" data-i18n="carta-note">🍷 — maridaje sugerido. Opciones sin TACC: consultá a tu camarero. Fotos ilustrativas.</p>
   </div>
@@ -1038,7 +1048,7 @@ let spyAt=-1;
 function spy(){
   const layer=document.getElementById("carta"), cats=document.getElementById("cats");
   const btns=[...cats.children]; if(!btns.length){spyAt=-1;return}
-  const line=layer.querySelector(".menu-bar").getBoundingClientRect().bottom+80;
+  const line=layer.querySelector(".menu-bar-in").getBoundingClientRect().bottom+80;
   let now=-1;
   document.querySelectorAll("#carta-list section").forEach((sec,i)=>{if(sec.getBoundingClientRect().top<=line) now=i});
   if(layer.scrollTop+layer.clientHeight>=layer.scrollHeight-4) now=btns.length-1;
@@ -1170,7 +1180,10 @@ function gridSection(s,i,pics,title,text,extra,esc,en){
 }
 function scrollMenuTo(el,behavior){
   const layer=document.getElementById("carta"), bar=layer.querySelector(".menu-bar");
-  const top=el.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-58-bar.offsetHeight-16;
+  const stick=parseFloat(getComputedStyle(bar).top)||0;
+  /* к списку целиком — лист встаёт так, чтобы планка вкладок села ровно на него; к разделу — раздел под планкой */
+  const off=el.id==="carta-list"?bar.offsetHeight:bar.firstElementChild.offsetHeight+16;
+  const top=el.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-stick-off;
   layer.scrollTo({top,behavior});
 }
 document.querySelectorAll(".tabmosaic .tm").forEach(b=>b.addEventListener("click",()=>setTimeout(()=>scrollMenuTo(document.getElementById("carta-list"),"smooth"),60)));
@@ -1181,7 +1194,7 @@ document.getElementById("cats").addEventListener("click",e=>{
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
   menuTab=b.dataset.tab;renderMenu();
   const layer=document.getElementById("carta"), list=document.getElementById("carta-list");
-  if(layer.querySelector(".menu-bar").getBoundingClientRect().top-layer.getBoundingClientRect().top<=59) scrollMenuTo(list,"auto");
+  if(barStuck()) scrollMenuTo(list,"auto");
 }));
 
 /* ===== Бронирование стола =====
@@ -1340,10 +1353,12 @@ const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
   },{passive:false});
 });
 /* вкладки и разделы показываем, только когда лист меню поднялся до верха */
-function updateBar(){
+function barStuck(){
   const L=document.getElementById("carta"), b=L.querySelector(".menu-bar");
-  L.classList.toggle("bar-on", b.getBoundingClientRect().top-L.getBoundingClientRect().top<=80);   /* 58 px — верхняя планка, +запас 22 px: после перехода по разделу лист встаёт на 16 px ниже */
+  const stick=parseFloat(getComputedStyle(b).top)||0;
+  return b.getBoundingClientRect().top-L.getBoundingClientRect().top<=stick+22;   /* запас 22 px */
 }
+function updateBar(){document.getElementById("carta").classList.toggle("bar-on",barStuck())}
 /* темнеет первое фото, пока меню наезжает на него */
 document.getElementById("carta").addEventListener("scroll",e=>{
   const c=e.currentTarget.querySelector(".tabmosaic");
@@ -1582,7 +1597,7 @@ document.addEventListener("keydown",e=>{
     .slide~.slide,.arrow,.dots{display:none!important}
     .export .stage{display:none}
     .export .layer.open{position:relative;inset:auto;overflow:visible;margin-left:var(--panel-w);min-height:100vh}
-    .export .layer-close,.export .menu-bar,.export #carta .cover,.export #carta .tabmosaic,.export .zside img{position:relative;top:auto}
+    .export .layer-close,.export .menu-bar{height:auto}.export .menu-bar-in{position:static}.export .layer-close,.export .menu-bar,.export #carta .cover,.export #carta .tabmosaic,.export .zside img{position:relative;top:auto}
     @media (max-width:860px){.export .layer.open{margin-left:0}.export .panel{display:none}.sticky{display:none}.mtop{position:absolute}}
   </style>`);
   setLang(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
