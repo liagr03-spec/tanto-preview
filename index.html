@@ -251,14 +251,14 @@ img{display:block;max-width:100%}
   .carta.zh .zdish .zpic .zempty{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   /* одна колонка (телефон): все карточки одной высоты, фото занимает всё свободное место */
   @container (max-width:620px){
-    .carta.zh .zdish{aspect-ratio:358/472}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
+    .carta.zh .zdish{aspect-ratio:358/417}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
     .carta.zh .zsec{border:0;margin:0}
     .carta.zh .zsec>h3.zt-top{display:none}
     .carta.zh .z-after{display:block;padding:22px 4px 6px;grid-column:auto}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
-    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1/1;height:auto}
-    .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1/1}
+    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1280/1069;height:auto}
+    .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1280/1069}
     .carta.zh .zdish .zpic img{position:absolute;inset:0;height:100%}
   }
   .carta.zh .zdish .zl{display:contents}
@@ -962,10 +962,11 @@ const BANNERS = {
 };
 /* Описания для блюд, которых раньше не было в карте (сейчас описания прописаны прямо в списке) */
 const EXTRA = {};
-/* Цены. Пока везде 0. Чтобы поставить настоящую, добавьте строку "Раздел или бодега|Блюдо": 12500 */
+/* Цены. Пока у всех блюд временная цена DEFAULT_PRICE (22.000). Чтобы поставить настоящую, добавьте строку "Раздел или бодега|Блюдо": 12500 */
+const DEFAULT_PRICE = 22000;
 const PRICES = {
 };
-const priceTag=(s,group,name)=> s.tab==="anonuevo" ? "" : `<b class="cost">$ ${(PRICES[group+"|"+name]??0).toLocaleString("es-AR")}</b>`;
+const priceTag=(s,group,name)=> s.tab==="anonuevo" ? "" : `<b class="cost">$ ${(PRICES[group+"|"+name]??DEFAULT_PRICE).toLocaleString("es-AR")}</b>`;
 /* Раскладка блюд с фото: ряды из клеток [вид, фото, заголовок] */
 const GRID = {
  "Crudo":[["cover",["",["atun","tartar"]],["tall",["ceviche"]]]],
@@ -1026,7 +1027,7 @@ let picks=[]; try{picks=JSON.parse(localStorage.getItem(PICKS_KEY)||"[]")}catch(
 const savePicks=()=>{try{localStorage.setItem(PICKS_KEY,JSON.stringify(picks))}catch(e){}};
 const favBtn=(s,it,pic,esc)=>{
   if(!pic||pic.startsWith("_")) return "";
-  DISHES[it[0]]={id:it[0],es:it[0],en:it[4]||it[0],sec:s.es,secEn:s.en,img:photo(pic),price:PRICES[s.es+"|"+it[0]]??0};
+  DISHES[it[0]]={id:it[0],es:it[0],en:it[4]||it[0],sec:s.es,secEn:s.en,img:photo(pic),price:PRICES[s.es+"|"+it[0]]??DEFAULT_PRICE};
   return `<button type="button" class="fav" data-id="${esc(it[0])}" aria-pressed="false"><svg class="i-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="i-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`;
 };
 function picksUpdate(){
