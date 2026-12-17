@@ -132,21 +132,20 @@ img{display:block;max-width:100%}
 .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 18px}
 .lead{max-width:56ch;color:var(--muted)}
-#carta .layer-close{height:58px;align-items:center;background:var(--white);display:flex;gap:10px;padding:0 6px 0 16px;justify-content:flex-start}
+#carta .layer-close{height:58px;align-items:center;background:var(--white);display:flex;gap:10px;padding:0 6px 0 16px;justify-content:flex-end}
 #carta .layer-close button[data-close-layer]{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
 /* Меню: разделы — плитки как на образце: активный раздел залит светлым, остальные — тёмными плитками; листаются пальцем вправо */
-#carta .layer-close .tabs{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:4px 0}
-#carta .layer-close .tabs::-webkit-scrollbar{display:none}
+#carta .menu-bar .tabs{min-width:0;display:flex;flex-wrap:nowrap;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding:2px 0}
+#carta .menu-bar .tabs::-webkit-scrollbar{display:none}
 .menu-bar .tabs button,#carta .layer-close .tabs button{flex:0 0 auto;border:1px solid rgba(241,237,228,.16);border-radius:12px;background:rgba(241,237,228,.06);padding:8px 14px;font-size:13.5px;color:#D9D2C6;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
 .menu-bar .tabs button:hover,#carta .layer-close .tabs button:hover{background:rgba(241,237,228,.14);color:var(--ink)}
 .menu-bar .tabs button[aria-selected="true"],#carta .layer-close .tabs button[aria-selected="true"]{background:#F1EDE4;border-color:#F1EDE4;color:#14110F;font-weight:600}
 .menu-bar .tabs .special,#carta .layer-close .tabs .special{color:var(--accent)}
 #carta .layer-close .tabs button[aria-selected="true"].special{color:#14110F}
 .layer-close button span{display:none}
-/* вкладки Cocina / Bebidas / Vinos / Año Nuevo сверху: скрыты, пока мозаика на экране, появляются при прокрутке вниз */
-#carta .layer-close .tabs{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
-#carta.tabs-on .layer-close .tabs,.export #carta .layer-close .tabs{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-@media (min-width:861px){#carta .layer-close .tabs{margin-left:calc(max(0px,(100% - 1058px)/2) + 32px)}}
+/* вкладки блоков и кнопки разделов живут в поднимающемся листе и видны, только когда он поднялся доверху и закрыл мозаику */
+#carta .menu-bar .tabs,#carta .menu-bar .cats{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#carta.bar-on .menu-bar .tabs,#carta.bar-on .menu-bar .cats,.export #carta .menu-bar .tabs,.export #carta .menu-bar .cats{opacity:1;visibility:visible;transition-delay:0s}
 .menu-bar{position:sticky;top:58px;z-index:2;background:var(--white);margin-top:20px;padding:12px 0 10px;border-bottom:1px solid var(--hair)}
 .menu-bar .tabs{margin-top:0}
 .cats{display:flex;flex-wrap:nowrap;gap:0 16px;margin-top:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
@@ -682,12 +681,6 @@ img{display:block;max-width:100%}
 <!-- ОКНО: КАРТА БЛЮД -->
 <section class="layer" id="carta" aria-labelledby="carta-h" role="dialog">
   <div class="layer-close">
-    <div class="tabs" role="tablist" aria-label="Secciones de la carta">
-      <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
-      <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
-      <button role="tab" data-tab="vinos" aria-selected="false" data-i18n="t-vinos">Vinos</button>
-      <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">❄ Año Nuevo</button>
-    </div>
     <button data-close-layer aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button>
   </div>
   <div class="layer-in">
@@ -707,6 +700,12 @@ img{display:block;max-width:100%}
       <button type="button" class="tm tm-d" data-tab="anonuevo" aria-selected="false" style="--bg:url('img/menu/cover-anonuevo-podarki.jpg')"><span data-i18n="t-anonuevo">❄ Año Nuevo</span></button>
     </nav>
     <div class="menu-bar">
+    <div class="tabs" role="tablist" aria-label="Secciones de la carta">
+      <button role="tab" data-tab="cocina" aria-selected="true" data-i18n="t-cocina">Cocina</button>
+      <button role="tab" data-tab="bebidas" aria-selected="false" data-i18n="t-bebidas">Bebidas</button>
+      <button role="tab" data-tab="vinos" aria-selected="false" data-i18n="t-vinos">Vinos</button>
+      <button role="tab" data-tab="anonuevo" aria-selected="false" class="special" data-i18n="t-anonuevo">❄ Año Nuevo</button>
+    </div>
     <div class="cats" id="cats"></div>
     </div>
     <div class="carta" id="carta-list"></div>
@@ -1127,7 +1126,7 @@ function renderMenu(){
   cats.innerHTML = secs.length>4 ? secs.map((s,i)=>`<button data-sec="sec-${i}">${esc(en?s.en:s.es)}</button>`).join("") : "";
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===menuTab));
   picksUpdate();
-  spyAt=-1; spy(); reveal();
+  spyAt=-1; spy(); reveal(); requestAnimationFrame(updateBar);
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest(".fav");
@@ -1340,11 +1339,16 @@ const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
     if(!run){run=true; requestAnimationFrame(step)}
   },{passive:false});
 });
+/* вкладки и разделы показываем, только когда лист меню поднялся до верха */
+function updateBar(){
+  const L=document.getElementById("carta"), b=L.querySelector(".menu-bar");
+  L.classList.toggle("bar-on", b.getBoundingClientRect().top-L.getBoundingClientRect().top<=80);   /* 58 px — верхняя планка, +запас 22 px: после перехода по разделу лист встаёт на 16 px ниже */
+}
 /* темнеет первое фото, пока меню наезжает на него */
 document.getElementById("carta").addEventListener("scroll",e=>{
   const c=e.currentTarget.querySelector(".tabmosaic");
   c.style.setProperty("--dim",Math.min(1,e.currentTarget.scrollTop/c.offsetHeight).toFixed(2));
-  e.currentTarget.classList.toggle("tabs-on",e.currentTarget.scrollTop>80);
+  updateBar(); requestAnimationFrame(updateBar);
 },{passive:true});
 function showPhoto(i){
   lbPos=(i+galList.length)%galList.length;
