@@ -414,7 +414,7 @@ img{display:block;max-width:100%}
 .gal-dash i.on{background:#fff}
 /* Галерея: рассыпанные фото + заголовок; по нажатию — лента больших фото, каждое «выскакивает» при прокрутке */
 .gal-intro{position:absolute;inset:0;z-index:1}
-.gal-scatter{position:absolute;inset:76px 3% 170px}
+.gal-scatter{position:absolute;inset:60px 3% 170px}
 .gal-p{position:absolute;display:block;padding:0;border:0;background:#241f1b;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:var(--ar);rotate:var(--r);transition:scale .3s;animation:galPop .9s cubic-bezier(.2,.8,.2,1) var(--d) both,galFloat var(--fd) ease-in-out calc(var(--d) * -3) infinite alternate}
 .gal-p:hover{scale:1.04}
 .gal-p img{display:block;width:100%;height:100%;object-fit:cover}
@@ -427,13 +427,14 @@ img{display:block;max-width:100%}
 .gal-back{position:absolute;left:22px;top:22px;z-index:5;display:none;font-size:13.5px;color:#F3ECE2;padding:0 0 5px;border-bottom:1px solid var(--accent)}
 .gal-view.reading .gal-scroll,.gal-view.reading .gal-back{display:block}
 .gal-view.reading .gal-intro,.gal-view.reading .gal-tabs{display:none}
-.gal-feed{padding:84px 0 20vh;display:flex;flex-direction:column;align-items:center;gap:20px}
+.gal-feed{padding:60px 0 20vh;display:flex;flex-direction:column;align-items:center;gap:20px}
 .gal-item{margin:0;width:min(88%,1000px);scale:.55;opacity:0;transition:scale .45s cubic-bezier(.16,1,.3,1),opacity .3s}
 .gal-item.in{scale:1;opacity:1}
 .gal-item img{display:block;width:100%;aspect-ratio:3/2;max-height:78vh;object-fit:cover;border-radius:4px;background:#241f1b}
 .gal-item{position:relative}
 .gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;border-radius:0 0 4px 4px;background:linear-gradient(transparent,rgba(0,0,0,.55));font-family:var(--serif);font-style:italic;font-size:18px;color:#fff;pointer-events:none}
-@media (max-width:860px){.gal-scatter{inset:70px 4% 160px}.gal-item{width:92%}.gal-item img{aspect-ratio:4/5}.gal-feed{gap:20px;padding-top:76px}}
+@media (max-width:860px){.gal-scatter{inset:60px 4% 160px}.gal-item{width:92%}.gal-item img{aspect-ratio:4/5}.gal-feed{gap:20px;padding-top:60px}#galeria .gal-tabs{top:12px}}
+#galeria .gal-tabs{margin-top:0}
 @media (prefers-reduced-motion:reduce){.gal-p{animation:none}.gal-item{scale:1;opacity:1;transition:none}}
 .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:56px 70px;background:rgba(10,8,7,.96);color:var(--ink)}
 .lightbox[open]{display:flex;align-items:center;justify-content:center}
