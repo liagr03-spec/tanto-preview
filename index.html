@@ -206,6 +206,7 @@ img{display:block;max-width:100%}
 .zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #463E35}
 .zsec>.zrow:first-child{border-top:0}
 .zsec>h3+.zrow{border-top:0}
+.carta .zsec:first-child>h3{padding-top:0}
 .ztile{display:flex;flex-direction:column;padding:20px;border-left:1px solid #463E35}   /* вместе с gap в .zgrid — 40 px между блоками */
 .ztile:first-child{border-left:0}
 .zs2{grid-column:span 2}
@@ -569,6 +570,9 @@ img{display:block;max-width:100%}
 #carta .layer-close{height:0;padding:0;overflow:visible}
 #carta .layer-close button[data-close-layer]{display:none}
 #carta .tabmosaic,#carta .menu-bar{top:0}
+/* отступ от плиток до «Crudo» — 40 px: лист начинается на 40 px выше низа плиток (планка вкладок прозрачна и плитки под ней видны) */
+#carta .tabmosaic{margin-bottom:-40px}
+#carta .menu-bar{pointer-events:none}
 /* веб: сверху 80 px до мозаики */
 @media (min-width:861px){#carta .layer-in{padding-top:80px}}
 /* фото в меню появляются так же, как в галерее */
