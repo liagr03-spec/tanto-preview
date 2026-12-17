@@ -143,6 +143,10 @@ img{display:block;max-width:100%}
 .menu-bar .tabs .special,#carta .layer-close .tabs .special{color:var(--accent)}
 #carta .layer-close .tabs button[aria-selected="true"].special{color:#14110F}
 .layer-close button span{display:none}
+/* вкладки Cocina / Bebidas / Vinos / Año Nuevo сверху: скрыты, пока мозаика на экране, появляются при прокрутке вниз */
+#carta .layer-close .tabs{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+#carta.tabs-on .layer-close .tabs,.export #carta .layer-close .tabs{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (min-width:861px){#carta .layer-close .tabs{margin-left:calc(max(0px,(100% - 1058px)/2) + 32px)}}
 .menu-bar{position:sticky;top:58px;z-index:2;background:var(--white);margin-top:20px;padding:12px 0 10px;border-bottom:1px solid var(--hair)}
 .menu-bar .tabs{margin-top:0}
 .cats{display:flex;flex-wrap:nowrap;gap:0 16px;margin-top:14px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
@@ -1340,6 +1344,7 @@ const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
 document.getElementById("carta").addEventListener("scroll",e=>{
   const c=e.currentTarget.querySelector(".tabmosaic");
   c.style.setProperty("--dim",Math.min(1,e.currentTarget.scrollTop/c.offsetHeight).toFixed(2));
+  e.currentTarget.classList.toggle("tabs-on",e.currentTarget.scrollTop>80);
 },{passive:true});
 function showPhoto(i){
   lbPos=(i+galList.length)%galList.length;
