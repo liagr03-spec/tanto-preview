@@ -201,13 +201,13 @@ img{display:block;max-width:100%}
 .ztile .zhead .btn{margin-top:12px;width:100%}
 /* Кухня — «журнальное» меню клетками (по примеру Лии) */
 .carta.zh{gap:40px;container-type:inline-size}   /* между разделами 40 px */
-.zsec{border:1px solid var(--line);margin:0 6px}
-.carta .zsec>h3{padding:16px 18px 0}
-.zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #463E35}
+/* единая сетка отступов: 20 — заголовок до блоков и между карточками на телефоне; 40 — между карточками на вебе и между разделами; края вровень с плитками */
+.zsec{border:0;margin:0;display:flex;flex-direction:column;gap:40px}
+.carta .zsec>h3{padding:0;margin-bottom:-20px}
+.zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .zsec>.zrow:first-child{border-top:0}
 .zsec>h3+.zrow{border-top:0}
-.carta .zsec:first-child>h3{padding-top:0}
-.ztile{display:flex;flex-direction:column;padding:20px;border-left:1px solid #463E35}   /* вместе с gap в .zgrid — 40 px между блоками */
+.ztile{display:flex;flex-direction:column;padding:0}   /* вместе с gap в .zgrid — 40 px между блоками */
 .ztile:first-child{border-left:0}
 .zs2{grid-column:span 2}
 .zs3{grid-column:span 3}
@@ -259,8 +259,8 @@ img{display:block;max-width:100%}
 .zcover small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9}
 .zstamp{width:96px;height:96px;border:1px solid var(--ink);border-radius:50%;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.05;text-transform:uppercase}
 @container (max-width:620px){
-  .zrow{grid-template-columns:minmax(0,1fr)}
-  .ztile,.zs2,.zs3{grid-column:auto;border-left:0;border-top:1px solid #463E35;padding:14px}
+  .zrow{grid-template-columns:minmax(0,1fr);gap:20px}
+  .ztile,.zs2,.zs3{grid-column:auto;border:0;padding:0}
   .ztile:first-child{border-top:0}
   .zs2 .zgrid,.zs3 .zgrid{grid-template-columns:minmax(0,1fr)}
   .zgrid{gap:20px}
@@ -288,11 +288,12 @@ img{display:block;max-width:100%}
   @container (max-width:620px){
     .carta.zh .zdish{aspect-ratio:358/417}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
-    .carta.zh .zsec{border:0;margin:0;display:flex;flex-direction:column;gap:20px}   /* телефон: между карточками 20 px */
+    .carta.zh .zsec{gap:20px}
+    .carta.zh .zsec>h3{margin-bottom:0}   /* телефон: между карточками 20 px */
     .carta.zh .zrow{row-gap:20px}
     .carta.zh .ztile:has(.zdish){padding-top:0;padding-bottom:0}
     .carta.zh .zsec>h3.zt-top{display:none}
-    .carta.zh .z-after{display:block;padding:22px 4px 6px;grid-column:auto;margin:-20px 0 0}
+    .carta.zh .z-after{display:block;padding:14px 0 4px;grid-column:auto;margin:-20px 0 0}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
     .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1280/1069;height:auto}
     .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1280/1069}
@@ -591,10 +592,10 @@ img{display:block;max-width:100%}
 @media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:20px}#carta .carta{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.carta .ztile img{transition:none;scale:1!important}}
 /* напитки, вина, новогоднее: фото слева, текст справа */
-.zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #463E35}
-.zside{padding:18px}
+.zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
+.zside{padding:0}
 .zside img{display:block;position:sticky;top:180px;width:100%;aspect-ratio:4/5;object-fit:cover}
-.ztext{padding:22px 24px 6px;border-left:1px solid #463E35}
+.ztext{padding:0;border:0}
 .zsplit .dl{columns:1}
 .zsplit.nophoto{grid-template-columns:minmax(0,1fr)}
 .zsplit.nophoto .ztext{border-left:0}
@@ -605,7 +606,8 @@ img{display:block;max-width:100%}
   .zsplit{grid-template-columns:minmax(0,1fr)}
   .zside{padding:14px}
   .zside img{position:static;aspect-ratio:4/3}
-  .ztext{border-left:0;border-top:1px solid #463E35;padding:18px 14px 2px}
+  .zsplit{gap:20px}
+  .ztext{border:0;padding:0}
   .zsplit.nophoto .ztext{border-top:0}
 }
 /* единое мягкое скругление: без острых углов */
