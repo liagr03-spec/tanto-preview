@@ -417,7 +417,7 @@ img{display:block;max-width:100%}
 .gal-scatter{position:absolute;inset:60px 3% 170px}
 .gal-p{position:absolute;display:block;padding:0;border:0;background:#241f1b;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:var(--ar);rotate:var(--r);transition:scale .3s;animation:galPop .9s cubic-bezier(.2,.8,.2,1) var(--d) both,galFloat var(--fd) ease-in-out calc(var(--d) * -3) infinite alternate}
 .gal-p:hover{scale:1.04}
-.gal-p img{display:block;width:100%;height:100%;object-fit:cover}
+.gal-p img{display:block;width:100%;height:100%;object-fit:fill}
 @keyframes galFloat{0%{translate:0 0}50%{translate:10px -16px}100%{translate:-8px 14px}}
 @keyframes galPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .gal-title{position:absolute;left:22px;right:22px;bottom:30px;z-index:2;color:#F3ECE2;pointer-events:none}
@@ -430,10 +430,10 @@ img{display:block;max-width:100%}
 .gal-feed{padding:60px 0 20vh;display:flex;flex-direction:column;align-items:center;gap:20px}
 .gal-item{margin:0;width:min(88%,1000px);scale:.55;opacity:0;transition:scale .45s cubic-bezier(.16,1,.3,1),opacity .3s}
 .gal-item.in{scale:1;opacity:1}
-.gal-item img{display:block;width:100%;aspect-ratio:3/2;max-height:78vh;object-fit:cover;border-radius:4px;background:#241f1b}
+.gal-item img{display:block;width:100%;height:auto;border-radius:4px;background:#241f1b}
 .gal-item{position:relative}
 .gal-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;border-radius:0 0 4px 4px;background:linear-gradient(transparent,rgba(0,0,0,.55));font-family:var(--serif);font-style:italic;font-size:18px;color:#fff;pointer-events:none}
-@media (max-width:860px){.gal-scatter{inset:60px 4% 160px}.gal-item{width:92%}.gal-item img{aspect-ratio:4/5}.gal-feed{gap:20px;padding-top:60px}#galeria .gal-tabs{top:12px}}
+@media (max-width:860px){.gal-scatter{inset:60px 4% 160px}.gal-item{width:92%}.gal-feed{gap:20px;padding-top:60px}#galeria .gal-tabs{top:12px}}
 #galeria .gal-tabs{margin-top:0}
 @media (prefers-reduced-motion:reduce){.gal-p{animation:none}.gal-item{scale:1;opacity:1;transition:none}}
 .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:56px 70px;background:rgba(10,8,7,.96);color:var(--ink)}
@@ -1344,16 +1344,19 @@ function renderGallery(){
     galList=[]; const n=Math.max(food.length,place.length);
     for(let i=0;i<n;i++){ if(i<place.length) galList.push(place[i]); if(i<food.length) galList.push(food[i]); }
   }
-  galShown=galList; buildScatter(); closeFeed();
+  galShown=galList; closeFeed(); const mine=galList; loadRatios(mine).then(()=>{if(mine===galList) buildScatter()});
 }
 const SC_D=[[1,3,30,1.45,-1.5],[34,0,14,.8,2],[51,10,24,1.35,-1],[78,2,19,1.2,2],[4,50,17,1.2,2],[24,44,26,1.4,-1.5],[54,52,14,.8,2],[71,40,27,1.4,1.5]];
 const SC_M=[[0,0,58,1.3,-2],[50,8,48,.85,2],[4,32,44,.9,2],[44,36,56,1.3,-1.5],[0,62,50,1.2,1.5],[54,68,44,.85,-2]];
 /* стартовый экран: фото рассыпаны, без рамок */
+const RATIO={};
+function loadRatios(list){return Promise.all(list.map(x=>RATIO[x.src]?1:new Promise(r=>{const i=new Image(); i.onload=()=>{RATIO[x.src]=i.naturalWidth/i.naturalHeight; r()}; i.onerror=()=>{RATIO[x.src]=1.5; r()}; i.src=x.src})))}
 function buildScatter(){
   const set=matchMedia("(max-width:860px)").matches?SC_M:SC_D, box=document.getElementById("gal-scatter");
   box.innerHTML=""; const step=Math.max(1,Math.floor(galList.length/set.length));
-  set.forEach(([l,t,w,ar,r],k)=>{
+  set.forEach(([l,t,w0,ar0,r],k)=>{
     const idx=Math.min(galList.length-1,k*step); if(!galList[idx]) return;
+    const ar=RATIO[galList[idx].src]||ar0, w=w0*Math.min(1.15,Math.max(.6,ar/1.3));   /* фото в своих пропорциях; вертикальные чуть уже, чтобы не вылезали */
     const b=document.createElement("button"); b.type="button"; b.className="gal-p"; b.setAttribute("aria-label",galList[idx].cap);
     b.style.cssText=`left:${l}%;top:${t}%;width:${w}%;--ar:${ar};--r:${r}deg;--d:${(k*.07).toFixed(2)}s;--fd:${(6+k*1.3).toFixed(1)}s`;
     b.innerHTML=`<img src="${galList[idx].src}" alt="" loading="eager">`;
@@ -1368,10 +1371,11 @@ function growFrames(a,b){
   const x=Math.max(0,(b.width-a.width/k)/2), y=Math.max(0,(b.height-a.height/k)/2);
   return [{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${k})`,clipPath:`inset(${y}px ${x}px)`},{transform:"none",clipPath:"inset(0px 0px)"}];
 }
-function openFeed(i){
+async function openFeed(i){
+  await loadRatios(galList);
   const order=galList.slice(i).concat(galList.slice(0,i)), feed=document.getElementById("gal-feed"), sc=document.getElementById("gal-scroll"), view=document.querySelector(".gal-view");
   const from={}; document.querySelectorAll(".gal-p").forEach(b=>{from[b.querySelector("img").getAttribute("src")]=b.getBoundingClientRect()});
-  feed.innerHTML=order.map(x=>`<figure class="gal-item"><img src="${x.src}" alt="${x.cap.replace(/"/g,"&quot;")}"><figcaption>${x.cap}</figcaption></figure>`).join("");
+  feed.innerHTML=order.map(x=>`<figure class="gal-item" style="width:min(92%,1000px,${(RATIO[x.src]*80).toFixed(1)}vh)"><img src="${x.src}" alt="${x.cap.replace(/"/g,"&quot;")}"><figcaption>${x.cap}</figcaption></figure>`).join("");
   view.classList.add("reading"); sc.scrollTop=0;
   feedIO&&feedIO.disconnect();
   feedIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); feedIO.unobserve(e.target)}}),{root:sc,rootMargin:"0px 0px -14% 0px",threshold:.15});
