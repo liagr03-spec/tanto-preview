@@ -527,8 +527,8 @@ img{display:block;max-width:100%}
   .panel{padding-bottom:96px}
 }
 /* La carta: первое фото стоит на месте, меню наезжает на него сплошным листом */
-#carta .cover{position:sticky;top:58px;z-index:0;min-height:min(68vh,620px);filter:brightness(calc(1 - var(--dim,0) * .75))}
-#carta .cover~*:not(.menu-bar){position:relative;z-index:1;background:var(--white)}
+#carta .tabmosaic{position:sticky;top:58px;z-index:0;filter:brightness(calc(1 - var(--dim,0) * .75))}
+#carta .tabmosaic~*:not(.menu-bar){position:relative;z-index:1;background:var(--white)}
 #carta .menu-bar{margin-top:0;padding-top:16px;box-shadow:0 -26px 44px rgba(0,0,0,.55)}
 #carta #carta-list{margin-top:0;padding-top:48px}
 /* фото в меню появляются так же, как в галерее */
@@ -1338,7 +1338,7 @@ const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.t
 });
 /* темнеет первое фото, пока меню наезжает на него */
 document.getElementById("carta").addEventListener("scroll",e=>{
-  const c=e.currentTarget.querySelector(".cover");
+  const c=e.currentTarget.querySelector(".tabmosaic");
   c.style.setProperty("--dim",Math.min(1,e.currentTarget.scrollTop/c.offsetHeight).toFixed(2));
 },{passive:true});
 function showPhoto(i){
@@ -1573,7 +1573,7 @@ document.addEventListener("keydown",e=>{
     .slide~.slide,.arrow,.dots{display:none!important}
     .export .stage{display:none}
     .export .layer.open{position:relative;inset:auto;overflow:visible;margin-left:var(--panel-w);min-height:100vh}
-    .export .layer-close,.export .menu-bar,.export #carta .cover,.export .zside img{position:relative;top:auto}
+    .export .layer-close,.export .menu-bar,.export #carta .cover,.export #carta .tabmosaic,.export .zside img{position:relative;top:auto}
     @media (max-width:860px){.export .layer.open{margin-left:0}.export .panel{display:none}.sticky{display:none}.mtop{position:absolute}}
   </style>`);
   setLang(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
