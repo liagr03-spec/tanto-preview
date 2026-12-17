@@ -18,7 +18,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Jost:wght@700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/03-salon-cena.jpg">
 <style>
 :root{
@@ -32,7 +32,7 @@
   color-scheme:dark;
   --panel-w:clamp(260px,22vw,340px);
   --orange:#F1EDE4;
-  --serif:"Cormorant Garamond",Georgia,serif;
+  --serif:"Raleway",system-ui,sans-serif; /* заголовки; имя переменной осталось от прежнего шрифта Cormorant Garamond */
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -60,7 +60,8 @@ img{display:block;max-width:100%}
 .logo b{color:var(--accent)}
 /* логотип TANTO (официальный, белый на прозрачном фоне) */
 .logo img{display:block;width:240px;max-width:100%;height:auto}
-.sheet .logo img,.mtop .logo img{width:150px}
+.sheet .logo img{width:150px}
+.mtop .logo img{width:84px;height:auto}
 .tagline{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:8px}
 .actions{display:grid;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:5px;font-size:13.5px;text-align:center;transition:background .25s,color .25s}
@@ -102,7 +103,7 @@ img{display:block;max-width:100%}
 .arrow{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;display:grid;place-items:center;color:#fff;opacity:.85;z-index:2;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
 .arrow:hover{opacity:1}
 .arrow.prev{left:10px}.arrow.next{right:10px}
-.dots{position:absolute;right:32px;bottom:34px;display:flex;gap:8px;z-index:2}
+.dots{position:absolute;right:32px;bottom:34px;display:none;gap:8px;z-index:2}
 .dots button{width:26px;height:2px;background:rgba(255,255,255,.45);transition:background .3s}
 .dots button[aria-current="true"]{background:#fff}
 
@@ -211,8 +212,8 @@ img{display:block;max-width:100%}
 .zl{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:10px}
 .zl h4{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.15;text-transform:uppercase;letter-spacing:.02em;min-width:0}
 .zh .cost{font-family:var(--serif);font-size:17px;color:var(--ink)}
-.carta.zh .d{font-size:11.5px;margin-top:3px}
-.carta.zh .wine{font-size:11.5px;margin-top:3px}
+.carta.zh .d{font-size:12px;margin-top:3px}
+.carta.zh .wine{font-size:12px;margin-top:3px}
 .zhead{margin-bottom:16px}
 .zhead .zbig+p{font-size:12.5px;color:var(--muted);margin-top:8px}
 .zhead .zbig+p a{color:var(--accent)}
@@ -233,6 +234,68 @@ img{display:block;max-width:100%}
   .carta .zsec>h3{padding:14px}
   .zcover{padding:24px 18px}
   .zcover .zbig{font-size:74px}
+}
+/* Телефон: карточки блюд светлые, как в макете Лии (17.12). Высота у всех одинаковая (пропорция 347×402),
+   фото занимает всё свободное место, под ним название, описание в 2 строки и цена внизу.
+   Кнопка «+» в углу фото кладёт блюдо в «Мою подборку» (список для официанта). */
+.fav,.picks-bar,.picks-sheet{display:none}
+.picks-bar[hidden],.picks-sheet[hidden]{display:none!important}
+@media (max-width:860px){
+  .carta.zh .zdish{position:relative;background:#fff;color:#1b1714;border-radius:20px;padding:12px 12px 14px;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+  .carta.zh .zdish img{border-radius:14px;filter:none;object-position:50% 38%}
+  /* у блюд без фото — светлая заглушка с логотипом (вместо тёмного пустого поля) */
+  .carta.zh .zdish .zempty{position:relative;background:#ece7dd}
+  .carta.zh .zdish .zempty::after{content:"";position:absolute;inset:0;background:#cdc3b3;-webkit-mask:url(img/logo-tanto-white.png) center/38% no-repeat;mask:url(img/logo-tanto-white.png) center/38% no-repeat}
+  .carta.zh .zdish .zpic,.carta.zh .zdish .zempty{border-radius:14px}
+  .carta.zh .zdish .zpic .zempty{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  /* одна колонка (телефон): все карточки одной высоты, фото занимает всё свободное место */
+  @container (max-width:620px){
+    .carta.zh .zdish{aspect-ratio:347/402}
+    /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
+    .carta.zh .zsec{border:0;margin:0}
+    .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
+    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:1;min-height:0;aspect-ratio:auto;height:auto}
+    .carta.zh .zdish .zpic{flex:1;min-height:0;aspect-ratio:auto}
+    .carta.zh .zdish .zpic img{position:absolute;inset:0;height:100%}
+  }
+  .carta.zh .zdish .zl{display:contents}
+  .carta.zh .zdish h4{order:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:#1b1714}
+  .carta.zh .zdish .d{order:2;margin-top:6px;font-size:12px;line-height:1.45;min-height:calc(2*1.45*12px);color:#8a857d;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+  .carta.zh .zdish .wine{order:3;margin-top:6px;font-size:12px;color:#8a857d}
+  .carta.zh .zdish .cost{order:4;align-self:flex-end;margin-top:auto;padding-top:8px;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.2;color:#1b1714}
+
+  .carta.zh .zdish .fav{display:grid;place-items:center;position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;background:#fff;color:#1b1714;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:2;transition:background .2s,color .2s,transform .15s}
+  .fav:active{transform:scale(.9)}
+  .fav .i-ok{display:none}
+  .carta.zh .zdish .fav.on{background:#1b1714;color:#fff}
+  .fav.on .i-plus{display:none}
+  .fav.on .i-ok{display:block}
+
+  .picks-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:999px;background:#f3ece2;color:#1b1714;font-weight:600;font-size:15px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+  .picks-bar b{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#1b1714;color:#f3ece2;display:grid;place-items:center;font-size:13px}
+  .picks-sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end}
+  .picks-back{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+  .picks-panel{position:relative;width:100%;max-height:82vh;overflow-y:auto;background:#1b1714;color:#f3ece2;border-top:1px solid #3a332c;border-radius:20px 20px 0 0;padding:20px 16px 24px}
+  .picks-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .picks-head h3{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2}
+  .picks-head p{font-size:13px;color:#a99f93;margin-top:4px}
+  .picks-head button{padding:6px}
+  #picks-list{list-style:none;margin:8px 0 0;padding:0}
+  #picks-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #3a332c}
+  #picks-list img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}
+  #picks-list .nm{flex:1;min-width:0}
+  #picks-list .nm b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.25}
+  #picks-list .nm small{display:block;font-size:12px;color:#a99f93;margin-top:2px}
+  #picks-list .pr{font-family:var(--serif);font-weight:600;font-size:15px;white-space:nowrap;text-align:right}
+  #picks-list .pr small{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:#a99f93;margin-top:2px}
+  .qty{display:inline-flex;align-items:center;margin-top:8px;border:1px solid #3a332c;border-radius:999px}
+  .qty button{width:30px;height:28px;font-size:18px;line-height:1;color:#f3ece2}
+  .qty span{min-width:22px;text-align:center;font-size:14px;font-weight:600}
+  .picks-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 0;border-top:1px solid #3a332c;font-size:14px;color:#a99f93}
+  .picks-total b{font-family:var(--serif);font-weight:600;font-size:20px;color:#f3ece2}
+  #picks-list .rm{padding:8px;color:#a99f93}
+  .picks-empty{padding:22px 0 8px;color:#a99f93;font-size:14px;text-align:center}
+  .picks-clear{display:block;margin:14px auto 0;padding:8px 14px;font-size:13px;color:#a99f93;text-decoration:underline}
 }
 /* Вид 1 — печатная карта */
 .carta .print{border:1px solid var(--line);padding:34px 40px 40px;margin:0 6px}
@@ -343,10 +406,23 @@ img{display:block;max-width:100%}
   .stage{order:-1}
   .panel{position:static;width:auto;padding:24px 16px 132px;overflow:visible}
   .panel>.menu-btn,.panel>.addr{display:none}
-  .brand{margin:0;padding-top:28px}
-  .stage{position:relative;inset:auto;height:68svh;min-height:420px}
-  .mtop{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;min-height:36px}
-  .mtop .logo{font-size:26px}
+  .brand{display:none}
+  /* Фото на телефоне занимает весь экран под шапкой (высота = экран минус шапка 68px).
+     Высота одна для всех фото и подстраивается под любой телефон. Фото заполняет область и обрезается по краям (object-fit: cover). */
+  /* Фото на телефоне: от шапки (68px) до кнопок. Внизу остаётся 80px пустоты, затем две кнопки (46px) и 14px запаса.
+     Высота подстраивается под экран любого телефона: 100svh (высота видимой части экрана). */
+  .stage{position:relative;inset:auto;width:100%;flex:none;height:calc(100vh - 132px);height:calc(100svh - 132px);min-height:300px}
+  .panel{flex:none}
+  .stage .track{position:absolute;inset:0;height:auto}
+  .slide:not(.mob){display:none}
+  /* Телефон, главная: фото → две кнопки сразу под фото (не закреплены) → обычное меню как в веб-версии */
+  .sticky{order:-1;flex:none;position:static!important;grid-column:1/-1;transform:none;opacity:1!important;visibility:visible!important;pointer-events:auto!important;margin:0;padding:20px 16px 0;background:none;border-top:0;backdrop-filter:none;transition:none}
+  .slide.mob{display:block}
+  .mtop{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;min-height:0;padding-top:8px;padding-bottom:8px}
+  .mtop .logo{display:block;font-size:0;line-height:0}
+  .mtop .logo img{display:block}
+  .m-foot-logo{display:block;text-align:left;margin:20px 0 -18px}
+  .m-foot-logo img{display:inline-block;width:104px;height:auto}
   .mtop .menu-btn{align-self:center;padding:6px 0}
   .layer-close{align-items:center;padding:14px 16px}
   .layer-close{justify-content:flex-end}
@@ -386,10 +462,10 @@ img{display:block;max-width:100%}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
   .facts strong{font-size:24px}
   .map{aspect-ratio:4/3}
-  .sticky{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;position:fixed;left:0;right:0;bottom:0;z-index:11;transform:translateZ(0);-webkit-transform:translateZ(0);padding:6px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(27,23,20,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hair);transition:opacity .3s}
-  /* кнопки внизу — только на первом экране; при прокрутке вниз и внутри разделов меню — скрыты */
-  body.scrolled .sticky,body:has(.layer.open) .sticky{opacity:0;visibility:hidden;pointer-events:none}
+  .sticky{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;position:static;margin:0;padding:20px 16px 0;background:none;border-top:0}
   .sticky .btn{min-height:44px}
+  /* Две кнопки исчезают, когда листаем вниз (место под ними остаётся, чтобы не прыгала страница) */
+  body.scrolled .sticky{display:none!important}
 }
 .foot>span{white-space:nowrap}
 @media (min-width:861px) and (max-height:820px){
@@ -411,13 +487,14 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
+@media (min-width:861px){.slide.mob,.m-foot-logo{display:none}}
 /* Телефон: «TANTO.» и «Меню ≡» всегда сверху. На компьютере «Меню» — в левом верхнем углу боковой панели */
 @media (max-width:860px){
-  body{padding-top:54px}
-  .mtop{display:flex;position:fixed;top:0;left:0;right:0;z-index:11;height:54px;justify-content:space-between;align-items:center;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--hair)}
+  body{padding-top:52px}
+  .mtop{display:flex;position:fixed;top:0;left:0;right:0;z-index:11;min-height:52px;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--hair)}
   .mtop .logo{font-size:26px}
   .mtop .menu-btn{align-self:center;padding:8px 0}
-  .layer{top:54px}
+  .layer{top:52px}
   .layer-in{padding-bottom:96px}
   .panel{padding-bottom:96px}
 }
@@ -439,7 +516,7 @@ img{display:block;max-width:100%}
 .carta .ztile.rv.in{translate:0 0}
 .carta .ztile img{transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
 .carta .ztile.rv:not(.in) img{scale:1.14}
-@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}}
+@media (max-width:860px){#carta .cover{min-height:min(52svh,440px)}#carta .layer-in{padding-top:12px}#carta .carta{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.carta .ztile img{transition:none;scale:1!important}}
 /* напитки, вина, новогоднее: фото слева, текст справа */
 .zsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid #463E35}
@@ -481,8 +558,7 @@ img{display:block;max-width:100%}
 
   <div class="brand">
     <small data-i18n="restaurante">Restaurante</small>
-    <h1><a class="logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a></h1>
-    <p class="tagline" data-i18n="tagline">La cocina, nuestro mundo…</p>
+    <h1><a class="logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-full-white.png" alt="TANTO — La Cocina, Nuestro Mundo"></a></h1>
   </div>
 
   <nav class="actions" aria-label="Acciones">
@@ -491,6 +567,11 @@ img{display:block;max-width:100%}
     <button class="btn" data-layer="galeria" data-i18n="galeria">Galería</button>
     <button class="btn" type="button" data-layer="ubicacion" data-i18n="llegar">Cómo llegar</button>
   </nav>
+
+  <!-- Фото для телефона: показываются только на мобильной версии главной -->
+
+  <!-- Логотип на телефоне: под кнопками, слева (перенесён по макету Лии 17.12) -->
+  <div class="m-foot-logo"><img src="img/logo-tanto-full-white.png" alt="TANTO — La Cocina, Nuestro Mundo"></div>
 
   <div class="info">
     <h3 data-i18n="horario-t">Horario:</h3>
@@ -524,10 +605,22 @@ img{display:block;max-width:100%}
   <div class="slide"><img src="img/04-steak.jpg" alt="Bife con espárragos"></div>
   <div class="slide"><img src="img/13-tomahawk-horizontal.jpg" alt="Tomahawk a la parrilla con salsas" style="object-position:40% 50%"></div>
   <div class="slide"><img src="img/15-terraza-lago-graded.jpg" alt="Terraza con vista al lago" style="object-position:50% 40%"></div>
+  <!-- Фото только для телефона (класс mob): на компьютере слайдер их не использует -->
+  <div class="slide mob"><img src="img/home/home-01.jpg" alt="Platos de TANTO con maíz y limón"></div>
+  <div class="slide mob"><img src="img/home/home-02.jpg" alt="Costillas con maíz asado"></div>
+  <div class="slide mob"><img src="img/home/home-03.jpg" alt="Salón del restaurante con mesas puestas"></div>
+  <div class="slide mob"><img src="img/home/home-04.jpg" alt="Terraza con árbol y vista al lago"></div>
+  <div class="slide mob"><img src="img/home/home-05.jpg" alt="Ventanales del salón con vista al lago"></div>
   </div>
 
   <div class="dots"></div>
 </main>
+
+<!-- Телефон: две кнопки сразу под фото (на компьютере скрыты) -->
+<div class="sticky">
+  <a class="btn" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
+  <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
+</div>
 
 <!-- ВЫЕЗЖАЮЩЕЕ МЕНЮ -->
 <div class="drawer" id="drawer" aria-hidden="true">
@@ -579,6 +672,20 @@ img{display:block;max-width:100%}
     </div>
     <div class="carta" id="carta-list"></div>
     <p class="note" data-i18n="carta-note">🍷 — maridaje sugerido. Opciones sin TACC: consultá a tu camarero. Fotos ilustrativas.</p>
+  </div>
+  <!-- «Моя подборка» (только телефон): блюда, отмеченные кнопкой «+», чтобы показать официанту -->
+  <button type="button" class="picks-bar" id="picks-bar" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span id="picks-lbl">Mi selección</span><b id="picks-n">0</b></button>
+  <div class="picks-sheet" id="picks-sheet" hidden>
+    <div class="picks-back" data-picks-close></div>
+    <div class="picks-panel" role="dialog" aria-labelledby="picks-t">
+      <div class="picks-head">
+        <div><h3 id="picks-t">Mi selección</h3><p id="picks-sub"></p></div>
+        <button type="button" data-picks-close aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button>
+      </div>
+      <ul id="picks-list"></ul>
+      <div class="picks-total" id="picks-total"></div>
+      <button type="button" class="picks-clear" id="picks-clear"></button>
+    </div>
   </div>
 </section>
 
@@ -679,10 +786,6 @@ img{display:block;max-width:100%}
     <span data-i18n="menu">Menú</span>
     <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
   </button>
-</div>
-<div class="sticky">
-  <a class="btn" href="https://wa.me/5493541292119?text=Hola%20TANTO%2C%20quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" data-i18n="reservar">Reservar mesa</a>
-  <button class="btn" data-layer="carta" data-i18n="carta">La carta</button>
 </div>
 
 <script>
@@ -914,6 +1017,35 @@ const TAB_INTRO={
   vinos:{k:["Carta de vinos","Wine list"], l:["Vinos argentinos elegidos por nuestro sommelier. Te ayudamos a encontrar el que mejor acompañe tu plato.","Argentine wines picked by our sommelier. Let us help you find the perfect match for your dish."]},
   anonuevo:{k:["❄ Noche especial","❄ Special night"], l:["Menú especial para la noche de Año Nuevo: entradas, platos principales, postre y menú para los chicos.","Our special New Year's Eve menu: starters, main courses, dessert and a menu for the kids."]}
 };
+/* «Моя подборка»: что клиент отметил кнопкой «+» (хранится в телефоне, пока не очистит) */
+const PICKS_KEY="tanto-picks", DISHES={};
+let picks=[]; try{picks=JSON.parse(localStorage.getItem(PICKS_KEY)||"[]")}catch(e){}
+const savePicks=()=>{try{localStorage.setItem(PICKS_KEY,JSON.stringify(picks))}catch(e){}};
+const favBtn=(s,it,pic,esc)=>{
+  if(!pic||pic.startsWith("_")) return "";
+  DISHES[it[0]]={id:it[0],es:it[0],en:it[4]||it[0],sec:s.es,secEn:s.en,img:photo(pic),price:PRICES[s.es+"|"+it[0]]??0};
+  return `<button type="button" class="fav" data-id="${esc(it[0])}" aria-pressed="false"><svg class="i-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="i-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>`;
+};
+function picksUpdate(){
+  const en=document.documentElement.lang==="en", T=(a,b)=>en?b:a;
+  document.querySelectorAll(".fav").forEach(b=>{
+    const on=picks.some(p=>p.id===b.dataset.id);
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);
+    b.setAttribute("aria-label",on?T("Quitar de mi selección","Remove from my picks"):T("Agregar a mi selección","Add to my picks"));
+  });
+  const bar=document.getElementById("picks-bar"); if(!bar) return;
+  bar.hidden=!picks.length;
+  const qOf=p=>p.q||1, money=n=>"$ "+n.toLocaleString("es-AR");
+  document.getElementById("picks-n").textContent=picks.reduce((a,p)=>a+qOf(p),0);
+  document.getElementById("picks-total").innerHTML=picks.length?`<span>${T("Total","Total")}</span><b>${money(picks.reduce((a,p)=>a+p.price*qOf(p),0))}</b>`:"";
+  document.getElementById("picks-lbl").textContent=T("Mi selección","My picks");
+  document.getElementById("picks-t").textContent=T("Mi selección","My picks");
+  document.getElementById("picks-sub").textContent=T("Mostrale al mozo lo que elegiste","Show your waiter what you picked");
+  const clr=document.getElementById("picks-clear"); clr.textContent=T("Vaciar lista","Clear list"); clr.hidden=!picks.length;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("picks-list").innerHTML=picks.length?picks.map(p=>`<li><img src="${esc(p.img)}" alt=""><div class="nm"><b>${esc(en?p.en:p.es)}</b><small>${esc(en?p.secEn:p.sec)}</small><div class="qty"><button type="button" data-q="-1" data-id="${esc(p.id)}" aria-label="${T("Menos","Less")}">−</button><span>${qOf(p)}</span><button type="button" data-q="1" data-id="${esc(p.id)}" aria-label="${T("Más","More")}">+</button></div></div><span class="pr">${money(p.price*qOf(p))}${qOf(p)>1?`<small>${money(p.price)} × ${qOf(p)}</small>`:""}</span><button type="button" class="rm" data-rm="${esc(p.id)}" aria-label="${T("Quitar","Remove")}"><svg width="12" height="12" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></li>`).join(""):`<li class="picks-empty">${T("Todavía no elegiste nada. Tocá + en los platos que te gusten.","Nothing yet. Tap + on the dishes you like.")}</li>`;
+  if(!picks.length) document.getElementById("picks-sheet").hidden=true;
+}
 function renderMenu(){
   const en=document.documentElement.lang==="en";
   const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -938,7 +1070,7 @@ function renderMenu(){
     if(pics){   /* у каждого блюда своё фото — плитки, как в меню с едой */
       const items=s.items.map((it,k)=>{
         const t=text(it);
-        return `<div class="zdish"><img src="${photo(pics[k])}" alt="${esc(t.name)}" width="900" height="600" loading="lazy"><div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
+        return `<div class="zdish"><img src="${photo(pics[k])}" alt="${esc(t.name)}" width="900" height="600" loading="lazy">${favBtn(s,it,pics[k],esc)}<div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
       }).join("");
       return frame(`<div class="zrow"><div class="ztile zs3"><div class="zgrid">${items}</div></div></div>`);
     }
@@ -954,8 +1086,29 @@ function renderMenu(){
   const cats=document.getElementById("cats");
   cats.innerHTML = secs.length>4 ? secs.map((s,i)=>`<button data-sec="sec-${i}">${esc(en?s.en:s.es)}</button>`).join("") : "";
   document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===menuTab));
+  picksUpdate();
   spyAt=-1; spy(); reveal();
 }
+document.addEventListener("click",e=>{
+  const f=e.target.closest(".fav");
+  if(f){
+    const id=f.dataset.id, i=picks.findIndex(p=>p.id===id);
+    if(i>=0) picks.splice(i,1); else if(DISHES[id]) picks.push(DISHES[id]);
+    savePicks(); picksUpdate(); return;
+  }
+  const sheet=document.getElementById("picks-sheet");
+  if(e.target.closest("#picks-bar")){sheet.hidden=false; return}
+  if(e.target.closest("[data-picks-close]")){sheet.hidden=true; return}
+  const qb=e.target.closest("[data-q]");
+  if(qb){const p=picks.find(x=>x.id===qb.dataset.id); if(p){p.q=Math.min(20,Math.max(1,(p.q||1)+Number(qb.dataset.q))); savePicks(); picksUpdate()} return}
+  const rm=e.target.closest("[data-rm]");
+  if(rm){picks=picks.filter(p=>p.id!==rm.dataset.rm); savePicks(); picksUpdate(); return}
+  if(e.target.closest("#picks-clear")){picks=[]; savePicks(); picksUpdate()}
+});
+document.addEventListener("keydown",e=>{
+  const sheet=document.getElementById("picks-sheet");
+  if(e.key==="Escape"&&sheet&&!sheet.hidden){sheet.hidden=true; e.stopImmediatePropagation()}
+},true);
 const photo=pic=>`img/menu/${pic}.jpg${pic==="hongos"?"?2":""}`;
 function gridSection(s,i,pics,title,text,extra,esc,en){
   const dishes=new Map(s.items.map((it,k)=>[pics[k],it]));
@@ -965,7 +1118,7 @@ function gridSection(s,i,pics,title,text,extra,esc,en){
     const items=list.filter(p=>dishes.has(p)).map(p=>{
       const it=dishes.get(p), t=text(it); dishes.delete(p);
       const img=p.startsWith("_")?`<div class="zempty"></div>`:`<img src="${photo(p)}" alt="${esc(t.name)}" width="900" height="600" loading="lazy">`;
-      return `<div class="zdish">${kind==="tall"?`<div class="zpic">${img}</div>`:img}<div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
+      return `<div class="zdish">${kind==="tall"?`<div class="zpic">${img}</div>`:img}${favBtn(s,it,p,esc)}<div class="zl"><h4>${esc(t.name)}</h4>${priceTag(s,s.es,it[0])}</div>${extra(t)}</div>`;
     }).join("");
     const top=head?`<div class="zhead"><h3 class="zbig">${title}</h3></div>`:"";   /* крупно — название раздела */
     return `<div class="ztile${kind?" z"+kind:""}">${top}<div class="zgrid">${items}</div></div>`;
@@ -1235,8 +1388,20 @@ setLang(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
 /* Кнопки внизу телефона прячутся, когда страница уже прокручена вниз */
 window.addEventListener("scroll",()=>document.body.classList.toggle("scrolled", scrollY>40),{passive:true});
 
+/* Телефон: две кнопки ставим сразу под фото */
+if(matchMedia("(max-width:860px)").matches){ const st=document.querySelector(".stage"), sk=document.querySelector(".sticky"); if(st&&sk) st.after(sk); }
+
+/* Телефон: высота фото = экран минус шапка (68), отступ (80), две кнопки (46) и запас (14).
+   Высоту экрана берём и из окна, и из размера самого телефона: внутри окна Claude окно бывает ниже телефона. */
+function fitStage(){
+  if(!matchMedia("(max-width:860px)").matches) return;
+  const st=document.querySelector(".stage"); if(!st) return;
+  st.style.height=Math.max(300, innerHeight-132)+"px";
+}
+fitStage(); addEventListener("resize", fitStage);
+
 /* ---------- Слайдер ---------- */
-const slides=[...document.querySelectorAll(".slide")], dots=document.querySelector(".dots");
+const slides=[...document.querySelectorAll(matchMedia("(max-width:860px)").matches?".slide.mob":".slide:not(.mob)")], dots=document.querySelector(".dots");
 let cur=0, timer;
 slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Foto "+(i+1));b.onclick=()=>go(i);dots.append(b)});
 const track=document.querySelector(".track");
