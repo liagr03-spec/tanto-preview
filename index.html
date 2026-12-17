@@ -200,16 +200,16 @@ img{display:block;max-width:100%}
 .rsv-done p{color:var(--muted);margin:10px 0 22px}
 .ztile .zhead .btn{margin-top:12px;width:100%}
 /* Кухня — «журнальное» меню клетками (по примеру Лии) */
-.carta.zh{gap:48px;container-type:inline-size}
+.carta.zh{gap:40px;container-type:inline-size}   /* между разделами 40 px */
 .zsec{border:1px solid var(--line);margin:0 6px}
 .carta .zsec>h3{padding:16px 18px}
 .zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #463E35}
 .zsec>.zrow:first-child{border-top:0}
-.ztile{display:flex;flex-direction:column;padding:16px 18px 20px;border-left:1px solid #463E35}
+.ztile{display:flex;flex-direction:column;padding:20px;border-left:1px solid #463E35}   /* вместе с gap в .zgrid — 40 px между блоками */
 .ztile:first-child{border-left:0}
 .zs2{grid-column:span 2}
 .zs3{grid-column:span 3}
-.zgrid{display:grid;gap:22px 18px;flex:1}
+.zgrid{display:grid;gap:40px;flex:1}   /* веб: между блоками блюд 40 px */
 .zs2 .zgrid{grid-template-columns:1fr 1fr}
 .zs3 .zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .zdish{display:flex;flex-direction:column;min-width:0}
@@ -260,7 +260,8 @@ img{display:block;max-width:100%}
   .zrow{grid-template-columns:minmax(0,1fr)}
   .ztile,.zs2,.zs3{grid-column:auto;border-left:0;border-top:1px solid #463E35;padding:14px}
   .ztile:first-child{border-top:0}
-  .zs2 .zgrid,.zs3 .zgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .zs2 .zgrid,.zs3 .zgrid{grid-template-columns:minmax(0,1fr)}
+  .zgrid{gap:20px}
   .zdish img{aspect-ratio:4/3}
   .zpic,.zphoto{flex:none;aspect-ratio:4/3;min-height:0}
   .zbig{font-size:42px}
@@ -285,9 +286,11 @@ img{display:block;max-width:100%}
   @container (max-width:620px){
     .carta.zh .zdish{aspect-ratio:358/417}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
-    .carta.zh .zsec{border:0;margin:0}
+    .carta.zh .zsec{border:0;margin:0;display:flex;flex-direction:column;gap:20px}   /* телефон: между карточками 20 px */
+    .carta.zh .zrow{row-gap:20px}
+    .carta.zh .ztile:has(.zdish){padding-top:0;padding-bottom:0}
     .carta.zh .zsec>h3.zt-top{display:none}
-    .carta.zh .z-after{display:block;padding:22px 4px 6px;grid-column:auto}
+    .carta.zh .z-after{display:block;padding:22px 4px 6px;grid-column:auto;margin:-20px 0 -6px}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
     .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1280/1069;height:auto}
     .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1280/1069}
