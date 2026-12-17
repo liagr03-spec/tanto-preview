@@ -411,6 +411,27 @@ img{display:block;max-width:100%}
 .gal-dash{position:absolute;right:32px;bottom:34px;display:flex;gap:7px;z-index:3;pointer-events:none}
 .gal-dash i{display:block;width:22px;height:2px;background:rgba(255,255,255,.35);transition:background .3s}
 .gal-dash i.on{background:#fff}
+/* Галерея: рассыпанные фото + заголовок; по нажатию — лента больших фото, каждое «выскакивает» при прокрутке */
+.gal-intro{position:absolute;inset:0;z-index:1}
+.gal-scatter{position:absolute;inset:76px 3% 170px}
+.gal-p{position:absolute;display:block;padding:0;border:0;background:#241f1b;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:var(--ar);rotate:var(--r);transition:scale .3s;animation:galPop .7s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.gal-p:hover{scale:1.04}
+.gal-p img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes galPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.gal-title{position:absolute;left:22px;right:22px;bottom:30px;z-index:2;color:#F3ECE2;pointer-events:none}
+.gal-title h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.05}
+.gal-title p{margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.gal-scroll{position:absolute;inset:0;z-index:2;overflow-y:auto;background:#14110f;display:none}
+.gal-back{position:absolute;left:22px;top:22px;z-index:5;display:none;font-size:13.5px;color:#F3ECE2;padding:0 0 5px;border-bottom:1px solid var(--accent)}
+.gal-view.reading .gal-scroll,.gal-view.reading .gal-back{display:block}
+.gal-view.reading .gal-intro,.gal-view.reading .gal-tabs{display:none}
+.gal-feed{padding:84px 0 20vh;display:flex;flex-direction:column;align-items:center;gap:14vh}
+.gal-item{margin:0;width:min(88%,1000px);scale:.55;opacity:0;transition:scale .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.gal-item.in{scale:1;opacity:1}
+.gal-item img{display:block;width:100%;aspect-ratio:3/2;max-height:78vh;object-fit:cover;border-radius:4px;background:#241f1b}
+.gal-item figcaption{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:18px;color:#F3ECE2;opacity:.8}
+@media (max-width:860px){.gal-scatter{inset:70px 4% 160px}.gal-item{width:92%}.gal-item img{aspect-ratio:4/5}.gal-feed{gap:10vh;padding-top:76px}}
+@media (prefers-reduced-motion:reduce){.gal-p{animation:none}.gal-item{scale:1;opacity:1;transition:none}}
 .lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:56px 70px;background:rgba(10,8,7,.96);color:var(--ink)}
 .lightbox[open]{display:flex;align-items:center;justify-content:center}
 .lightbox figure{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%;min-height:0}
@@ -776,16 +797,17 @@ img{display:block;max-width:100%}
 <section class="layer" id="galeria" aria-label="Galería" role="dialog">
   <div class="layer-close"><a class="logo layer-logo" href="./" data-home aria-label="TANTO — inicio"><img src="img/logo-tanto-white.png" alt="TANTO"></a><button data-close-layer><span data-i18n="cerrar">Cerrar</span> <svg width="14" height="14" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l16 16M17 1 1 17"/></svg></button></div>
   <div class="gal-view">
-    <div class="gal-bg" id="gal-bg" aria-hidden="true"></div>
-    <figure class="gal-stage"><img id="gal-img" src="" alt=""></figure>
-    <button type="button" class="gal-arrow gal-prev" aria-label="Anterior"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 1 2 14l13 13"/></svg></button>
-    <button type="button" class="gal-arrow gal-next" aria-label="Siguiente"><svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 1 13 13L1 27"/></svg></button>
+    <div class="gal-intro on" id="gal-intro">
+      <div class="gal-scatter" id="gal-scatter"></div>
+      <div class="gal-title"><h2 data-i18n="gal-title">Momentos TANTO</h2><p data-i18n="gal-sub">Platos, mesas y la costanera · tocá una foto</p></div>
+    </div>
+    <div class="gal-scroll" id="gal-scroll"><div class="gal-feed" id="gal-feed"></div></div>
+    <button type="button" class="gal-back" id="gal-back" data-i18n="gal-back">← Colección</button>
     <div class="gal-tabs" role="tablist">
       <button type="button" data-gal="todo" aria-selected="true" data-i18n="gal-all">Todo</button>
       <button type="button" data-gal="platos" data-i18n="gal-food">Nuestros platos</button>
       <button type="button" data-gal="lugar" data-i18n="gal-place">El lugar</button>
     </div>
-    <div class="gal-dash" id="gal-dash" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -845,7 +867,7 @@ const EN = {
   "rsv-conf-t":"✦ Your table is booked once we confirm","rsv-conf":"To confirm, we will call the phone number you gave us or message you on WhatsApp.","rsv-fecha":"Date","rsv-hora":"Time","rsv-pers":"Guests","rsv-nombre":"Name",
   "rsv-tel":"WhatsApp / phone","rsv-nota":"Comment (optional)","rsv-enviar":"Send request","rsv-otra":"Make another booking","rsv-escribir":"Message us on WhatsApp","rsv-bye":"See you at TANTO!","rsv-legal":"We only use your details to manage the booking.",
   "menu":"Menu","costanera":"Lakefront, Villa Carlos Paz","restaurante":"Restaurant","tagline":"Our kitchen, our world…",
-  "reservar":"Book a table","carta":"Our menu","galeria":"Gallery","llegar":"Directions","gal-all":"All","gal-food":"Our dishes","gal-place":"The place","gal-cta":"Come and try it","gal-ig":"More photos on Instagram","gal-note":"Tap a photo to enlarge it. Some dining room and terrace photos are illustrative.","ubi-open":"Open the route in Google Maps ↗","nosotros":"About us","ubicacion":"Location",
+  "reservar":"Book a table","carta":"Our menu","galeria":"Gallery","llegar":"Directions","gal-all":"All","gal-title":"TANTO moments","gal-sub":"Dishes, tables and the lakefront · tap a photo","gal-back":"← Collection","gal-food":"Our dishes","gal-place":"The place","gal-cta":"Come and try it","gal-ig":"More photos on Instagram","gal-note":"Tap a photo to enlarge it. Some dining room and terrace photos are illustrative.","ubi-open":"Open the route in Google Maps ↗","nosotros":"About us","ubicacion":"Location",
   "horario-t":"Hours:","horario":"Open daily\n12:00–15:30 · 20:30–00:00","reservas-t":"Bookings:","direccion-t":"Address:","cerrar":"Close",
   "cap0":"TANTO, on the lakefront","cap1":"The lakeside terrace","cap2":"Our dining room","cap3":"Grilled meats","cap4":"Homemade pasta","cap5":"Wines with our sommelier",
   "carta-k":"Signature cuisine","carta-lead":"Our kitchen, our world: raw bar, meats, handmade pasta, fish and seafood, paired with Argentine wines.",
@@ -1319,26 +1341,36 @@ function renderGallery(){
     galList=[]; const n=Math.max(food.length,place.length);
     for(let i=0;i<n;i++){ if(i<place.length) galList.push(place[i]); if(i<food.length) galList.push(food[i]); }
   }
-  galShown=galList; galPos=0; showGal(0);
+  galShown=galList; buildScatter(); closeFeed();
 }
-/* показать одну фото на весь экран, без обрезки */
-function showGal(i){
-  if(!galShown.length) return;
-  galPos=(i+galShown.length)%galShown.length;
-  const x=galShown[galPos], img=document.getElementById("gal-img");
-  img.src=x.src; img.alt=x.cap;
-  document.getElementById("gal-bg").style.backgroundImage=`url("${x.src}")`;
-  document.querySelectorAll("[data-gal]").forEach(b=>b.setAttribute("aria-selected",b.dataset.gal===galTab));
-  /* черточки внизу: если фото много, показываем до 9 черточек, которые отмечают, где мы в ленте */
-  const seg=9, n=galShown.length, dash=document.getElementById("gal-dash");
-  const count=Math.min(n,seg), on=n<=seg?galPos:Math.floor(galPos*seg/n);
-  if(dash.children.length!==count) dash.innerHTML=Array.from({length:count},()=>"<i></i>").join("");
-  [...dash.children].forEach((d,k)=>d.classList.toggle("on",k===on));
+const SC_D=[[2,4,19,1.25,-2],[22,0,15,.8,2],[39,8,20,1.3,-1.5],[60,1,16,.85,2.5],[77,7,20,1.2,-2],[5,50,19,1.2,2],[26,47,15,.8,-2.5],[45,52,20,1.25,1.5],[68,48,17,.9,-1.5]];
+const SC_M=[[0,0,44,1.2,-2],[52,3,46,.85,2],[6,27,40,.9,2],[50,33,48,1.25,-1.5],[0,56,48,1.2,1.5],[54,68,40,.85,-2]];
+/* стартовый экран: фото рассыпаны, без рамок */
+function buildScatter(){
+  const set=matchMedia("(max-width:860px)").matches?SC_M:SC_D, box=document.getElementById("gal-scatter");
+  box.innerHTML=""; const step=Math.max(1,Math.floor(galList.length/set.length));
+  set.forEach(([l,t,w,ar,r],k)=>{
+    const idx=Math.min(galList.length-1,k*step); if(!galList[idx]) return;
+    const b=document.createElement("button"); b.type="button"; b.className="gal-p"; b.setAttribute("aria-label",galList[idx].cap);
+    b.style.cssText=`left:${l}%;top:${t}%;width:${w}%;--ar:${ar};--r:${r}deg;--d:${(k*.07).toFixed(2)}s`;
+    b.innerHTML=`<img src="${galList[idx].src}" alt="" loading="eager">`;
+    b.onclick=()=>openFeed(idx); box.appendChild(b);
+  });
 }
-/* фото мягко появляются при прокрутке */
-const galIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); galIO.unobserve(e.target)}}),{root:document.getElementById("galeria"),rootMargin:"0px 0px -6% 0px"});
+/* лента больших фото: нажатое — первое, остальные выскакивают из маленьких при прокрутке вниз */
+let feedIO=null;
+function openFeed(i){
+  const order=galList.slice(i).concat(galList.slice(0,i)), feed=document.getElementById("gal-feed"), sc=document.getElementById("gal-scroll");
+  feed.innerHTML=order.map(x=>`<figure class="gal-item"><img src="${x.src}" alt="${x.cap.replace(/"/g,"&quot;")}"><figcaption>${x.cap}</figcaption></figure>`).join("");
+  document.querySelector(".gal-view").classList.add("reading"); sc.scrollTop=0;
+  feedIO&&feedIO.disconnect();
+  feedIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in"); feedIO.unobserve(e.target)}}),{root:sc,rootMargin:"0px 0px -14% 0px",threshold:.15});
+  [...feed.children].forEach((f,k)=>k?feedIO.observe(f):f.classList.add("in"));
+}
+function closeFeed(){document.querySelector(".gal-view").classList.remove("reading")}
+document.getElementById("gal-back").onclick=closeFeed;
 /* плавная прокрутка колёсиком в галерее (на телефоне — обычная) */
-["galeria","carta"].forEach(function(id){
+["carta"].forEach(function(id){
   const box=document.getElementById(id);
   if(!matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
   let to=0, cur=0, run=false;
@@ -1416,17 +1448,6 @@ carta.addEventListener("click",e=>{if(e.target.matches(dishSel)) zoomDish(e.targ
 carta.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(dishSel)){e.preventDefault(); zoomDish(e.target)}});
 const dishKeys=()=>carta.querySelectorAll(dishSel).forEach(x=>{x.tabIndex=0; x.setAttribute("role","button")});
 new MutationObserver(dishKeys).observe(carta,{childList:true,subtree:true}); dishKeys();
-document.querySelector(".gal-prev").onclick=()=>showGal(galPos-1);
-document.querySelector(".gal-next").onclick=()=>showGal(galPos+1);
-document.getElementById("gal-img").addEventListener("click",()=>showGal(galPos+1));
-const galView=document.querySelector(".gal-view"); let gX=null;
-galView.addEventListener("touchstart",e=>{gX=e.touches[0].clientX},{passive:true});
-galView.addEventListener("touchend",e=>{if(gX===null) return; const d=e.changedTouches[0].clientX-gX; gX=null; if(Math.abs(d)>40) showGal(galPos+(d<0?1:-1))});
-document.addEventListener("keydown",e=>{
-  if(!document.getElementById("galeria").classList.contains("open")||lb.open) return;
-  if(e.key==="ArrowRight") showGal(galPos+1);
-  if(e.key==="ArrowLeft") showGal(galPos-1);
-});
 document.querySelectorAll("[data-gal]").forEach(b=>b.addEventListener("click",()=>{
   galTab=b.dataset.gal;
   document.querySelectorAll("[data-gal]").forEach(x=>x.setAttribute("aria-selected",x===b));
