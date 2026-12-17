@@ -250,17 +250,17 @@ img{display:block;max-width:100%}
   .carta.zh .zdish .zpic .zempty{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   /* одна колонка (телефон): все карточки одной высоты, фото занимает всё свободное место */
   @container (max-width:620px){
+    .carta.zh .zdish{aspect-ratio:358/472}   /* одна высота у всех: если текст в 1 строку, лишнее место остаётся внизу, цена всегда в 6 px от текста */
     /* без рамок: убираем обводку раздела и боковые поля, карточка почти на всю ширину экрана */
     .carta.zh .zsec{border:0;margin:0}
     .carta.zh .ztile:has(.zdish){border-top:0;padding-left:0;padding-right:0}
-    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:5/4;height:auto}
-    .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:5/4}
+    .carta.zh .zdish>img,.carta.zh .zdish>.zempty{flex:none;aspect-ratio:1/1;height:auto}
+    .carta.zh .zdish .zpic{flex:none;min-height:0;aspect-ratio:1/1}
     .carta.zh .zdish .zpic img{position:absolute;inset:0;height:100%}
   }
   .carta.zh .zdish .zl{display:contents}
   .carta.zh .zdish h4{order:1;margin-top:14px;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:#f3ece2}
-  .carta.zh .zdish .d{order:2;margin-top:6px;font-size:12px;line-height:1.45;min-height:calc(2*1.45*12px);color:#a99f93;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
-  .carta.zh .zdish:not(:has(.d)) h4{margin-bottom:calc(2*1.45*12px + 6px)}   /* без описания: место под него остаётся, цена на том же месте */
+  .carta.zh .zdish .d{order:2;margin-top:6px;font-size:12px;line-height:1.45;color:#a99f93;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
   .carta.zh .zdish .wine{order:3;margin-top:6px;font-size:12px;color:#a99f93}
   .carta.zh .zdish .cost{order:4;align-self:flex-end;margin-top:6px;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.2;color:#f3ece2}
 
