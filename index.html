@@ -907,7 +907,7 @@ const MENU = [
   ["Ciruela y stracciatella","ciruelas confitadas, stracciatella, hierbas frescas, cebolla morada, aceite de oliva, crema de balsamico","candied plums, stracciatella, fresh herbs, red onion, olive oil and balsamic cream",null,"Plums with stracciatella"],
   ["Gravlax de trucha","trucha curada con especias","spice-cured trout",null,"Trout gravlax"]]},
  {tab:"cocina", es:"Ensaladas", en:"Salads", items:[
-  ["Ensalada César","hojas de lechuga, salsa César, crutones, parmesano · clásica · con pollo · con langostinos · con trucha","crisp lettuce, Caesar dressing, croutons and parmesan · classic · with chicken · with prawns · with trout",null,"Caesar salad"],
+  ["Ensalada César","hojas de lechuga, salsa César, crutones, parmesano · clásica $9.000 · con pollo $12.000 · con langostinos $14.000 · con trucha $14.000","crisp lettuce, Caesar dressing, croutons and parmesan · classic $9,000 · with chicken $12,000 · with prawns $14,000 · with trout $14,000",null,"Caesar salad"],
   ["Ensalada de rúcula y lengua","rúcula, pastrón de lengua, salsa gamadari, tomates secos, maní","rocket, tongue pastrami, gamadari sauce, sun-dried tomatoes and peanuts",null,"Rocket and tongue salad"],
   ["Ensalada de sandía y stracciatella","sandía, stracciatella, hierbas frescas, cebolla morada, tomates cherry, reducción de balsamico","watermelon, stracciatella, fresh herbs, red onion, cherry tomatoes and a balsamic reduction",null,"Watermelon and stracciatella salad"]]},
  {tab:"cocina", es:"Sopas", en:"Soups", items:[
@@ -1040,9 +1040,54 @@ const BANNERS = {
 };
 /* Описания для блюд, которых раньше не было в карте (сейчас описания прописаны прямо в списке) */
 const EXTRA = {};
-/* Цены. Пока у всех блюд временная цена DEFAULT_PRICE (22.000). Чтобы поставить настоящую, добавьте строку "Раздел или бодега|Блюдо": 12500 */
+/* Цены. Пока у всех блюд временная цена DEFAULT_PRICE (22.000). Настоящие цены с печатного меню (декабрь 2026) внесены ниже; у блюд без цены остаётся DEFAULT_PRICE. Чтобы поменять, измените строку "Раздел или бодега|Блюдо": 12500 */
 const DEFAULT_PRICE = 22000;
 const PRICES = {
+ "Crudo|Carpaccio de ternera": 16000,
+ "Crudo|Ceviche de langostinos y frutillas": 15000,
+ "Crudo|Tiradito de atún": 20000,
+ "Entradas frías|Plato de fiambres": 25000,
+ "Entradas frías|Plato de quesos": 33000,
+ "Entradas frías|Ciruela y stracciatella": 21000,
+ "Entradas frías|Gravlax de trucha": 19000,
+ "Ensaladas|Ensalada César": 9000,
+ "Ensaladas|Ensalada de rúcula y lengua": 10000,
+ "Ensaladas|Ensalada de sandía y stracciatella": 14000,
+ "Sopas|Tom Yum": 20000,
+ "Sopas|Gazpacho": 14000,
+ "Sopas|Sopas del día": 10000,
+ "Entradas calientes|Caracu asado": 11000,
+ "Entradas calientes|Langostinos BBQ y queso azul": 19000,
+ "Entradas calientes|Provoleta": 22000,
+ "Entradas calientes|Berenjena ahumada": 11000,
+ "Entradas calientes|Papas salteadas con hongos": 11000,
+ "Empanadas|Empanadas de cerdo BBQ": 6000,
+ "Empanadas|Empanadas de morcilla y queso azul": 6000,
+ "Empanadas|Cheburek de carne": 6000,
+ "Empanadas|Cheburek de cebolla y queso": 6000,
+ "Pescados y mariscos|Sierra y mar": 36000,
+ "Pescados y mariscos|Pacú": 39000,
+ "Pescados y mariscos|Salmón asado": 35000,
+ "Pescados y mariscos|Calamares, langostinos y chorizo": 27000,
+ "Carnes|Steak con especias árabes": 45000,
+ "Carnes|Entrecot y langostinos": 41000,
+ "Carnes|Beef stroganoff": 31000,
+ "Carnes|Steak con salsa de hongos": 39000,
+ "Carnes|Bife ancho": 34000,
+ "Carnes|Codillo de cerdo": 28000,
+ "Carnes|Filet de pollo en crema de ajos negros": 24000,
+ "Carnes|Filet de pollo": 20000,
+ "Carnes|Carrillera de ternera": 25000,
+ "Carnes de caza|Pato": 46000,
+ "Carnes de caza|Ciervo": 31000,
+ "Carnes de caza|Llama": 31000,
+ "Pastas|Papardelles con mariscos": 24000,
+ "Pastas|Ravioles de ossobuco": 26000,
+ "Pastas|Sorrentinos de cordero": 32000,
+ "Pastas|Ñoquis con ragout": 22000,
+ "Pastas|Pasta del día": 18000,
+ "Menú infantil|Milanesitas de peceto con papas fritas": 18000,
+ "Menú infantil|Ñoquis con crema": 18000,
 };
 const priceTag=(s,group,name)=> s.tab==="anonuevo" ? "" : `<b class="cost">$ ${(PRICES[group+"|"+name]??DEFAULT_PRICE).toLocaleString("es-AR")}</b>`;
 /* Раскладка блюд с фото: ряды из клеток [вид, фото, заголовок] */
