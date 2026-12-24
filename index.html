@@ -1280,8 +1280,8 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 /* ===== Бронирование стола =====
    Заявка уходит в Google Форму «TANTO Reservas», ответы складываются в одноимённую таблицу.
    Если RESERVA_FORM сделать пустым, заявка пойдёт готовым сообщением в WhatsApp. */
-const RESERVA_FORM="https://docs.google.com/forms/d/e/1FAIpQLSf0fmLcyQd_PzkcNuoRmBATu7KiXFMW8XknA1mgfPKNtsrK6A/formResponse";
-const CAMPOS={fecha:"entry.612652559",hora:"entry.379375827",personas:"entry.910803287",nombre:"entry.1333634688",tel:"entry.1119138284",nota:"entry.173657697"};
+const RESERVA_FORM="https://docs.google.com/forms/d/e/1FAIpQLSfOXmZPKSRbKI-WhGxs9Q4a5diWKT1fI-A0Xy0eBsJwOG7UwA/formResponse";
+const CAMPOS={fecha:"entry.906599443",hora:"entry.1496992182",personas:"entry.689362930",nombre:"entry.1587317363",tel:"entry.201112198",nota:"entry.413050437"};
 const RSV={horas:["12:00","12:30","13:00","13:30","14:00","14:30","15:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30"],
   antes:60,      /* за сколько минут минимум можно бронировать на сегодня */
   dias:60,       /* на сколько дней вперёд */
@@ -1340,7 +1340,7 @@ rsvForm.addEventListener("submit",async e=>{
     if(!d.web){   /* скрытое поле заполняют только спам-роботы */
       const body=new URLSearchParams();
       for(const [k,id] of Object.entries(CAMPOS)) body.set(id, k==="fecha"?d.fecha.split("-").reverse().join("/"):(d[k]||"").trim());
-      body.set("entry.1886293906","Contactar");   /* статус для менеджера */
+      body.set("entry.732520366","Contactar");   /* статус для менеджера */
       /* Google не разрешает сайту прочитать ответ: ошибка здесь означает только обрыв связи */
       await fetch(RESERVA_FORM,{method:"POST",mode:"no-cors",body});
     }
